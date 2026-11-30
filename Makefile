@@ -67,4 +67,6 @@ builder: .env
 down: .env
 	$(COMPOSE) down --remove-orphans
 
-restart: down up
+restart:
+	$(MAKE) down
+	$(MAKE) up
