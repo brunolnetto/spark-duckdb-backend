@@ -61,6 +61,8 @@ RUN groupadd --gid "${SPARK_GID}" spark \
     && mkdir -p /workspace /home/spark/.sbt /home/spark/.ivy2 /var/lib/spark/work \
     && chown -R spark:spark /workspace /home/spark /var/lib/spark
 
+COPY --chown=spark:spark docker/spark-defaults.conf /opt/spark/conf/spark-defaults.conf
+
 ENV SPARK_HOME=/opt/spark
 ENV PATH="${SPARK_HOME}/bin:/usr/local/bin:${PATH}"
 ENV HOME=/home/spark
@@ -73,8 +75,8 @@ LABEL org.opencontainers.image.source="https://github.com/brunolnetto/spark-duck
 FROM ${JAVA_RUNTIME_IMAGE} AS spark-runtime
 
 ARG SPARK_VERSION=4.1.4
-ARG SPARK_UID=10001
-ARG SPARK_GID=10001
+ARG SPARK_UID=1000
+ARG SPARK_GID=1000
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends bash ca-certificates curl procps \

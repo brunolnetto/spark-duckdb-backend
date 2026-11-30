@@ -1,0 +1,33 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Git metadata and editor state
+.git
+.github
+.idea
+.vscode
+.metals
+.bloop
+.bsp
+
+# Local build and runtime output
+**/target
+target
+**/.bsp
+**/.bloop
+**/.metals
+**/.DS_Store
+**/*.log
+.venv
+venv
+__pycache__
+.pytest_cache
+reports/*
+!reports/.gitkeep
+
+# Generated data and local Docker state
+data
+spark-warehouse
+metastore_db

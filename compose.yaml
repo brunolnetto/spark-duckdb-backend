@@ -14,8 +14,8 @@ x-runtime-build: &runtime-build
     SPARK_DIST_URL: ${SPARK_DIST_URL}
     SPARK_DIST_SHA512_URL: ${SPARK_DIST_SHA512_URL}
     SPARK_DIST_ASC_URL: ${SPARK_DIST_ASC_URL}
-    SPARK_UID: 10001
-    SPARK_GID: 10001
+    SPARK_UID: ${SPARK_UID:-1000}
+    SPARK_GID: ${SPARK_GID:-1000}
   labels: *project-labels
 
 services:

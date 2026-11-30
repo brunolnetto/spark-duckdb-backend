@@ -41,15 +41,17 @@ Todas as publicações de porta usam explicitamente `127.0.0.1`. Worker UIs perm
 
 Os volumes de dados, event log, work e DuckDB são montados no mesmo path absoluto em master, workers e builder.
 
-## Recursos
+## Recursos e ownership
 
 O `.env.example` usa dois workers com 2 cores e 2 GiB de heap cada. O limite de memória do container worker é maior que o heap para acomodar overhead JVM/nativo. Master, workers, history e builder têm limites individuais de CPU/memória.
+
+O UID/GID configurado por `SPARK_UID`/`SPARK_GID` é usado nas imagens runtime e builder. O padrão 1000:1000 corresponde ao usuário comum em Linux/WSL e permite que o builder escreva no workspace bind-mounted e nos volumes compartilhados sem gerar arquivos root-owned. Ajuste esses valores no `.env` para o UID/GID real do host.
 
 O projeto Compose, serviços, rede, volumes e imagens recebem o label `io.github.brunolnetto.spark-duckdb-backend.project`. Não use comandos globais de prune.
 
 ## Builder
 
-`make builder` executa um shell descartável no serviço builder (perfil `tools`). O workspace é montado em `/workspace`. Defina `SPARK_UID`/`SPARK_GID` para corresponder ao usuário do host; isso evita artefatos de build com ownership inesperado.
+`make builder` executa um shell descartável no serviço builder (perfil `tools`). O workspace é montado em `/workspace`. O builder já contém Spark 4.1.4, Java 17 e sbt fixado; os diretórios de cache sbt/Ivy persistem em volumes próprios.
 
 ## Teardown
 
