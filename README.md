@@ -19,7 +19,7 @@ O projeto prioriza **correção, semântica explícita e fallback seguro** antes
 
 ## Estado
 
-<badge>Em construção</badge>
+**Estado: em construção.**
 
 O repositório está no início da fase de reconhecimento e fundação. A especificação completa está em [long-term-prompt.md](long-term-prompt.md). As versões verificadas e a estratégia de imagens estão em [docs/versions.md](docs/versions.md), após a integração da PR correspondente.
 
