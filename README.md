@@ -21,7 +21,7 @@ O projeto prioriza **correção, semântica explícita e fallback seguro** antes
 
 **Estado: em construção.**
 
-O repositório está no início da fase de reconhecimento e fundação. A especificação completa está em [long-term-prompt.md](long-term-prompt.md). A matriz de versões e a proveniência das imagens serão estabelecidas na entrega da issue #7.
+A especificação completa está em [long-term-prompt.md](long-term-prompt.md). A matriz de versões e proveniência está em [docs/versions.md](docs/versions.md). O contrato de build está em [docs/build.md](docs/build.md).
 
 Ainda não há uma extensão executável, cluster Compose, suíte de integração ou resultados de benchmark. Não interprete a estrutura inicial como evidência de execução.
 
@@ -29,6 +29,7 @@ Ainda não há uma extensão executável, cluster Compose, suíte de integraçã
 
 - `docker/`: imagens, configuração do Spark e serviços.
 - `extension/`: plugin, regras, plano físico, tradução SQL e runtime Scala.
+- `spikes/`: experimentos isolados dos hooks Spark e do intercâmbio Arrow.
 - `jobs/`: jobs de exemplo.
 - `datagen/`: geração de dados e manifestos.
 - `bench/`: consultas, runner e relatórios de benchmark.
@@ -39,7 +40,14 @@ Ainda não há uma extensão executável, cluster Compose, suíte de integraçã
 
 ## Desenvolvimento
 
-Os comandos `make` serão adicionados junto à implementação da infraestrutura. Até lá, consulte o backlog e a especificação antes de presumir que um alvo de build ou execução existe.
+O build usa sbt e lê versões de [versions.env](versions.env).
+
+```bash
+sbt test
+sbt extension/assembly
+```
+
+Consulte [docs/build.md](docs/build.md) para o escopo das dependências e os comandos dos spikes. Os comandos Docker/cluster serão fornecidos pela infraestrutura da issue #12.
 
 ## Licença
 

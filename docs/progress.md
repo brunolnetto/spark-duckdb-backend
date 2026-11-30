@@ -2,25 +2,28 @@
 
 ## Estado atual
 
-Fase 0 — reconhecimento e fundação. Este documento é o ponto de retomada para agentes e sessões futuras.
+Fase 0 — reconhecimento e fundação, com build e infraestrutura local em construção. Este documento é o ponto de retomada para agentes e sessões futuras.
 
 ## Concluído
 
 - Especificação técnica inicial registrada em [long-term-prompt.md](../long-term-prompt.md).
 - Licença do repositório alinhada a Apache-2.0.
+- Linha de base de versões registrada em [versions.env](../versions.env) e [versions.md](versions.md).
+- README e estrutura inicial do repositório criados.
 - Relações nativas de dependência e hierarquia do backlog registradas no GitHub.
 
 ## Em andamento
 
-- #7 — verificar e fixar versões, coordenadas Maven e imagens-base.
-- #8 — criar o esqueleto e a documentação inicial do repositório.
+- #9 — spike de hooks do Spark, ColumnarRule, plugin, AQE e splits.
+- #10 — spike de export Arrow do DuckDB para ColumnarBatch.
+- #11 — build sbt, testes ScalaTest, scalafmt e assembly.
+- #12 — imagens e cluster Docker Compose.
 
-## Ainda não implementado
+## Ainda não implementado ou comprovado
 
-- Spikes dos hooks do Spark e do export Arrow.
-- Build sbt e assembly da extensão.
-- Imagens e cluster Docker Compose.
-- Runtime DuckDB nos executores e offload.
+- Spikes ainda precisam ser executados em Spark 4.1.4 nos modos AQE on/off e em ambiente executor.
+- Interoperabilidade Arrow 17 (usado nos testes de upstream DuckDB JDBC 2.0.1) com Arrow 18.3.0 (distribuído pelo Spark 4.1.4) ainda precisa ser medida; não presumir compatibilidade binária.
+- Runtime DuckDB por executor e offload real.
 - Testes diferenciais, integração, caos e infraestrutura.
 - Benchmark reproduzível.
 
