@@ -221,3 +221,25 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# JVM / Scala / sbt
+*.class
+*.jar
+.bsp/
+.bloop/
+.metals/
+project/project/
+project/target/
+.sparkStaging/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Local container and generated runtime state
+compose.override.yaml
+*.pid
+*.log
+
+# Generated benchmark output (keep the directory scaffold)
+reports/*
+!reports/.gitkeep
