@@ -2,33 +2,24 @@
 
 ## Estado atual
 
-Fase 0 — reconhecimento e fundação, com build e infraestrutura local em construção. Este documento é o ponto de retomada para agentes e sessões futuras.
+Fase 0 — reconhecimento e fundação. Build sbt criado; os spikes têm workloads executáveis e aguardam execução.
 
 ## Concluído
 
-- Especificação técnica inicial registrada em [long-term-prompt.md](../long-term-prompt.md).
-- Licença do repositório alinhada a Apache-2.0.
-- Linha de base de versões registrada em [versions.env](../versions.env) e [versions.md](versions.md).
-- README e estrutura inicial do repositório criados.
-- Relações nativas de dependência e hierarquia do backlog registradas no GitHub.
+- Especificação, licença Apache-2.0 e matriz de versões fixadas.
+- README e estrutura inicial do repositório.
+- Build sbt multi-project com projetos `extension`, `sparkHooksSpike` e `arrowExportSpike`.
+- Dependências Spark/Arrow no escopo `Provided`; DuckDB JDBC e Arrow C Data como dependências empacotadas.
+- Spike #9: probe de ColumnarRule, SparkPlugin, scan simples, DPP candidato e observação pós-ação dos splits; ADRs propostos 0001 e 0002.
+- Spike #10: Arrow C Data stream para ColumnarBatch, com ADR proposto 0003 e adapter de vetores emprestados.
 
 ## Em andamento
 
-- #9 — spike de hooks do Spark, ColumnarRule, plugin, AQE e splits.
-- #10 — spike de export Arrow do DuckDB para ColumnarBatch.
-- #11 — build sbt, testes ScalaTest, scalafmt e assembly.
+- #9 — executar o probe com AQE e whole-stage codegen ligados e desligados; validar DPP e momento de materialização dos splits.
+- #10 — executar contra Arrow 18.3.0; validar compatibilidade, ownership, fechamento antecipado e allocator.
+- #11 — build, testes, scalafmt e assembly; execução real ainda pendente.
 - #12 — imagens e cluster Docker Compose.
 
-## Ainda não implementado ou comprovado
+## Não comprovado
 
-- Spikes ainda precisam ser executados em Spark 4.1.4 nos modos AQE on/off e em ambiente executor.
-- Interoperabilidade Arrow 17 (usado nos testes de upstream DuckDB JDBC 2.0.1) com Arrow 18.3.0 (distribuído pelo Spark 4.1.4) ainda precisa ser medida; não presumir compatibilidade binária.
-- Runtime DuckDB por executor e offload real.
-- Testes diferenciais, integração, caos e infraestrutura.
-- Benchmark reproduzível.
-
-Nenhum comportamento de execução ou ganho de desempenho está confirmado neste estágio.
-
-## Regra de atualização
-
-Cada PR deve atualizar esta página quando alterar o estado de uma entrega relevante. Registre o que foi executado, os comandos exatos, o resultado observado e o que continua pendente. Não marque como concluído algo que apenas foi escrito ou inspecionado estaticamente.
+Os probes foram escritos e revisados estaticamente, mas não foram executados neste ambiente. Não há evidência experimental de compatibilidade Arrow ou de disponibilidade temporal dos splits no planejamento. Nenhum comportamento de offload ou ganho de desempenho está confirmado.
