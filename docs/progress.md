@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-Fase 1 — fundação do build, probes e configuração da extensão estabelecida. A infraestrutura local está implementada em código, mas sua execução Docker ainda precisa ser validada. Runtime DuckDB e offload não estão implementados.
+Fase 1 — fundação do build, probes e configuração da extensão estabelecida. A infraestrutura local tem comandos de ciclo de vida implementados; a execução Docker e os probes Spark/Arrow ainda precisam ser validados em runtime. Runtime DuckDB e offload não estão implementados.
 
 ## Concluído no repositório
 
@@ -13,27 +13,25 @@ Fase 1 — fundação do build, probes e configuração da extensão estabelecid
 - Spike #9: probe de ColumnarRule, SparkPlugin, scan simples, DPP candidato e observação pós-ação dos splits; ADRs 0001 e 0002.
 - Spike #10: Arrow C Data stream para ColumnarBatch, com ADR 0003 e adapter de vetores emprestados.
 - #18: parser tipado de configuração, defaults seguros, validação estrita e documentação dos escopos session/executor.
+- Runner de validação dos pré-requisitos: build único, matriz AQE/codegen em quatro combinações e probe Arrow.
 
-## Infraestrutura local (#12)
+## Infraestrutura local (#12–#15)
 
-A implementação da infraestrutura local contempla:
+- #12: Dockerfile multi-stage, Compose com master/workers/History Server/builder, volumes nomeados e labels.
+- #13: readiness gate com contagem de workers `ALIVE`, diagnóstico por timeout e status individual dos workers.
+- #14: doctor, setup, build, help e compilação/testes/assembly executados no builder sem depender do cluster ativo.
+- #15: teardown restrito a containers, redes, volumes e imagens com o label exato do projeto; confirmação explícita, preservação de `.env` e `reports/`, e verificação pós-destroy.
 
-- Dockerfile multi-stage com distribuição Spark oficial verificada por SHA-512 e assinatura PGP.
-- Compose com master, workers escaláveis, History Server e builder opcional.
-- Volumes nomeados com paths compartilhados, labels do projeto, limites de recursos e portas publicadas somente em loopback.
-- Makefile com diagnóstico, setup, build, subida, readiness gate, status, logs, teardown não destrutivo e builder.
-- Readiness gate baseado na quantidade esperada de workers registrados como `ALIVE` no master.
-
-**Validação pendente:** `docker compose config --quiet`, build das imagens, inicialização do cluster, registro dos workers, exposição de portas, ownership dos volumes e persistência após down/up. Repetir em linux/amd64 e linux/arm64 antes de declarar suporte às duas arquiteturas.
+**Validação operacional pendente:** `docker compose config --quiet`, build das imagens, inicialização do cluster, registro dos workers, exposição de portas, ownership dos volumes e persistência após down/up. Executar também os testes de isolamento de `destroy` antes de declarar o ciclo de vida validado.
 
 ## Em andamento
 
-- #9 e #10: probes escritos; validação runtime com a distribuição Spark/Arrow fixada pendente.
+- #9 e #10: executar `SPARK_HOME=/opt/spark scripts/run-prerequisite-probes.sh` e registrar resultados de runtime.
+- #13–#15: executar os comandos em Docker e validar a remoção seletiva com recursos alheios ao projeto.
 - #12: validação operacional da infraestrutura Docker/Compose pendente.
-- #18: revisão e execução dos testes unitários pendentes.
 
 ## Não comprovado
 
-Não há evidência experimental de compatibilidade Arrow ou de disponibilidade temporal dos splits no planejamento. Runtime DuckDB em executores, offload, comportamento sob falhas e ganhos de desempenho ainda não estão confirmados.
+Os scripts de probe e de lifecycle foram revisados estaticamente, mas não foram executados neste ambiente. Não há evidência experimental de compatibilidade Arrow ou de disponibilidade temporal dos splits no planejamento. Runtime DuckDB em executores, offload, comportamento sob falhas e ganhos de desempenho ainda não estão confirmados.
 
 Atualize este documento com comandos exatos, resultados observados e limitações. Código escrito ou revisado estaticamente não deve ser registrado como comportamento validado.
