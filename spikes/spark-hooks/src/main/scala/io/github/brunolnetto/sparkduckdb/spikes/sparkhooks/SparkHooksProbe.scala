@@ -8,6 +8,7 @@ import org.apache.spark.api.plugin.{DriverPlugin, ExecutorPlugin, PluginContext,
 import org.apache.spark.sql.{DataFrame, SparkSession, SparkSessionExtensions}
 import org.apache.spark.sql.catalyst.rules.Rule
 import org.apache.spark.sql.execution.{ColumnarRule, FileSourceScanExec, SparkPlan}
+import org.apache.spark.sql.execution.adaptive.{AdaptiveSparkPlanExec, QueryStageExec}
 import org.apache.spark.sql.execution.datasources.FilePartition
 import org.apache.spark.sql.functions.broadcast
 
@@ -15,15 +16,34 @@ private object ProbeTrace {
   val preRules = new AtomicInteger(0)
   val postRules = new AtomicInteger(0)
 
+  /**
+   * Traverse through AQE and query-stage wrappers in addition to ordinary SparkPlan children.
+   * AdaptiveSparkPlanExec and QueryStageExec are leaf nodes to SparkPlan.collect, but their
+   * wrapped plans can contain the FileSourceScanExec nodes this probe needs to inspect.
+   */
+  def collectFileScans(plan: SparkPlan): Seq[FileSourceScanExec] = {
+    val current = plan match {
+      case scan: FileSourceScanExec => Seq(scan)
+      case _ => Seq.empty
+    }
+    val children: Seq[SparkPlan] = plan match {
+      case adaptive: AdaptiveSparkPlanExec => Seq(adaptive.executedPlan)
+      case stage: QueryStageExec => Seq(stage.plan)
+      case other => other.children
+    }
+    current ++ children.flatMap(collectFileScans)
+  }
+
   def hook(stage: String, plan: SparkPlan): Unit = {
-    val scans = plan.collect { case scan: FileSourceScanExec => scan }
+    val scans = collectFileScans(plan)
     stage match {
       case "pre" => preRules.incrementAndGet()
       case "post" => postRules.incrementAndGet()
       case _ =>
     }
     System.err.println(
-      s"[spark-hooks-probe] columnar-stage=$stage scans=${scans.size} root=${plan.nodeName}"
+      s"[spark-hooks-probe] columnar-stage=$stage scans=${scans.size} root=${plan.nodeName} " +
+        s"adaptiveRoot=${plan.isInstanceOf[AdaptiveSparkPlanExec]}"
     )
     scans.foreach { scan =>
       System.err.println(
@@ -92,14 +112,19 @@ final class SparkHooksProbePlugin extends SparkPlugin {
 object SparkHooksProbeMain {
   private def inspectExecutedScans(label: String, query: DataFrame): Unit = {
     val plan = query.queryExecution.executedPlan
-    val scans = plan.collect { case scan: FileSourceScanExec => scan }
+    val scans = ProbeTrace.collectFileScans(plan)
 
     System.err.println(s"[spark-hooks-probe] $label final-physical-plan:")
+    System.err.println(
+      s"[spark-hooks-probe] $label root=${plan.nodeName} " +
+        s"adaptiveRoot=${plan.isInstanceOf[AdaptiveSparkPlanExec]} discoveredScans=${scans.size}"
+    )
     System.err.println(plan.treeString)
 
-    if (scans.isEmpty) {
-      System.err.println(s"[spark-hooks-probe] WARNING: no FileSourceScanExec found for $label")
-    }
+    require(
+      scans.nonEmpty,
+      s"expected at least one FileSourceScanExec for $label; root=${plan.nodeName}"
+    )
 
     scans.zipWithIndex.foreach { case (scan, index) =>
       val partitionFilters = scan.partitionFilters.map(_.toString)
