@@ -2,28 +2,38 @@
 
 ## Estado atual
 
-Fase 0 — reconhecimento e fundação. Esta PR prepara a infraestrutura local, mas Docker build e execução do cluster ainda precisam de validação.
+Fase 1 — fundação do build, probes e configuração da extensão estabelecida. A infraestrutura local está implementada em código, mas sua execução Docker ainda precisa ser validada. Runtime DuckDB e offload não estão implementados.
 
-## Integrado em main antes desta PR
+## Concluído no repositório
 
-- Especificação técnica, licença Apache-2.0 e matriz de versões Spark/Scala/Java/Arrow/DuckDB.
-- README inicial e esqueleto do repositório.
+- Especificação técnica, licença Apache-2.0 e matriz de versões fixadas.
+- README e estrutura inicial do repositório.
+- Build sbt multi-project com projetos `extension`, `sparkHooksSpike` e `arrowExportSpike`.
+- Dependências Spark/Arrow no escopo `Provided`; DuckDB JDBC e Arrow C Data como dependências empacotadas.
+- Spike #9: probe de ColumnarRule, SparkPlugin, scan simples, DPP candidato e observação pós-ação dos splits; ADRs 0001 e 0002.
+- Spike #10: Arrow C Data stream para ColumnarBatch, com ADR 0003 e adapter de vetores emprestados.
+- #18: parser tipado de configuração, defaults seguros, validação estrita e documentação dos escopos session/executor.
 
-## PRs paralelas ainda não integradas
+## Infraestrutura local (#12)
 
-- PR #41 / issue #11 — build sbt multi-project e assembly.
-- PR #42 / issue #9 — probe dos hooks Spark, plugin e split/DPP.
-- PR #43 / issue #10 — probe DuckDB Arrow C Data para ColumnarBatch.
+A implementação da infraestrutura local contempla:
 
-## Escopo desta PR
-
-- Dockerfile multi-stage com distribuição Spark oficial verificada por SHA-512 e PGP.
+- Dockerfile multi-stage com distribuição Spark oficial verificada por SHA-512 e assinatura PGP.
 - Compose com master, workers escaláveis, History Server e builder opcional.
-- Volumes nomeados com paths compartilhados, labels, limites de recursos e portas loopback.
-- Makefile e readiness gate baseado nos workers registrados no master.
+- Volumes nomeados com paths compartilhados, labels do projeto, limites de recursos e portas publicadas somente em loopback.
+- Makefile com diagnóstico, setup, build, subida, readiness gate, status, logs, teardown não destrutivo e builder.
+- Readiness gate baseado na quantidade esperada de workers registrados como `ALIVE` no master.
+
+**Validação pendente:** `docker compose config --quiet`, build das imagens, inicialização do cluster, registro dos workers, exposição de portas, ownership dos volumes e persistência após down/up. Repetir em linux/amd64 e linux/arm64 antes de declarar suporte às duas arquiteturas.
+
+## Em andamento
+
+- #9 e #10: probes escritos; validação runtime com a distribuição Spark/Arrow fixada pendente.
+- #12: validação operacional da infraestrutura Docker/Compose pendente.
+- #18: revisão e execução dos testes unitários pendentes.
 
 ## Não comprovado
 
-O Dockerfile, Compose e scripts foram revisados estaticamente, mas **não foram executados neste ambiente**. Validar `docker compose config --quiet`, build, up, worker registration, down e persistência em linux/amd64 e linux/arm64. Não declarar as imagens ou o cluster funcionais até essa execução.
+Não há evidência experimental de compatibilidade Arrow ou de disponibilidade temporal dos splits no planejamento. Runtime DuckDB em executores, offload, comportamento sob falhas e ganhos de desempenho ainda não estão confirmados.
 
-O build sbt e os spikes também permanecem pendentes até suas PRs serem integradas e executadas. Nenhum offload DuckDB ou ganho de desempenho está confirmado.
+Atualize este documento com comandos exatos, resultados observados e limitações. Código escrito ou revisado estaticamente não deve ser registrado como comportamento validado.

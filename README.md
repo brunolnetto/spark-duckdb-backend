@@ -8,18 +8,9 @@ Manter o Spark responsável por Catalyst, Adaptive Query Execution (AQE), planej
 
 O projeto prioriza **correção, semântica explícita e fallback seguro** antes de desempenho.
 
-## Restrições de arquitetura
-
-- Nenhum Python no caminho de dados ou nos workers.
-- O offload será decidido durante o planejamento; falhas em runtime devem falhar a task, sem reexecução silenciosa pelo Spark.
-- Qualquer subplano cuja semântica ou elegibilidade não esteja comprovada deve permanecer no Spark.
-- A extensão deve ser desligável por configuração.
-- Execução local, sem dependência de cloud, credenciais ou serviços externos.
-- Imagens, versões e recursos Docker devem ser reproduzíveis e isolados por projeto.
-
 ## Quickstart local
 
-Requisitos no host: Docker Engine com Compose v2, `curl` e `jq`. O JDK, sbt e Spark são fornecidos pelo builder/runtime containers.
+Requisitos no host: Docker Engine com Docker Compose v2, `curl` e `jq`. Java 17, sbt e Spark 4.1.4 são fornecidos pelas imagens.
 
 ```bash
 make doctor
@@ -28,23 +19,29 @@ make up
 make status
 ```
 
-O `make setup` cria `.env` apenas quando o arquivo ainda não existe, valida o Compose e constrói a imagem Spark/runtime e o builder. O cluster inicia com um master, dois workers e o History Server. O alvo `make up` só termina com sucesso após o master reportar todos os workers como `ALIVE`.
+O `make setup` cria `.env` apenas quando o arquivo ainda não existe, valida a configuração do Compose e constrói as imagens de runtime e builder. O cluster inicia com um master, a quantidade configurada de workers e o History Server. O alvo `make up` só termina com sucesso depois que o master reporta todos os workers esperados como `ALIVE`.
 
-Interfaces locais:
+As interfaces publicadas no host são limitadas a loopback:
+
 - Spark Master UI: `http://127.0.0.1:8080`
 - Spark History UI: `http://127.0.0.1:18080`
+- Master RPC: `spark://127.0.0.1:7077`
 
-As portas publicadas são limitadas a loopback. As UIs dos workers não são publicadas no host.
+As UIs dos workers permanecem internas à rede Compose.
 
-## Builder container
+## Desenvolvimento e builder
+
+O build usa sbt e lê a matriz fixada em [versions.env](versions.env). Para executar os comandos dentro do ambiente com toolchain isolada:
 
 ```bash
 make builder
+sbt test
+sbt extension/assembly
 ```
 
-Abre um shell no builder com Java 17, sbt fixado e Spark 4.1.4. O repositório é montado em `/workspace`; dados, event logs, diretórios de trabalho e temporários DuckDB usam os mesmos caminhos absolutos em master, workers e builder.
+O builder contém Java 17, sbt e Spark 4.1.4. O repositório é montado em `/workspace`; os caches sbt/Ivy e os diretórios de dados, event logs, trabalho e temporários DuckDB usam volumes persistentes.
 
-Ajuste `SPARK_UID` e `SPARK_GID` no `.env` para corresponder ao usuário local em Linux/WSL, evitando arquivos de build pertencentes a root ou a um UID inesperado.
+Consulte [docs/build.md](docs/build.md) para o escopo das dependências e os comandos dos spikes.
 
 ## Ciclo de vida
 
@@ -55,19 +52,43 @@ make down
 make up
 ```
 
-`make down` remove containers e a rede do projeto, mas preserva os volumes nomeados. A destruição dos dados/volumes é tratada por uma issue específica e não é implementada por este alvo.
+`make down` remove containers, rede e serviços órfãos do projeto, mas preserva os volumes nomeados. A destruição explícita dos dados/volumes pertence a uma operação separada e não é implementada por esse alvo. Não use comandos globais de prune.
 
 ## Recursos e persistência
 
-O perfil padrão é dimensionado para uma máquina de aproximadamente 8 cores e 16 GiB de RAM: dois workers, dois cores e 2 GiB de heap Spark por worker, com limites de container separados para overhead nativo. Os limites podem ser ajustados em `.env`.
+O perfil padrão é dimensionado para uma máquina de aproximadamente 8 cores e 16 GiB de RAM: dois workers, dois cores e 2 GiB de heap Spark por worker, com limites de container separados para acomodar overhead JVM/nativo. Os limites podem ser ajustados no `.env`.
 
-Volumes nomeados isolam dados, event logs, spill/work do Spark, temporários DuckDB e caches do sbt/Ivy. Todos recebem um label próprio do projeto para permitir que as operações futuras identifiquem apenas recursos pertencentes a este repositório.
+Volumes nomeados isolam dados, event logs, spill/work do Spark, temporários DuckDB e caches do sbt/Ivy. Os recursos recebem labels do projeto para permitir que operações futuras identifiquem somente recursos pertencentes a este repositório.
 
-## Estado
+Ajuste `SPARK_UID` e `SPARK_GID` no `.env` para corresponder ao usuário local em Linux/WSL e evitar arquivos de build com ownership inesperado.
 
-**Estado: em construção.** A infraestrutura e o builder são a primeira base operacional, não a prova de que o backend DuckDB já executa no cluster.
+## Restrições de arquitetura
 
-A especificação completa está em [long-term-prompt.md](long-term-prompt.md), e a matriz de versões está em [docs/versions.md](docs/versions.md).
+- Nenhum Python no caminho de dados ou nos workers.
+- O offload será decidido durante o planejamento; falhas em runtime devem falhar a task, sem reexecução silenciosa pelo Spark.
+- Qualquer subplano cuja semântica ou elegibilidade não esteja comprovada deve permanecer no Spark.
+- A extensão deve ser desligável por configuração.
+- Execução local, sem dependência de cloud, credenciais ou serviços externos.
+- Imagens, versões e recursos Docker devem ser reproduzíveis e isolados por projeto.
+
+## Estrutura
+
+- `docker/`: imagens, configuração do Spark e serviços.
+- `extension/`: plugin, regras, plano físico, tradução SQL e runtime Scala.
+- `spikes/`: experimentos isolados dos hooks Spark e do intercâmbio Arrow.
+- `jobs/`: jobs de exemplo.
+- `datagen/`: geração de dados e manifestos.
+- `bench/`: consultas, runner e relatórios de benchmark.
+- `scripts/`: ferramentas de diagnóstico e ciclo de vida.
+- `tests/`: testes de integração, caos e infraestrutura.
+- `docs/`: arquitetura, semântica, operação, roadmap e ADRs.
+- `reports/`: resultados gerados, preservados fora do ciclo de teardown.
+
+## Documentação e estado
+
+A especificação completa está em [long-term-prompt.md](long-term-prompt.md). Consulte também [docs/versions.md](docs/versions.md), [docs/build.md](docs/build.md), [docs/configuration.md](docs/configuration.md) e [docs/operations.md](docs/operations.md).
+
+**Estado: em construção.** O build, os probes, o parser de configuração e a infraestrutura local têm implementações em revisão ou integradas. A infraestrutura Docker/Compose ainda precisa de validação de build e execução em runtime. Não há evidência experimental de offload DuckDB nem de ganhos de desempenho.
 
 ## Licença
 
