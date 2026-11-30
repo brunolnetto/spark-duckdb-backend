@@ -2,30 +2,30 @@
 
 ## Estado atual
 
-Fase 0 — reconhecimento e fundação. Este documento é o ponto de retomada para agentes e sessões futuras.
+Fase 0 — reconhecimento e fundação encerrada em nível de estrutura; build, spikes e infraestrutura local preparados, mas ainda aguardam validação executável.
 
 ## Concluído
 
-- Especificação técnica inicial registrada em [long-term-prompt.md](../long-term-prompt.md).
-- Licença do repositório alinhada a Apache-2.0.
-- Relações nativas de dependência e hierarquia do backlog registradas no GitHub.
+- Especificação e licença Apache-2.0.
+- Versões de Spark, Scala, Java, Arrow, DuckDB JDBC e sbt fixadas.
+- README e esqueleto do repositório.
+- Build sbt multi-project.
+- Probe de hooks Spark e observação de splits.
+- Probe de DuckDB JDBC Arrow C Data para ColumnarBatch.
+- Dockerfile multi-stage com verificação SHA-512 e assinatura PGP da distribuição Spark.
+- Compose com master, workers escaláveis, History Server e builder opcional.
+- Volumes nomeados com paths compartilhados, labels de projeto, limites de recursos e portas publicadas apenas em loopback.
+- Readiness gate que espera os workers registrados no master.
 
-## Em andamento
+## Em validação
 
-- #7 — verificar e fixar versões, coordenadas Maven e imagens-base.
-- #8 — criar o esqueleto e a documentação inicial do repositório.
+- #9 — executar com AQE/whole-stage on/off e DPP.
+- #10 — executar com Arrow 18.3.0, validar ownership e allocator.
+- #11 — executar sbt test, scalafmt e assembly no builder.
+- #12 — executar docker compose config/build/up/down em amd64 e arm64; validar healthchecks, worker registration, recursos e persistência dos volumes.
 
-## Ainda não implementado
+## Não comprovado
 
-- Spikes dos hooks do Spark e do export Arrow.
-- Build sbt e assembly da extensão.
-- Imagens e cluster Docker Compose.
-- Runtime DuckDB nos executores e offload.
-- Testes diferenciais, integração, caos e infraestrutura.
-- Benchmark reproduzível.
+Nenhum build, spike, Docker image build ou cluster start foi executado neste ambiente. A infraestrutura foi definida a partir dos contratos e versões fixados; não declarar que funciona até executar os comandos acima em uma máquina com Docker nas duas arquiteturas suportadas.
 
-Nenhum comportamento de execução ou ganho de desempenho está confirmado neste estágio.
-
-## Regra de atualização
-
-Cada PR deve atualizar esta página quando alterar o estado de uma entrega relevante. Registre o que foi executado, os comandos exatos, o resultado observado e o que continua pendente. Não marque como concluído algo que apenas foi escrito ou inspecionado estaticamente.
+Nenhum offload DuckDB ou ganho de desempenho está confirmado.
