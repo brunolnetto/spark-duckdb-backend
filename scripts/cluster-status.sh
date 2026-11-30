@@ -29,7 +29,12 @@ worker_alive="$(jq -r '[.workers[] | select(.state == "ALIVE")] | length' <<<"$p
 
 echo "Spark master: $MASTER_URL"
 echo "Workers: $worker_alive ALIVE / $worker_total registered (expected: $EXPECTED_WORKERS)"
-jq -r '.workers[]? | "  (.id // "unknown")  (.host // "unknown"):(.port // "?")  state=(.state // "unknown")  cores=(.cores // "?")  memory=(.memory // "?")"' <<<"$payload"
+jq -r '.workers[]? |
+  "  " + (.id // "unknown") +
+  "  " + (.host // "unknown") + ":" + ((.port // "?") | tostring) +
+  "  state=" + (.state // "unknown") +
+  "  cores=" + ((.cores // "?") | tostring) +
+  "  memory=" + ((.memory // "?") | tostring)' <<<"$payload"
 
 if (( worker_alive < EXPECTED_WORKERS )); then
   echo "Cluster is not ready: expected $EXPECTED_WORKERS ALIVE workers." >&2
