@@ -121,14 +121,18 @@ object SqlExpressionTranslator {
       unsupported(owner, s"IN does not support ${child.dataType}")
     else if (!list.forall(_.isInstanceOf[Literal]))
       unsupported(owner, "IN values must all be literals")
+    else if (!list.forall(_.dataType == child.dataType))
+      unsupported(owner, "IN literal types must match the child type")
     else {
-      val translated = list.map(toSqlExpr)
-      translated.collectFirst { case Left(error) => error } match {
-        case Some(error) => Left(error)
-        case None =>
-          Right(SqlIn(toSqlExpr(child).toOption.get, translated.collect {
-            case Right(value) => value
-          }))
+      toSqlExpr(child).flatMap { translatedChild =>
+        val translated = list.map(toSqlExpr)
+        translated.collectFirst { case Left(error) => error } match {
+          case Some(error) => Left(error)
+          case None =>
+            Right(SqlIn(translatedChild, translated.collect {
+              case Right(value) => value
+            }))
+        }
       }
     }
   }
