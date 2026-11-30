@@ -67,7 +67,7 @@ Volumes nomeados isolam dados, event logs, spill/work do Spark, temporários Duc
 
 **Estado: em construção.** A infraestrutura e o builder são a primeira base operacional, não a prova de que o backend DuckDB já executa no cluster.
 
-A especificação completa está em [long-term-prompt.md](long-term-prompt.md). A matriz de versões está em [docs/versions.md](docs/versions.md), e o build em [docs/build.md](docs/build.md).
+A especificação completa está em [long-term-prompt.md](long-term-prompt.md), e a matriz de versões está em [docs/versions.md](docs/versions.md).
 
 ## Licença
 
