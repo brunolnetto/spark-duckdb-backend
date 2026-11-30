@@ -34,7 +34,7 @@ sbt arrowExportSpike/assembly
 sbt scalafmtCheck
 ```
 
-The assembled extension JAR is written under `extension/target/scala-2.13/`. The spike assemblies are kept in their respective project targets. Spark itself is `Provided`: do not bundle Spark SQL, Spark Catalyst or Spark Core into an application JAR submitted to a Spark cluster.
+The assembled extension JAR is written under `extension/target/scala-2.13/`. The spike assemblies are kept in their respective project targets. Spark itself is `Provided`: do not bundle Spark SQL, Spark Catalyst, Spark Core or Scala library into an application JAR submitted to a Spark cluster; the assembly explicitly excludes scala-library because the Spark distribution supplies it.
 
 ## Shading and merge policy
 

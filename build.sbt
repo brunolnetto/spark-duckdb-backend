@@ -64,6 +64,7 @@ val sharedSettings = Seq(
   scalafmtOnCompile := true,
   scalafmtSbtOnCompile := true,
   assembly / assemblyJarName := s"${name.value}-${version.value}-assembly.jar",
+  assembly / assemblyOption := (assembly / assemblyOption).value.withIncludeScala(false),
   assembly / assemblyMergeStrategy := {
     val previous = (assembly / assemblyMergeStrategy).value
     {
