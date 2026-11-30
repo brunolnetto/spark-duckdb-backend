@@ -1,0 +1,176 @@
+name: ${COMPOSE_PROJECT_NAME:-spark-duckdb-backend}
+
+x-project-labels: &project-labels
+  io.github.brunolnetto.spark-duckdb-backend.project: ${COMPOSE_PROJECT_NAME:-spark-duckdb-backend}
+
+x-runtime-build: &runtime-build
+  context: .
+  dockerfile: docker/Dockerfile
+  target: spark-runtime
+  args:
+    JAVA_BUILD_IMAGE: ${JAVA_BUILD_IMAGE}
+    JAVA_RUNTIME_IMAGE: ${JAVA_RUNTIME_IMAGE}
+    SPARK_VERSION: ${SPARK_VERSION}
+    SPARK_DIST_URL: ${SPARK_DIST_URL}
+    SPARK_DIST_SHA512_URL: ${SPARK_DIST_SHA512_URL}
+    SPARK_DIST_ASC_URL: ${SPARK_DIST_ASC_URL}
+    SPARK_UID: ${SPARK_UID:-1000}
+    SPARK_GID: ${SPARK_GID:-1000}
+  labels: *project-labels
+
+services:
+  spark-master:
+    image: ${SPARK_IMAGE}
+    build: *runtime-build
+    init: true
+    restart: unless-stopped
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.master.Master
+      - --host
+      - spark-master
+      - --port
+      - "7077"
+      - --webui-port
+      - "8080"
+    environment:
+      SPARK_LOCAL_DIRS: /var/lib/spark/work
+    ports:
+      - "127.0.0.1:${SPARK_MASTER_PORT:-7077}:7077"
+      - "127.0.0.1:${SPARK_MASTER_UI_PORT:-8080}:8080"
+    volumes:
+      - spark-data:/data
+      - spark-eventlog:/var/lib/spark/eventlog
+      - spark-work:/var/lib/spark/work
+      - duckdb-temp:/var/lib/duckdb/tmp
+    networks:
+      - spark-net
+    labels: *project-labels
+    cpus: ${SPARK_MASTER_CPU_LIMIT:-1.0}
+    mem_limit: ${SPARK_MASTER_MEMORY_LIMIT:-1g}
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8080/json/ | grep -q 'workers'"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  spark-worker:
+    image: ${SPARK_IMAGE}
+    init: true
+    restart: unless-stopped
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.worker.Worker
+      - --cores
+      - ${SPARK_WORKER_CORES:-2}
+      - --memory
+      - ${SPARK_WORKER_MEMORY:-2g}
+      - --work-dir
+      - /var/lib/spark/work
+      - spark://spark-master:7077
+    environment:
+      SPARK_LOCAL_DIRS: /var/lib/spark/work
+    volumes:
+      - spark-data:/data
+      - spark-eventlog:/var/lib/spark/eventlog
+      - spark-work:/var/lib/spark/work
+      - duckdb-temp:/var/lib/duckdb/tmp
+    networks:
+      - spark-net
+    labels: *project-labels
+    cpus: ${SPARK_WORKER_CPU_LIMIT:-2.5}
+    mem_limit: ${SPARK_WORKER_MEMORY_LIMIT:-3g}
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:8081/ >/dev/null"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 15s
+
+  spark-history:
+    image: ${SPARK_IMAGE}
+    init: true
+    restart: unless-stopped
+    command:
+      - /opt/spark/bin/spark-class
+      - org.apache.spark.deploy.history.HistoryServer
+    environment:
+      SPARK_LOCAL_DIRS: /var/lib/spark/work
+    ports:
+      - "127.0.0.1:${SPARK_HISTORY_UI_PORT:-18080}:18080"
+    volumes:
+      - spark-eventlog:/var/lib/spark/eventlog:ro
+      - spark-work:/var/lib/spark/work
+    networks:
+      - spark-net
+    labels: *project-labels
+    cpus: ${SPARK_HISTORY_CPU_LIMIT:-0.5}
+    mem_limit: ${SPARK_HISTORY_MEMORY_LIMIT:-1g}
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent http://127.0.0.1:18080/ >/dev/null"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 20s
+
+  builder:
+    profiles: ["tools"]
+    image: ${SPARK_BUILDER_IMAGE:-local/spark-duckdb-backend:builder}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      target: builder
+      args:
+        JAVA_BUILD_IMAGE: ${JAVA_BUILD_IMAGE}
+        SPARK_VERSION: ${SPARK_VERSION}
+        SPARK_DIST_URL: ${SPARK_DIST_URL}
+        SPARK_DIST_SHA512_URL: ${SPARK_DIST_SHA512_URL}
+        SPARK_DIST_ASC_URL: ${SPARK_DIST_ASC_URL}
+        SBT_VERSION: ${SBT_VERSION:-1.13.1}
+        SPARK_UID: ${SPARK_UID:-1000}
+        SPARK_GID: ${SPARK_GID:-1000}
+      labels: *project-labels
+    init: true
+    working_dir: /workspace
+    command: ["sleep", "infinity"]
+    stdin_open: true
+    tty: true
+    depends_on:
+      spark-master:
+        condition: service_healthy
+    volumes:
+      - .:/workspace
+      - spark-data:/data
+      - spark-eventlog:/var/lib/spark/eventlog
+      - spark-work:/var/lib/spark/work
+      - duckdb-temp:/var/lib/duckdb/tmp
+      - sbt-cache:/home/spark/.sbt
+      - ivy-cache:/home/spark/.ivy2
+    networks:
+      - spark-net
+    labels: *project-labels
+    cpus: ${BUILDER_CPU_LIMIT:-4.0}
+    mem_limit: ${BUILDER_MEMORY_LIMIT:-6g}
+
+networks:
+  spark-net:
+    driver: bridge
+    labels: *project-labels
+
+volumes:
+  spark-data:
+    labels: *project-labels
+  spark-eventlog:
+    labels: *project-labels
+  spark-work:
+    labels: *project-labels
+  duckdb-temp:
+    labels: *project-labels
+  sbt-cache:
+    labels: *project-labels
+  ivy-cache:
+    labels: *project-labels
