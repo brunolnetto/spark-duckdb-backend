@@ -64,7 +64,11 @@ object SqlExpressionTranslator {
       inList(expression, child, list)
     case InSet(child, values) =>
       val literals = values.toSeq.map(value => Literal.create(value, child.dataType))
-      inList(expression, child, literals)
+      inList(expression, child, literals).map {
+        case SqlIn(translatedChild, translatedValues) =>
+          SqlIn(translatedChild, translatedValues.sortBy(SqlRenderer.render))
+        case other => other
+      }
 
     case other =>
       unsupported(other, "expression is outside the version-1 translation allowlist")
