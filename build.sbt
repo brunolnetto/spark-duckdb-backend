@@ -67,7 +67,7 @@ val sharedSettings = Seq(
   assembly / assemblyMergeStrategy := {
     val previous = (assembly / assemblyMergeStrategy).value
     {
-      case PathList("META-INF", "services", _ @ _*) => MergeStrategy.concat
+      case PathList("META-INF", "services", xs @ _*) => MergeStrategy.concat
       case PathList("META-INF", xs @ _*)
           if xs.exists(name => Set("sf", "rsa", "dsa", "ec").exists(ext =>
             name.toLowerCase.endsWith("." + ext))) =>
