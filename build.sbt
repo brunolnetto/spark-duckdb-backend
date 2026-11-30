@@ -66,7 +66,7 @@ val sharedSettings = Seq(
   assembly / assemblyJarName := s"${name.value}-${version.value}-assembly.jar",
   assembly / assemblyOption := (assembly / assemblyOption).value.withIncludeScala(false),
   assembly / assemblyMergeStrategy := {
-    val previous = (assembly / assemblyMergeStrategy).value
+    val previous = (assembly / assemblyMergeStrategy).value;
     {
       case PathList("META-INF", "services", xs @ _*) => MergeStrategy.concat
       case PathList("META-INF", xs @ _*)
