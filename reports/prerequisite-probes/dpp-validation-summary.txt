@@ -1,0 +1,34 @@
+12:========== Spark hooks: AQE=true wholeStageCodegen=true ==========
+161:[spark-hooks-probe] scan=plain-0 taskPartitions=99 filePartitions=99 fileSplits=99 wholeFileSplits=0 partialOrUnknown=99 hasDynamicPruningFilter=false
+188:[spark-hooks-probe] selected-groups-optimized-plan:
+246:[spark-hooks-probe] scan=dynamic-pruning-0 taskPartitions=19 filePartitions=19 fileSplits=21 wholeFileSplits=0 partialOrUnknown=21 hasDynamicPruningFilter=true
+247:[spark-hooks-probe] partition-filter=isnotnull(grp#20)
+248:[spark-hooks-probe] partition-filter=dynamicpruningexpression(grp#20 IN dynamicpruning#22)
+269:[spark-hooks-probe] query-complete plainRows=50000 plainChecksum=2499950000 dppRows=18750 aqe=true wholeStage=true dpp=true
+270:[spark-hooks-probe] hook-counts pre=12 post=12
+273:========== Spark hooks: AQE=true wholeStageCodegen=false ==========
+421:[spark-hooks-probe] scan=plain-0 taskPartitions=99 filePartitions=99 fileSplits=99 wholeFileSplits=0 partialOrUnknown=99 hasDynamicPruningFilter=false
+448:[spark-hooks-probe] selected-groups-optimized-plan:
+503:[spark-hooks-probe] scan=dynamic-pruning-0 taskPartitions=19 filePartitions=19 fileSplits=21 wholeFileSplits=0 partialOrUnknown=21 hasDynamicPruningFilter=true
+504:[spark-hooks-probe] partition-filter=isnotnull(grp#20)
+505:[spark-hooks-probe] partition-filter=dynamicpruningexpression(grp#20 IN dynamicpruning#22)
+526:[spark-hooks-probe] query-complete plainRows=50000 plainChecksum=2499950000 dppRows=18750 aqe=true wholeStage=false dpp=true
+527:[spark-hooks-probe] hook-counts pre=11 post=11
+530:========== Spark hooks: AQE=false wholeStageCodegen=true ==========
+675:[spark-hooks-probe] scan=plain-0 taskPartitions=99 filePartitions=99 fileSplits=99 wholeFileSplits=0 partialOrUnknown=99 hasDynamicPruningFilter=false
+698:[spark-hooks-probe] selected-groups-optimized-plan:
+722:[spark-hooks-probe] scan=dynamic-pruning-0 taskPartitions=19 filePartitions=19 fileSplits=21 wholeFileSplits=0 partialOrUnknown=21 hasDynamicPruningFilter=true
+723:[spark-hooks-probe] partition-filter=isnotnull(grp#20)
+724:[spark-hooks-probe] partition-filter=dynamicpruningexpression(grp#20 IN dynamicpruning#22)
+745:[spark-hooks-probe] query-complete plainRows=50000 plainChecksum=2499950000 dppRows=18750 aqe=false wholeStage=true dpp=true
+746:[spark-hooks-probe] hook-counts pre=5 post=5
+749:========== Spark hooks: AQE=false wholeStageCodegen=false ==========
+893:[spark-hooks-probe] scan=plain-0 taskPartitions=99 filePartitions=99 fileSplits=99 wholeFileSplits=0 partialOrUnknown=99 hasDynamicPruningFilter=false
+916:[spark-hooks-probe] selected-groups-optimized-plan:
+939:[spark-hooks-probe] scan=dynamic-pruning-0 taskPartitions=19 filePartitions=19 fileSplits=21 wholeFileSplits=0 partialOrUnknown=21 hasDynamicPruningFilter=true
+940:[spark-hooks-probe] partition-filter=isnotnull(grp#20)
+941:[spark-hooks-probe] partition-filter=dynamicpruningexpression(grp#20 IN dynamicpruning#22)
+962:[spark-hooks-probe] query-complete plainRows=50000 plainChecksum=2499950000 dppRows=18750 aqe=false wholeStage=false dpp=true
+963:[spark-hooks-probe] hook-counts pre=5 post=5
+981:[duckdb-arrow-probe] SUCCESS rows=4097 batches=9 allocatorBeforeClose=217 allocatorAfterClose=0
+983:[prerequisite-probes] All probe processes completed successfully.

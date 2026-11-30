@@ -1,0 +1,438 @@
+Spark Executor Command: "/opt/java/openjdk/bin/java" "-cp" "/opt/spark/conf/:/opt/spark/jars/slf4j-api-2.0.17.jar:/opt/spark/jars/*" "-Xmx512M" "-Dspark.driver.port=39595" "-Dspark.history.ui.port=18080" "-Djava.net.preferIPv6Addresses=false" "-XX:+IgnoreUnrecognizedVMOptions" "--add-modules=jdk.incubator.vector" "--add-opens=java.base/java.lang=ALL-UNNAMED" "--add-opens=java.base/java.lang.invoke=ALL-UNNAMED" "--add-opens=java.base/java.lang.reflect=ALL-UNNAMED" "--add-opens=java.base/java.io=ALL-UNNAMED" "--add-opens=java.base/java.net=ALL-UNNAMED" "--add-opens=java.base/java.nio=ALL-UNNAMED" "--add-opens=java.base/java.util=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent=ALL-UNNAMED" "--add-opens=java.base/java.util.concurrent.atomic=ALL-UNNAMED" "--add-opens=java.base/jdk.internal.ref=ALL-UNNAMED" "--add-opens=java.base/sun.nio.ch=ALL-UNNAMED" "--add-opens=java.base/sun.nio.cs=ALL-UNNAMED" "--add-opens=java.base/sun.security.action=ALL-UNNAMED" "--add-opens=java.base/sun.util.calendar=ALL-UNNAMED" "--add-opens=java.security.jgss/sun.security.krb5=ALL-UNNAMED" "-Djdk.reflect.useDirectMethodHandle=false" "-Dio.netty.tryReflectionSetAccessible=true" "-Dio.netty.allocator.type=pooled" "-Dio.netty.handler.ssl.defaultEndpointVerificationAlgorithm=NONE" "--enable-native-access=ALL-UNNAMED" "org.apache.spark.executor.CoarseGrainedExecutorBackend" "--driver-url" "spark://CoarseGrainedScheduler@2ae8b3c118a5:39595" "--executor-id" "0" "--hostname" "172.19.0.2" "--cores" "1" "--app-id" "app-20261130224818-0000" "--worker-url" "spark://Worker@172.19.0.2:39515" "--resourceProfileId" "0"
+========================================
+
+WARNING: Using incubator modules: jdk.incubator.vector
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 22:48:43 INFO CoarseGrainedExecutorBackend: Started daemon with process name: 6023@2ae8b3c118a5
+26/11/30 22:48:43 INFO SignalUtils: Registering signal handler for TERM
+26/11/30 22:48:43 INFO SignalUtils: Registering signal handler for HUP
+26/11/30 22:48:43 INFO SignalUtils: Registering signal handler for INT
+26/11/30 22:48:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/11/30 22:48:53 INFO SecurityManager: Changing view acls to: spark
+26/11/30 22:48:53 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 22:48:53 INFO SecurityManager: Changing view acls groups to: spark
+26/11/30 22:48:53 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/30 22:48:53 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/30 22:48:59 INFO TransportClientFactory: Successfully created connection to 2ae8b3c118a5/172.19.0.2:39595 after 1335 ms (0 ms spent in bootstraps)
+Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
+26/11/30 22:49:04 INFO SecurityManager: Changing view acls to: spark
+26/11/30 22:49:04 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 22:49:04 INFO SecurityManager: Changing view acls groups to: spark
+26/11/30 22:49:04 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/30 22:49:04 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/30 22:49:05 INFO TransportClientFactory: Successfully created connection to 2ae8b3c118a5/172.19.0.2:39595 after 72 ms (0 ms spent in bootstraps)
+26/11/30 22:49:07 INFO DiskBlockManager: Created local directory at /var/lib/spark/work/spark-1436ca48-8ad5-477c-8739-1461fc3482c4/executor-6a83a27c-16f9-43c4-bdcf-f487ac4241be/blockmgr-f50bd6b3-2ca0-49f5-a873-a5072413409b
+26/11/30 22:49:10 INFO CoarseGrainedExecutorBackend: Connecting to driver: spark://CoarseGrainedScheduler@2ae8b3c118a5:39595
+26/11/30 22:49:10 INFO SecurityManager: Changing view acls to: spark
+26/11/30 22:49:10 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 22:49:10 INFO SecurityManager: Changing view acls groups to: spark
+26/11/30 22:49:10 INFO WorkerWatcher: Connecting to worker spark://Worker@172.19.0.2:39515
+26/11/30 22:49:10 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/30 22:49:10 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/30 22:49:10 INFO TransportClientFactory: Successfully created connection to /172.19.0.2:39515 after 26 ms (0 ms spent in bootstraps)
+26/11/30 22:49:10 INFO WorkerWatcher: Successfully connected to spark://Worker@172.19.0.2:39515
+26/11/30 22:49:10 INFO ResourceUtils: ==============================================================
+26/11/30 22:49:10 INFO ResourceUtils: No custom resources configured for spark.executor.
+26/11/30 22:49:10 INFO ResourceUtils: ==============================================================
+26/11/30 22:49:11 INFO CoarseGrainedExecutorBackend: Successfully registered with driver
+26/11/30 22:49:11 INFO Executor: Starting executor ID 0 on host 172.19.0.2
+26/11/30 22:49:11 INFO Executor: OS info Linux, 6.18.58.1-microsoft-standard-WSL2, amd64
+26/11/30 22:49:11 INFO Executor: Java version 17.0.21.1+2
+26/11/30 22:49:12 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 46531.
+26/11/30 22:49:12 INFO NettyBlockTransferService: Server created on 172.19.0.2:46531
+26/11/30 22:49:12 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/30 22:49:13 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(0, 172.19.0.2, 46531, None)
+26/11/30 22:49:13 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(0, 172.19.0.2, 46531, None)
+26/11/30 22:49:13 INFO BlockManager: Initialized BlockManager: BlockManagerId(0, 172.19.0.2, 46531, None)
+26/11/30 22:49:13 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/30 22:49:13 INFO Executor: Created or updated repl class loader org.apache.spark.util.MutableURLClassLoader@2a370a08 for default.
+26/11/30 22:49:13 INFO Executor: Fetching spark://2ae8b3c118a5:39595/jars/spark-hooks-spike-0.1.0-SNAPSHOT-assembly.jar with timestamp 1796078883766
+26/11/30 22:49:13 INFO TransportClientFactory: Successfully created connection to 2ae8b3c118a5/172.19.0.2:39595 after 11 ms (0 ms spent in bootstraps)
+26/11/30 22:49:13 INFO Utils: Fetching spark://2ae8b3c118a5:39595/jars/spark-hooks-spike-0.1.0-SNAPSHOT-assembly.jar to /var/lib/spark/work/spark-1436ca48-8ad5-477c-8739-1461fc3482c4/executor-6a83a27c-16f9-43c4-bdcf-f487ac4241be/spark-ad4c06b1-6655-45b3-b4bb-fb9f49af59d8/fetchFileTemp2047345140799853414.tmp
+26/11/30 22:49:24 INFO Utils: Copying /var/lib/spark/work/spark-1436ca48-8ad5-477c-8739-1461fc3482c4/executor-6a83a27c-16f9-43c4-bdcf-f487ac4241be/spark-ad4c06b1-6655-45b3-b4bb-fb9f49af59d8/-14962676821796078883766_cache to /opt/spark-4.1.4-bin-hadoop3/work/app-20261130224818-0000/0/./spark-hooks-spike-0.1.0-SNAPSHOT-assembly.jar
+26/11/30 22:49:47 INFO Executor: Adding file:/opt/spark-4.1.4-bin-hadoop3/work/app-20261130224818-0000/0/./spark-hooks-spike-0.1.0-SNAPSHOT-assembly.jar to class loader default
+[spark-hooks-probe] executor-plugin-init
+26/11/30 22:49:47 INFO ExecutorPluginContainer: Initialized executor component for plugin io.github.brunolnetto.sparkduckdb.spikes.sparkhooks.SparkHooksProbePlugin.
+26/11/30 22:49:47 INFO SecurityManager: Changing view acls to: spark
+26/11/30 22:49:47 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 22:49:47 INFO SecurityManager: Changing view acls groups to: spark
+26/11/30 22:49:47 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/30 22:49:47 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/30 22:49:47 INFO CoarseGrainedExecutorBackend: Got assigned task 0
+26/11/30 22:49:47 INFO Executor: Starting executor with user classpath (userClassPathFirst = false): ''
+26/11/30 22:49:47 INFO Executor: Using REPL class URI: spark://2ae8b3c118a5:39595/artifacts/69b25d33-9429-4523-be96-917f50f26b9e/classes/
+26/11/30 22:49:47 INFO Executor: Created or updated repl class loader org.apache.spark.executor.ExecutorClassLoader@7fb32e9b for 69b25d33-9429-4523-be96-917f50f26b9e.
+26/11/30 22:49:47 INFO Executor: Running task 0.0 in stage 0.0 (TID 0)
+26/11/30 22:49:47 INFO TorrentBroadcast: Started reading broadcast variable 0 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:49:48 INFO TransportClientFactory: Successfully created connection to 2ae8b3c118a5/172.19.0.2:37929 after 62 ms (0 ms spent in bootstraps)
+26/11/30 22:49:48 INFO MemoryStore: MemoryStore started with capacity 127.2 MiB
+26/11/30 22:49:48 INFO MemoryStore: Block broadcast_0_piece0 stored as bytes in memory (estimated size 7.4 KiB, free 127.2 MiB)
+26/11/30 22:49:48 INFO TorrentBroadcast: Reading broadcast variable 0 took 223 ms
+26/11/30 22:49:48 INFO MemoryStore: Block broadcast_0 stored as values in memory (estimated size 14.8 KiB, free 127.2 MiB)
+26/11/30 22:49:54 INFO CodeGenerator: Code generated in 2592.836061 ms
+26/11/30 22:49:54 INFO SecurityManager: Changing view acls to: spark
+26/11/30 22:49:54 INFO SecurityManager: Changing modify acls to: spark
+26/11/30 22:49:54 INFO SecurityManager: Changing view acls groups to: spark
+26/11/30 22:49:54 INFO SecurityManager: Changing modify acls groups to: spark
+26/11/30 22:49:54 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: spark groups with view permissions: EMPTY; users with modify permissions: spark; groups with modify permissions: EMPTY; RPC SSL disabled
+26/11/30 22:49:55 INFO Executor: Finished task 0.0 in stage 0.0 (TID 0). 1811 bytes result sent to driver
+26/11/30 22:49:59 INFO CoarseGrainedExecutorBackend: Got assigned task 2
+26/11/30 22:49:59 INFO Executor: Running task 0.0 in stage 2.0 (TID 2)
+26/11/30 22:49:59 INFO MapOutputTrackerWorker: Updating epoch to 1 and clearing cache
+26/11/30 22:49:59 INFO TorrentBroadcast: Started reading broadcast variable 1 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:49:59 INFO MemoryStore: Block broadcast_1_piece0 stored as bytes in memory (estimated size 86.0 KiB, free 127.1 MiB)
+26/11/30 22:49:59 INFO TorrentBroadcast: Reading broadcast variable 1 took 34 ms
+26/11/30 22:49:59 INFO MemoryStore: Block broadcast_1 stored as values in memory (estimated size 237.5 KiB, free 126.9 MiB)
+26/11/30 22:49:59 INFO MapOutputTrackerWorker: Don't have map outputs for shuffle 0, fetching them
+26/11/30 22:49:59 INFO MapOutputTrackerWorker: Doing the fetch; tracker endpoint = NettyRpcEndpointRef(spark://MapOutputTracker@2ae8b3c118a5:39595)
+26/11/30 22:49:59 INFO MapOutputTrackerWorker: Got the map output locations
+26/11/30 22:49:59 INFO ShuffleBlockFetcherIterator: Getting 2 (832.0 KiB) non-empty blocks including 1 (416.0 KiB) local and 0 (0.0 B) host-local and 0 (0.0 B) push-merged-local and 1 (416.0 KiB) remote blocks
+26/11/30 22:49:59 INFO TransportClientFactory: Successfully created connection to /172.19.0.2:38489 after 3 ms (0 ms spent in bootstraps)
+26/11/30 22:49:59 INFO ShuffleBlockFetcherIterator: Started 1 remote fetches in 84 ms
+26/11/30 22:49:59 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/11/30 22:49:59 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/11/30 22:50:00 INFO SQLHadoopMapReduceCommitProtocol: Using user defined output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/11/30 22:50:00 INFO FileOutputCommitter: File Output Committer Algorithm version is 1
+26/11/30 22:50:00 INFO FileOutputCommitter: FileOutputCommitter skip cleanup _temporary folders under output directory:false, ignore cleanup failures: false
+26/11/30 22:50:00 INFO SQLHadoopMapReduceCommitProtocol: Using output committer class org.apache.parquet.hadoop.ParquetOutputCommitter
+26/11/30 22:50:00 INFO CodecConfig: Compression: SNAPPY
+26/11/30 22:50:00 INFO CodecConfig: Compression: SNAPPY
+26/11/30 22:50:00 INFO ParquetOutputFormat: ParquetRecordWriter [block size: 134217728b, row group padding size: 8388608b, validating: false]
+26/11/30 22:50:00 INFO CodecPool: Got brand-new compressor [.snappy]
+26/11/30 22:50:03 INFO FileOutputCommitter: Saved output of task 'attempt_202611302249587039466856346295005_0002_m_000000_2' to file:/tmp/spark-hooks-probe18009600004311724347/plain-parquet/_temporary/0/task_202611302249587039466856346295005_0002_m_000000
+26/11/30 22:50:03 INFO SparkHadoopMapRedUtil: attempt_202611302249587039466856346295005_0002_m_000000_2: Committed. Elapsed time: 6 ms.
+26/11/30 22:50:03 INFO Executor: Finished task 0.0 in stage 2.0 (TID 2). 4911 bytes result sent to driver
+26/11/30 22:50:10 INFO CoarseGrainedExecutorBackend: Got assigned task 5
+26/11/30 22:50:10 INFO Executor: Running task 1.0 in stage 4.0 (TID 5)
+26/11/30 22:50:10 INFO TorrentBroadcast: Started reading broadcast variable 4 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:50:10 INFO MemoryStore: Block broadcast_4_piece0 stored as bytes in memory (estimated size 7.8 KiB, free 127.2 MiB)
+26/11/30 22:50:10 INFO TorrentBroadcast: Reading broadcast variable 4 took 87 ms
+26/11/30 22:50:10 INFO MemoryStore: Block broadcast_4 stored as values in memory (estimated size 16.5 KiB, free 127.2 MiB)
+26/11/30 22:50:11 INFO CodeGenerator: Code generated in 78.246284 ms
+26/11/30 22:50:11 INFO CodeGenerator: Code generated in 114.221278 ms
+26/11/30 22:50:11 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 4096-8192, partition values: [empty row]
+26/11/30 22:50:11 INFO TorrentBroadcast: Started reading broadcast variable 3 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:50:11 INFO MemoryStore: Block broadcast_3_piece0 stored as bytes in memory (estimated size 40.0 KiB, free 127.1 MiB)
+26/11/30 22:50:11 INFO TorrentBroadcast: Reading broadcast variable 3 took 123 ms
+26/11/30 22:50:12 INFO MemoryStore: Block broadcast_3 stored as values in memory (estimated size 424.4 KiB, free 126.7 MiB)
+26/11/30 22:50:12 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:13 INFO Executor: Finished task 1.0 in stage 4.0 (TID 5). 1847 bytes result sent to driver
+26/11/30 22:50:13 INFO CoarseGrainedExecutorBackend: Got assigned task 7
+26/11/30 22:50:13 INFO Executor: Running task 3.0 in stage 4.0 (TID 7)
+26/11/30 22:50:13 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 12288-16384, partition values: [empty row]
+26/11/30 22:50:13 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:13 INFO Executor: Finished task 3.0 in stage 4.0 (TID 7). 1761 bytes result sent to driver
+26/11/30 22:50:13 INFO CoarseGrainedExecutorBackend: Got assigned task 9
+26/11/30 22:50:13 INFO Executor: Running task 5.0 in stage 4.0 (TID 9)
+26/11/30 22:50:13 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 20480-24576, partition values: [empty row]
+26/11/30 22:50:13 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:13 INFO Executor: Finished task 5.0 in stage 4.0 (TID 9). 1847 bytes result sent to driver
+26/11/30 22:50:13 INFO CoarseGrainedExecutorBackend: Got assigned task 11
+26/11/30 22:50:13 INFO Executor: Running task 7.0 in stage 4.0 (TID 11)
+26/11/30 22:50:13 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 28672-32768, partition values: [empty row]
+26/11/30 22:50:13 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:14 INFO Executor: Finished task 7.0 in stage 4.0 (TID 11). 1804 bytes result sent to driver
+26/11/30 22:50:14 INFO CoarseGrainedExecutorBackend: Got assigned task 13
+26/11/30 22:50:14 INFO Executor: Running task 9.0 in stage 4.0 (TID 13)
+26/11/30 22:50:14 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 36864-40960, partition values: [empty row]
+26/11/30 22:50:14 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:14 INFO Executor: Finished task 9.0 in stage 4.0 (TID 13). 1804 bytes result sent to driver
+26/11/30 22:50:14 INFO CoarseGrainedExecutorBackend: Got assigned task 15
+26/11/30 22:50:14 INFO Executor: Running task 11.0 in stage 4.0 (TID 15)
+26/11/30 22:50:14 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 45056-49152, partition values: [empty row]
+26/11/30 22:50:14 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:14 INFO Executor: Finished task 11.0 in stage 4.0 (TID 15). 1761 bytes result sent to driver
+26/11/30 22:50:14 INFO CoarseGrainedExecutorBackend: Got assigned task 17
+26/11/30 22:50:14 INFO Executor: Running task 13.0 in stage 4.0 (TID 17)
+26/11/30 22:50:14 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 53248-57344, partition values: [empty row]
+26/11/30 22:50:14 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:14 INFO Executor: Finished task 13.0 in stage 4.0 (TID 17). 1804 bytes result sent to driver
+26/11/30 22:50:14 INFO CoarseGrainedExecutorBackend: Got assigned task 19
+26/11/30 22:50:14 INFO Executor: Running task 15.0 in stage 4.0 (TID 19)
+26/11/30 22:50:14 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 61440-65536, partition values: [empty row]
+26/11/30 22:50:14 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:14 INFO Executor: Finished task 15.0 in stage 4.0 (TID 19). 1804 bytes result sent to driver
+26/11/30 22:50:14 INFO CoarseGrainedExecutorBackend: Got assigned task 21
+26/11/30 22:50:14 INFO Executor: Running task 17.0 in stage 4.0 (TID 21)
+26/11/30 22:50:14 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 69632-73728, partition values: [empty row]
+26/11/30 22:50:14 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:14 INFO Executor: Finished task 17.0 in stage 4.0 (TID 21). 1804 bytes result sent to driver
+26/11/30 22:50:14 INFO CoarseGrainedExecutorBackend: Got assigned task 24
+26/11/30 22:50:14 INFO Executor: Running task 20.0 in stage 4.0 (TID 24)
+26/11/30 22:50:15 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 81920-86016, partition values: [empty row]
+26/11/30 22:50:15 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:15 INFO Executor: Finished task 20.0 in stage 4.0 (TID 24). 1804 bytes result sent to driver
+26/11/30 22:50:15 INFO CoarseGrainedExecutorBackend: Got assigned task 26
+26/11/30 22:50:15 INFO Executor: Running task 22.0 in stage 4.0 (TID 26)
+26/11/30 22:50:15 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 90112-94208, partition values: [empty row]
+26/11/30 22:50:15 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:15 INFO Executor: Finished task 22.0 in stage 4.0 (TID 26). 1761 bytes result sent to driver
+26/11/30 22:50:15 INFO CoarseGrainedExecutorBackend: Got assigned task 27
+26/11/30 22:50:15 INFO Executor: Running task 23.0 in stage 4.0 (TID 27)
+26/11/30 22:50:15 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 94208-98304, partition values: [empty row]
+26/11/30 22:50:15 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:15 INFO Executor: Finished task 23.0 in stage 4.0 (TID 27). 1804 bytes result sent to driver
+26/11/30 22:50:15 INFO CoarseGrainedExecutorBackend: Got assigned task 29
+26/11/30 22:50:15 INFO Executor: Running task 25.0 in stage 4.0 (TID 29)
+26/11/30 22:50:15 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 102400-106496, partition values: [empty row]
+26/11/30 22:50:15 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:15 INFO Executor: Finished task 25.0 in stage 4.0 (TID 29). 1761 bytes result sent to driver
+26/11/30 22:50:15 INFO CoarseGrainedExecutorBackend: Got assigned task 31
+26/11/30 22:50:15 INFO Executor: Running task 27.0 in stage 4.0 (TID 31)
+26/11/30 22:50:15 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 110592-114688, partition values: [empty row]
+26/11/30 22:50:15 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:16 INFO Executor: Finished task 27.0 in stage 4.0 (TID 31). 1804 bytes result sent to driver
+26/11/30 22:50:16 INFO CoarseGrainedExecutorBackend: Got assigned task 34
+26/11/30 22:50:16 INFO Executor: Running task 30.0 in stage 4.0 (TID 34)
+26/11/30 22:50:16 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 122880-126976, partition values: [empty row]
+26/11/30 22:50:16 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:16 INFO Executor: Finished task 30.0 in stage 4.0 (TID 34). 1761 bytes result sent to driver
+26/11/30 22:50:16 INFO CoarseGrainedExecutorBackend: Got assigned task 36
+26/11/30 22:50:16 INFO Executor: Running task 32.0 in stage 4.0 (TID 36)
+26/11/30 22:50:16 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 131072-135168, partition values: [empty row]
+26/11/30 22:50:16 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:16 INFO Executor: Finished task 32.0 in stage 4.0 (TID 36). 1804 bytes result sent to driver
+26/11/30 22:50:16 INFO CoarseGrainedExecutorBackend: Got assigned task 38
+26/11/30 22:50:16 INFO Executor: Running task 34.0 in stage 4.0 (TID 38)
+26/11/30 22:50:16 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 139264-143360, partition values: [empty row]
+26/11/30 22:50:16 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:16 INFO Executor: Finished task 34.0 in stage 4.0 (TID 38). 1804 bytes result sent to driver
+26/11/30 22:50:16 INFO CoarseGrainedExecutorBackend: Got assigned task 40
+26/11/30 22:50:16 INFO Executor: Running task 36.0 in stage 4.0 (TID 40)
+26/11/30 22:50:16 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 147456-151552, partition values: [empty row]
+26/11/30 22:50:16 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:16 INFO Executor: Finished task 36.0 in stage 4.0 (TID 40). 1761 bytes result sent to driver
+26/11/30 22:50:17 INFO CoarseGrainedExecutorBackend: Got assigned task 42
+26/11/30 22:50:17 INFO Executor: Running task 38.0 in stage 4.0 (TID 42)
+26/11/30 22:50:17 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 155648-159744, partition values: [empty row]
+26/11/30 22:50:17 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:17 INFO Executor: Finished task 38.0 in stage 4.0 (TID 42). 1761 bytes result sent to driver
+26/11/30 22:50:17 INFO CoarseGrainedExecutorBackend: Got assigned task 44
+26/11/30 22:50:17 INFO Executor: Running task 40.0 in stage 4.0 (TID 44)
+26/11/30 22:50:17 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 163840-167936, partition values: [empty row]
+26/11/30 22:50:17 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:17 INFO Executor: Finished task 40.0 in stage 4.0 (TID 44). 1804 bytes result sent to driver
+26/11/30 22:50:17 INFO CoarseGrainedExecutorBackend: Got assigned task 46
+26/11/30 22:50:17 INFO Executor: Running task 42.0 in stage 4.0 (TID 46)
+26/11/30 22:50:17 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 172032-176128, partition values: [empty row]
+26/11/30 22:50:17 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:17 INFO Executor: Finished task 42.0 in stage 4.0 (TID 46). 1804 bytes result sent to driver
+26/11/30 22:50:17 INFO CoarseGrainedExecutorBackend: Got assigned task 48
+26/11/30 22:50:17 INFO Executor: Running task 44.0 in stage 4.0 (TID 48)
+26/11/30 22:50:18 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 180224-184320, partition values: [empty row]
+26/11/30 22:50:18 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:18 INFO Executor: Finished task 44.0 in stage 4.0 (TID 48). 1804 bytes result sent to driver
+26/11/30 22:50:18 INFO CoarseGrainedExecutorBackend: Got assigned task 51
+26/11/30 22:50:18 INFO Executor: Running task 47.0 in stage 4.0 (TID 51)
+26/11/30 22:50:18 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 192512-196608, partition values: [empty row]
+26/11/30 22:50:18 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:18 INFO Executor: Finished task 47.0 in stage 4.0 (TID 51). 1804 bytes result sent to driver
+26/11/30 22:50:18 INFO CoarseGrainedExecutorBackend: Got assigned task 53
+26/11/30 22:50:18 INFO Executor: Running task 49.0 in stage 4.0 (TID 53)
+26/11/30 22:50:18 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 200704-204800, partition values: [empty row]
+26/11/30 22:50:18 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:18 INFO CodecPool: Got brand-new decompressor [.snappy]
+26/11/30 22:50:19 INFO Executor: Finished task 49.0 in stage 4.0 (TID 53). 421604 bytes result sent to driver
+26/11/30 22:50:19 INFO CoarseGrainedExecutorBackend: Got assigned task 61
+26/11/30 22:50:19 INFO Executor: Running task 57.0 in stage 4.0 (TID 61)
+26/11/30 22:50:19 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 233472-237568, partition values: [empty row]
+26/11/30 22:50:19 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:19 INFO Executor: Finished task 57.0 in stage 4.0 (TID 61). 1761 bytes result sent to driver
+26/11/30 22:50:20 INFO CoarseGrainedExecutorBackend: Got assigned task 65
+26/11/30 22:50:20 INFO Executor: Running task 61.0 in stage 4.0 (TID 65)
+26/11/30 22:50:20 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 249856-253952, partition values: [empty row]
+26/11/30 22:50:20 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:20 INFO Executor: Finished task 61.0 in stage 4.0 (TID 65). 1761 bytes result sent to driver
+26/11/30 22:50:20 INFO CoarseGrainedExecutorBackend: Got assigned task 67
+26/11/30 22:50:20 INFO Executor: Running task 63.0 in stage 4.0 (TID 67)
+26/11/30 22:50:20 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 258048-262144, partition values: [empty row]
+26/11/30 22:50:20 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:20 INFO Executor: Finished task 63.0 in stage 4.0 (TID 67). 1761 bytes result sent to driver
+26/11/30 22:50:20 INFO CoarseGrainedExecutorBackend: Got assigned task 69
+26/11/30 22:50:20 INFO Executor: Running task 65.0 in stage 4.0 (TID 69)
+26/11/30 22:50:20 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 266240-270336, partition values: [empty row]
+26/11/30 22:50:20 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:20 INFO Executor: Finished task 65.0 in stage 4.0 (TID 69). 1761 bytes result sent to driver
+26/11/30 22:50:20 INFO CoarseGrainedExecutorBackend: Got assigned task 70
+26/11/30 22:50:20 INFO Executor: Running task 66.0 in stage 4.0 (TID 70)
+26/11/30 22:50:20 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 270336-274432, partition values: [empty row]
+26/11/30 22:50:20 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:20 INFO Executor: Finished task 66.0 in stage 4.0 (TID 70). 1761 bytes result sent to driver
+26/11/30 22:50:20 INFO CoarseGrainedExecutorBackend: Got assigned task 73
+26/11/30 22:50:20 INFO Executor: Running task 69.0 in stage 4.0 (TID 73)
+26/11/30 22:50:20 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 282624-286720, partition values: [empty row]
+26/11/30 22:50:20 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:20 INFO Executor: Finished task 69.0 in stage 4.0 (TID 73). 1761 bytes result sent to driver
+26/11/30 22:50:20 INFO CoarseGrainedExecutorBackend: Got assigned task 75
+26/11/30 22:50:20 INFO Executor: Running task 71.0 in stage 4.0 (TID 75)
+26/11/30 22:50:20 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 290816-294912, partition values: [empty row]
+26/11/30 22:50:20 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:21 INFO Executor: Finished task 71.0 in stage 4.0 (TID 75). 1847 bytes result sent to driver
+26/11/30 22:50:21 INFO CoarseGrainedExecutorBackend: Got assigned task 77
+26/11/30 22:50:21 INFO Executor: Running task 73.0 in stage 4.0 (TID 77)
+26/11/30 22:50:21 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 299008-303104, partition values: [empty row]
+26/11/30 22:50:21 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:21 INFO Executor: Finished task 73.0 in stage 4.0 (TID 77). 1761 bytes result sent to driver
+26/11/30 22:50:21 INFO CoarseGrainedExecutorBackend: Got assigned task 79
+26/11/30 22:50:21 INFO Executor: Running task 75.0 in stage 4.0 (TID 79)
+26/11/30 22:50:21 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 307200-311296, partition values: [empty row]
+26/11/30 22:50:21 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:21 INFO Executor: Finished task 75.0 in stage 4.0 (TID 79). 1804 bytes result sent to driver
+26/11/30 22:50:21 INFO CoarseGrainedExecutorBackend: Got assigned task 81
+26/11/30 22:50:21 INFO Executor: Running task 77.0 in stage 4.0 (TID 81)
+26/11/30 22:50:21 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 315392-319488, partition values: [empty row]
+26/11/30 22:50:21 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:21 INFO Executor: Finished task 77.0 in stage 4.0 (TID 81). 1761 bytes result sent to driver
+26/11/30 22:50:21 INFO CoarseGrainedExecutorBackend: Got assigned task 83
+26/11/30 22:50:21 INFO Executor: Running task 79.0 in stage 4.0 (TID 83)
+26/11/30 22:50:21 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 323584-327680, partition values: [empty row]
+26/11/30 22:50:21 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:21 INFO Executor: Finished task 79.0 in stage 4.0 (TID 83). 1761 bytes result sent to driver
+26/11/30 22:50:21 INFO CoarseGrainedExecutorBackend: Got assigned task 85
+26/11/30 22:50:21 INFO Executor: Running task 81.0 in stage 4.0 (TID 85)
+26/11/30 22:50:21 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 331776-335872, partition values: [empty row]
+26/11/30 22:50:21 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:21 INFO Executor: Finished task 81.0 in stage 4.0 (TID 85). 1761 bytes result sent to driver
+26/11/30 22:50:21 INFO CoarseGrainedExecutorBackend: Got assigned task 87
+26/11/30 22:50:21 INFO Executor: Running task 83.0 in stage 4.0 (TID 87)
+26/11/30 22:50:21 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 339968-344064, partition values: [empty row]
+26/11/30 22:50:21 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:21 INFO Executor: Finished task 83.0 in stage 4.0 (TID 87). 1761 bytes result sent to driver
+26/11/30 22:50:21 INFO CoarseGrainedExecutorBackend: Got assigned task 89
+26/11/30 22:50:21 INFO Executor: Running task 85.0 in stage 4.0 (TID 89)
+26/11/30 22:50:21 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 348160-352256, partition values: [empty row]
+26/11/30 22:50:21 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:21 INFO Executor: Finished task 85.0 in stage 4.0 (TID 89). 1761 bytes result sent to driver
+26/11/30 22:50:22 INFO CoarseGrainedExecutorBackend: Got assigned task 91
+26/11/30 22:50:22 INFO Executor: Running task 87.0 in stage 4.0 (TID 91)
+26/11/30 22:50:22 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 356352-360448, partition values: [empty row]
+26/11/30 22:50:22 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:22 INFO Executor: Finished task 87.0 in stage 4.0 (TID 91). 1847 bytes result sent to driver
+26/11/30 22:50:22 INFO CoarseGrainedExecutorBackend: Got assigned task 93
+26/11/30 22:50:22 INFO Executor: Running task 89.0 in stage 4.0 (TID 93)
+26/11/30 22:50:22 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 364544-368640, partition values: [empty row]
+26/11/30 22:50:22 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:22 INFO Executor: Finished task 89.0 in stage 4.0 (TID 93). 1761 bytes result sent to driver
+26/11/30 22:50:22 INFO CoarseGrainedExecutorBackend: Got assigned task 95
+26/11/30 22:50:22 INFO Executor: Running task 91.0 in stage 4.0 (TID 95)
+26/11/30 22:50:22 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 372736-376832, partition values: [empty row]
+26/11/30 22:50:22 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:22 INFO Executor: Finished task 91.0 in stage 4.0 (TID 95). 1761 bytes result sent to driver
+26/11/30 22:50:22 INFO CoarseGrainedExecutorBackend: Got assigned task 97
+26/11/30 22:50:22 INFO Executor: Running task 93.0 in stage 4.0 (TID 97)
+26/11/30 22:50:22 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 380928-385024, partition values: [empty row]
+26/11/30 22:50:22 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:22 INFO Executor: Finished task 93.0 in stage 4.0 (TID 97). 1761 bytes result sent to driver
+26/11/30 22:50:22 INFO CoarseGrainedExecutorBackend: Got assigned task 99
+26/11/30 22:50:22 INFO Executor: Running task 95.0 in stage 4.0 (TID 99)
+26/11/30 22:50:22 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 389120-393216, partition values: [empty row]
+26/11/30 22:50:22 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:22 INFO Executor: Finished task 95.0 in stage 4.0 (TID 99). 1761 bytes result sent to driver
+26/11/30 22:50:22 INFO CoarseGrainedExecutorBackend: Got assigned task 101
+26/11/30 22:50:22 INFO Executor: Running task 97.0 in stage 4.0 (TID 101)
+26/11/30 22:50:22 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/plain-parquet/part-00000-67c3f095-a96f-4fb4-b191-08564e1b4455-c000.snappy.parquet, range: 397312-401408, partition values: [empty row]
+26/11/30 22:50:22 INFO FilterCompat: Filtering using predicate: noteq(id, null)
+26/11/30 22:50:22 INFO Executor: Finished task 97.0 in stage 4.0 (TID 101). 1761 bytes result sent to driver
+26/11/30 22:50:24 INFO CoarseGrainedExecutorBackend: Got assigned task 104
+26/11/30 22:50:24 INFO Executor: Running task 1.0 in stage 5.0 (TID 104)
+26/11/30 22:50:24 INFO TorrentBroadcast: Started reading broadcast variable 5 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:50:24 INFO MemoryStore: Block broadcast_5_piece0 stored as bytes in memory (estimated size 7.4 KiB, free 126.7 MiB)
+26/11/30 22:50:24 INFO TorrentBroadcast: Reading broadcast variable 5 took 40 ms
+26/11/30 22:50:24 INFO MemoryStore: Block broadcast_5 stored as values in memory (estimated size 14.8 KiB, free 126.7 MiB)
+26/11/30 22:50:25 INFO Executor: Finished task 1.0 in stage 5.0 (TID 104). 1768 bytes result sent to driver
+26/11/30 22:50:37 INFO CoarseGrainedExecutorBackend: Got assigned task 106
+26/11/30 22:50:37 INFO Executor: Running task 0.0 in stage 8.0 (TID 106)
+26/11/30 22:50:37 INFO MapOutputTrackerWorker: Updating epoch to 2 and clearing cache
+26/11/30 22:50:37 INFO TorrentBroadcast: Started reading broadcast variable 7 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:50:37 INFO MemoryStore: Block broadcast_7_piece0 stored as bytes in memory (estimated size 42.1 KiB, free 126.7 MiB)
+26/11/30 22:50:37 INFO TorrentBroadcast: Reading broadcast variable 7 took 27 ms
+26/11/30 22:50:37 INFO MemoryStore: Block broadcast_7 stored as values in memory (estimated size 116.7 KiB, free 126.6 MiB)
+26/11/30 22:50:37 INFO Executor: Finished task 0.0 in stage 8.0 (TID 106). 2005 bytes result sent to driver
+26/11/30 22:50:38 INFO CoarseGrainedExecutorBackend: Got assigned task 108
+26/11/30 22:50:38 INFO Executor: Running task 1.0 in stage 9.0 (TID 108)
+26/11/30 22:50:38 INFO TorrentBroadcast: Started reading broadcast variable 8 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:50:38 INFO MemoryStore: Block broadcast_8_piece0 stored as bytes in memory (estimated size 6.4 KiB, free 126.6 MiB)
+26/11/30 22:50:38 INFO TorrentBroadcast: Reading broadcast variable 8 took 94 ms
+26/11/30 22:50:38 INFO MemoryStore: Block broadcast_8 stored as values in memory (estimated size 13.1 KiB, free 126.6 MiB)
+26/11/30 22:50:38 INFO CodeGenerator: Code generated in 124.461025 ms
+26/11/30 22:50:39 INFO CodeGenerator: Code generated in 281.568063 ms
+26/11/30 22:50:39 INFO Executor: Finished task 1.0 in stage 9.0 (TID 108). 1591 bytes result sent to driver
+26/11/30 22:50:41 INFO CoarseGrainedExecutorBackend: Got assigned task 110
+26/11/30 22:50:41 INFO Executor: Running task 1.0 in stage 10.0 (TID 110)
+26/11/30 22:50:41 INFO TorrentBroadcast: Started reading broadcast variable 11 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:50:41 INFO MemoryStore: Block broadcast_11_piece0 stored as bytes in memory (estimated size 12.2 KiB, free 126.7 MiB)
+26/11/30 22:50:41 INFO TorrentBroadcast: Reading broadcast variable 11 took 82 ms
+26/11/30 22:50:41 INFO MemoryStore: Block broadcast_11 stored as values in memory (estimated size 29.2 KiB, free 126.7 MiB)
+26/11/30 22:50:43 INFO TorrentBroadcast: Started reading broadcast variable 9 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:50:43 INFO MemoryStore: Block broadcast_9_piece0 stored as bytes in memory (estimated size 233.0 B, free 126.7 MiB)
+26/11/30 22:50:43 INFO TorrentBroadcast: Reading broadcast variable 9 took 56 ms
+26/11/30 22:50:43 INFO MemoryStore: Block broadcast_9 stored as values in memory (estimated size 136.0 B, free 126.7 MiB)
+26/11/30 22:50:43 INFO CodeGenerator: Code generated in 108.237893 ms
+26/11/30 22:50:43 INFO CodeGenerator: Code generated in 118.394894 ms
+26/11/30 22:50:43 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=1/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 4096-8192, partition values: [1]
+26/11/30 22:50:43 INFO TorrentBroadcast: Started reading broadcast variable 10 with 1 pieces (estimated total size 4.0 MiB)
+26/11/30 22:50:43 INFO MemoryStore: Block broadcast_10_piece0 stored as bytes in memory (estimated size 40.0 KiB, free 126.7 MiB)
+26/11/30 22:50:43 INFO TorrentBroadcast: Reading broadcast variable 10 took 98 ms
+26/11/30 22:50:44 INFO MemoryStore: Block broadcast_10 stored as values in memory (estimated size 424.4 KiB, free 126.3 MiB)
+26/11/30 22:50:44 INFO Executor: Finished task 1.0 in stage 10.0 (TID 110). 3136 bytes result sent to driver
+26/11/30 22:50:44 INFO CoarseGrainedExecutorBackend: Got assigned task 111
+26/11/30 22:50:44 INFO Executor: Running task 2.0 in stage 10.0 (TID 111)
+26/11/30 22:50:44 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=1/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 8192-12288, partition values: [1]
+26/11/30 22:50:44 INFO Executor: Finished task 2.0 in stage 10.0 (TID 111). 3050 bytes result sent to driver
+26/11/30 22:50:44 INFO CoarseGrainedExecutorBackend: Got assigned task 112
+26/11/30 22:50:44 INFO Executor: Running task 3.0 in stage 10.0 (TID 112)
+26/11/30 22:50:44 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=1/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 12288-16384, partition values: [1]
+26/11/30 22:50:44 INFO Executor: Finished task 3.0 in stage 10.0 (TID 112). 36733 bytes result sent to driver
+26/11/30 22:50:44 INFO CoarseGrainedExecutorBackend: Got assigned task 113
+26/11/30 22:50:44 INFO Executor: Running task 4.0 in stage 10.0 (TID 113)
+26/11/30 22:50:44 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=1/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 16384-20480, partition values: [1]
+26/11/30 22:50:45 INFO Executor: Finished task 4.0 in stage 10.0 (TID 113). 3093 bytes result sent to driver
+26/11/30 22:50:45 INFO CoarseGrainedExecutorBackend: Got assigned task 114
+26/11/30 22:50:45 INFO Executor: Running task 5.0 in stage 10.0 (TID 114)
+26/11/30 22:50:45 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=1/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 20480-24576, partition values: [1]
+26/11/30 22:50:45 INFO Executor: Finished task 5.0 in stage 10.0 (TID 114). 3050 bytes result sent to driver
+26/11/30 22:50:45 INFO CoarseGrainedExecutorBackend: Got assigned task 115
+26/11/30 22:50:45 INFO Executor: Running task 6.0 in stage 10.0 (TID 115)
+26/11/30 22:50:45 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=5/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 0-4096, partition values: [5]
+26/11/30 22:50:45 INFO Executor: Finished task 6.0 in stage 10.0 (TID 115). 3093 bytes result sent to driver
+26/11/30 22:50:45 INFO CoarseGrainedExecutorBackend: Got assigned task 117
+26/11/30 22:50:45 INFO Executor: Running task 8.0 in stage 10.0 (TID 117)
+26/11/30 22:50:45 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=5/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 8192-12288, partition values: [5]
+26/11/30 22:50:45 INFO Executor: Finished task 8.0 in stage 10.0 (TID 117). 3050 bytes result sent to driver
+26/11/30 22:50:45 INFO CoarseGrainedExecutorBackend: Got assigned task 119
+26/11/30 22:50:45 INFO Executor: Running task 10.0 in stage 10.0 (TID 119)
+26/11/30 22:50:45 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=5/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 16384-20480, partition values: [5]
+26/11/30 22:50:45 INFO Executor: Finished task 10.0 in stage 10.0 (TID 119). 3136 bytes result sent to driver
+26/11/30 22:50:45 INFO CoarseGrainedExecutorBackend: Got assigned task 120
+26/11/30 22:50:45 INFO Executor: Running task 11.0 in stage 10.0 (TID 120)
+26/11/30 22:50:45 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=5/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 20480-24576, partition values: [5]
+26/11/30 22:50:45 INFO Executor: Finished task 11.0 in stage 10.0 (TID 120). 3050 bytes result sent to driver
+26/11/30 22:50:46 INFO CoarseGrainedExecutorBackend: Got assigned task 121
+26/11/30 22:50:46 INFO Executor: Running task 12.0 in stage 10.0 (TID 121)
+26/11/30 22:50:46 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=3/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 0-4096, partition values: [3]
+26/11/30 22:50:46 INFO Executor: Finished task 12.0 in stage 10.0 (TID 121). 3050 bytes result sent to driver
+26/11/30 22:50:46 INFO CoarseGrainedExecutorBackend: Got assigned task 122
+26/11/30 22:50:46 INFO Executor: Running task 13.0 in stage 10.0 (TID 122)
+26/11/30 22:50:46 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=3/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 4096-8192, partition values: [3]
+26/11/30 22:50:46 INFO Executor: Finished task 13.0 in stage 10.0 (TID 122). 3050 bytes result sent to driver
+26/11/30 22:50:46 INFO CoarseGrainedExecutorBackend: Got assigned task 123
+26/11/30 22:50:46 INFO Executor: Running task 14.0 in stage 10.0 (TID 123)
+26/11/30 22:50:46 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=3/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 8192-12288, partition values: [3]
+26/11/30 22:50:46 INFO Executor: Finished task 14.0 in stage 10.0 (TID 123). 3050 bytes result sent to driver
+26/11/30 22:50:46 INFO CoarseGrainedExecutorBackend: Got assigned task 125
+26/11/30 22:50:46 INFO Executor: Running task 16.0 in stage 10.0 (TID 125)
+26/11/30 22:50:46 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=3/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 16384-20480, partition values: [3]
+26/11/30 22:50:46 INFO Executor: Finished task 16.0 in stage 10.0 (TID 125). 3050 bytes result sent to driver
+26/11/30 22:50:46 INFO CoarseGrainedExecutorBackend: Got assigned task 126
+26/11/30 22:50:46 INFO Executor: Running task 17.0 in stage 10.0 (TID 126)
+26/11/30 22:50:46 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=3/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 20480-24576, partition values: [3]
+26/11/30 22:50:46 INFO Executor: Finished task 17.0 in stage 10.0 (TID 126). 3050 bytes result sent to driver
+26/11/30 22:50:46 INFO CoarseGrainedExecutorBackend: Got assigned task 127
+26/11/30 22:50:46 INFO Executor: Running task 18.0 in stage 10.0 (TID 127)
+26/11/30 22:50:47 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=1/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 24576-25470, partition values: [1]
+26/11/30 22:50:47 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=5/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 24576-25470, partition values: [5]
+26/11/30 22:50:47 INFO FileScanRDD: Reading File path: file:///tmp/spark-hooks-probe18009600004311724347/partitioned-parquet/grp=3/part-00000-cfbcb04e-d844-48ff-a944-20ce4b765599.c000.snappy.parquet, range: 24576-25470, partition values: [3]
+26/11/30 22:50:47 INFO Executor: Finished task 18.0 in stage 10.0 (TID 127). 3136 bytes result sent to driver
+26/11/30 22:50:47 INFO CoarseGrainedExecutorBackend: Driver commanded a shutdown
+[spark-hooks-probe] executor-plugin-shutdown
+ackend: Driver commanded a shutdown

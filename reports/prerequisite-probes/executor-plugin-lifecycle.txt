@@ -1,0 +1,24 @@
+reports/prerequisite-probes/executor-logs/app-20261130224514-0000-0.stderr:54:[spark-hooks-probe] executor-plugin-init
+reports/prerequisite-probes/executor-logs/app-20261130224514-0000-0.stderr:55:26/11/30 22:46:08 INFO ExecutorPluginContainer: Initialized executor component for plugin io.github.brunolnetto.sparkduckdb.spikes.sparkhooks.SparkHooksProbePlugin.
+reports/prerequisite-probes/executor-logs/app-20261130224514-0000-0.stderr:547:[spark-hooks-probe] executor-plugin-shutdown
+reports/prerequisite-probes/executor-logs/app-20261130224514-0000-1.stderr:54:[spark-hooks-probe] executor-plugin-init
+reports/prerequisite-probes/executor-logs/app-20261130224514-0000-1.stderr:55:26/11/30 22:46:10 INFO ExecutorPluginContainer: Initialized executor component for plugin io.github.brunolnetto.sparkduckdb.spikes.sparkhooks.SparkHooksProbePlugin.
+reports/prerequisite-probes/executor-logs/app-20261130224514-0000-1.stderr:381:[spark-hooks-probe] executor-plugin-shutdown
+reports/prerequisite-probes/executor-logs/app-20261130224818-0000-0.stderr:54:[spark-hooks-probe] executor-plugin-init
+reports/prerequisite-probes/executor-logs/app-20261130224818-0000-0.stderr:55:26/11/30 22:49:47 INFO ExecutorPluginContainer: Initialized executor component for plugin io.github.brunolnetto.sparkduckdb.spikes.sparkhooks.SparkHooksProbePlugin.
+reports/prerequisite-probes/executor-logs/app-20261130224818-0000-0.stderr:437:[spark-hooks-probe] executor-plugin-shutdown
+reports/prerequisite-probes/executor-logs/app-20261130224818-0000-1.stderr:54:[spark-hooks-probe] executor-plugin-init
+reports/prerequisite-probes/executor-logs/app-20261130224818-0000-1.stderr:55:26/11/30 22:49:48 INFO ExecutorPluginContainer: Initialized executor component for plugin io.github.brunolnetto.sparkduckdb.spikes.sparkhooks.SparkHooksProbePlugin.
+reports/prerequisite-probes/executor-logs/app-20261130224818-0000-1.stderr:496:[spark-hooks-probe] executor-plugin-shutdown
+reports/prerequisite-probes/executor-logs/app-20261130225110-0000-0.stderr:54:[spark-hooks-probe] executor-plugin-init
+reports/prerequisite-probes/executor-logs/app-20261130225110-0000-0.stderr:55:26/11/30 22:52:09 INFO ExecutorPluginContainer: Initialized executor component for plugin io.github.brunolnetto.sparkduckdb.spikes.sparkhooks.SparkHooksProbePlugin.
+reports/prerequisite-probes/executor-logs/app-20261130225110-0000-0.stderr:303:[spark-hooks-probe] executor-plugin-shutdown
+reports/prerequisite-probes/executor-logs/app-20261130225110-0000-1.stderr:54:[spark-hooks-probe] executor-plugin-init
+reports/prerequisite-probes/executor-logs/app-20261130225110-0000-1.stderr:55:26/11/30 22:52:09 INFO ExecutorPluginContainer: Initialized executor component for plugin io.github.brunolnetto.sparkduckdb.spikes.sparkhooks.SparkHooksProbePlugin.
+reports/prerequisite-probes/executor-logs/app-20261130225110-0000-1.stderr:624:[spark-hooks-probe] executor-plugin-shutdown
+reports/prerequisite-probes/executor-logs/app-20261130225320-0000-0.stderr:54:[spark-hooks-probe] executor-plugin-init
+reports/prerequisite-probes/executor-logs/app-20261130225320-0000-0.stderr:55:26/11/30 22:53:58 INFO ExecutorPluginContainer: Initialized executor component for plugin io.github.brunolnetto.sparkduckdb.spikes.sparkhooks.SparkHooksProbePlugin.
+reports/prerequisite-probes/executor-logs/app-20261130225320-0000-0.stderr:472:[spark-hooks-probe] executor-plugin-shutdown
+reports/prerequisite-probes/executor-logs/app-20261130225320-0000-1.stderr:54:[spark-hooks-probe] executor-plugin-init
+reports/prerequisite-probes/executor-logs/app-20261130225320-0000-1.stderr:55:26/11/30 22:54:00 INFO ExecutorPluginContainer: Initialized executor component for plugin io.github.brunolnetto.sparkduckdb.spikes.sparkhooks.SparkHooksProbePlugin.
+reports/prerequisite-probes/executor-logs/app-20261130225320-0000-1.stderr:461:[spark-hooks-probe] executor-plugin-shutdown
