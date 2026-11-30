@@ -21,7 +21,7 @@ O projeto prioriza **correção, semântica explícita e fallback seguro** antes
 
 **Estado: em construção.**
 
-O repositório está no início da fase de reconhecimento e fundação. A especificação completa está em [long-term-prompt.md](long-term-prompt.md). As versões verificadas e a estratégia de imagens estão em [docs/versions.md](docs/versions.md), após a integração da PR correspondente.
+O repositório está no início da fase de reconhecimento e fundação. A especificação completa está em [long-term-prompt.md](long-term-prompt.md). A matriz de versões e a proveniência das imagens serão estabelecidas na entrega da issue #7.
 
 Ainda não há uma extensão executável, cluster Compose, suíte de integração ou resultados de benchmark. Não interprete a estrutura inicial como evidência de execução.
 
