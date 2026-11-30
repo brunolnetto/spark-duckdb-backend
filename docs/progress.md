@@ -13,6 +13,7 @@ Fase 1 — fundação do build, probes e configuração da extensão estabelecid
 - Spike #9: probe de ColumnarRule, SparkPlugin, scan simples, DPP candidato e observação pós-ação dos splits; ADRs 0001 e 0002.
 - Spike #10: Arrow C Data stream para ColumnarBatch, com ADR 0003 e adapter de vetores emprestados.
 - #18: parser tipado de configuração, defaults seguros, validação estrita e documentação dos escopos session/executor.
+- Runner integrado para construir os dois probes uma vez, executar a matriz AQE/codegen em quatro combinações e executar o probe Arrow.
 
 ## Infraestrutura local (#12)
 
@@ -28,12 +29,12 @@ A implementação da infraestrutura local contempla:
 
 ## Em andamento
 
-- #9 e #10: probes escritos; validação runtime com a distribuição Spark/Arrow fixada pendente.
+- #9 e #10: implementação do runner pronta; executar `SPARK_HOME=/opt/spark scripts/run-prerequisite-probes.sh` e registrar os resultados de runtime.
 - #12: validação operacional da infraestrutura Docker/Compose pendente.
 - #18: revisão e execução dos testes unitários pendentes.
 
 ## Não comprovado
 
-Não há evidência experimental de compatibilidade Arrow ou de disponibilidade temporal dos splits no planejamento. Runtime DuckDB em executores, offload, comportamento sob falhas e ganhos de desempenho ainda não estão confirmados.
+O runner não foi executado neste ambiente. Não há evidência experimental de compatibilidade Arrow ou de disponibilidade temporal dos splits no planejamento. Runtime DuckDB em executores, offload, comportamento sob falhas e ganhos de desempenho ainda não estão confirmados.
 
 Atualize este documento com comandos exatos, resultados observados e limitações. Código escrito ou revisado estaticamente não deve ser registrado como comportamento validado.

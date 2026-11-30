@@ -32,7 +32,13 @@ This is a proposed lifetime adapter, not yet validated under Spark task cancella
 SPARK_HOME=/opt/spark scripts/run-arrow-export-probe.sh
 ```
 
-The script builds the spike assembly and submits it to `local[1]`. It requires Java 17, sbt, and the Spark 4.1.4 distribution. The assembled JAR includes DuckDB JDBC and Arrow C Data; Spark and Arrow Java classes remain supplied by Spark.
+Or run both prerequisites (Spark hooks matrix plus Arrow export) after one sbt build:
+
+```bash
+SPARK_HOME=/opt/spark scripts/run-prerequisite-probes.sh
+```
+
+The standalone script builds the spike assembly unless `SKIP_BUILD=true` is supplied. It accepts `SPARK_MASTER` (default `local[1]`), validates that `SPARK_HOME/bin/spark-submit` exists, and requires Java 17, sbt, and the Spark 4.1.4 distribution. The assembled JAR includes DuckDB JDBC and Arrow C Data; Spark and Arrow Java classes remain supplied by Spark.
 
 ## Known compatibility question
 
