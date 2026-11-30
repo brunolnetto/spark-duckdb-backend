@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-Fase 0 — reconhecimento e fundação. Build sbt e dois spikes executáveis foram preparados; execução real ainda pendente.
+Fase 0 — reconhecimento e fundação. Build sbt criado; os spikes têm workloads executáveis e aguardam execução.
 
 ## Concluído
 
@@ -10,14 +10,14 @@ Fase 0 — reconhecimento e fundação. Build sbt e dois spikes executáveis for
 - README e estrutura inicial do repositório.
 - Build sbt multi-project com projetos `extension`, `sparkHooksSpike` e `arrowExportSpike`.
 - Dependências Spark/Arrow no escopo `Provided`; DuckDB JDBC e Arrow C Data como dependências empacotadas.
-- Spike #9: hooks e split observation codificados, com ADRs propostos 0001 e 0002.
-- Spike #10: Arrow C Data stream para ColumnarBatch codificado, com ADR proposto 0003, adapter de vetores emprestados e asserção de allocator zero após reader/result close.
+- Spike #9: probe de ColumnarRule, SparkPlugin, scan simples, DPP candidato e observação pós-ação dos splits; ADRs propostos 0001 e 0002.
+- Spike #10: Arrow C Data stream para ColumnarBatch, com ADR proposto 0003 e adapter de vetores emprestados.
 
 ## Em andamento
 
 - #9 — executar o probe com AQE e whole-stage codegen ligados e desligados; validar DPP e momento de materialização dos splits.
 - #10 — executar contra Arrow 18.3.0; validar compatibilidade, ownership, fechamento antecipado e allocator.
-- #11 — executar build, testes, scalafmt e assembly.
+- #11 — build, testes, scalafmt e assembly; execução real ainda pendente.
 - #12 — imagens e cluster Docker Compose.
 
 ## Não comprovado
