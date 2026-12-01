@@ -57,7 +57,7 @@ services:
       start_period: 10s
 
   spark-worker:
-    image: ${SPARK_IMAGE}
+    image: ${SPARK_IMAGE:-local/spark-duckdb-backend:${COMPOSE_PROJECT_NAME:-spark-duckdb-backend}-${SPARK_VERSION}}
     init: true
     restart: unless-stopped
     depends_on:
@@ -93,7 +93,7 @@ services:
       start_period: 15s
 
   spark-history:
-    image: ${SPARK_IMAGE}
+    image: ${SPARK_IMAGE:-local/spark-duckdb-backend:${COMPOSE_PROJECT_NAME:-spark-duckdb-backend}-${SPARK_VERSION}}
     init: true
     restart: unless-stopped
     command:

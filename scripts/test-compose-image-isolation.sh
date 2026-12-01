@@ -32,9 +32,10 @@ images_b="$(compose_images "$project_b")"
   exit 1
 }
 
-if comm -12 <(printf '%s\n' "$images_a") <(printf '%s\n' "$images_b") | grep -q .; then
+common_images="$(comm -12 <(printf '%s\\n' "$images_a") <(printf '%s\\n' "$images_b"))"
+if [[ -n "$common_images" ]]; then
   echo "Different Compose projects resolved at least one shared image tag:" >&2
-  comm -12 <(printf '%s\n' "$images_a") <(printf '%s\n' "$images_b") >&2
+  printf '%s\\n' "$common_images" >&2
   exit 1
 fi
 
