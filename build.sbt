@@ -88,12 +88,18 @@ lazy val extension = (project in file("extension"))
 lazy val sparkHooksSpike = (project in file("spikes/spark-hooks"))
   .dependsOn(extension)
   .settings(sharedSettings)
-  .settings(name := "spark-hooks-spike")
+  .settings(
+    name := "spark-hooks-spike",
+    libraryDependencies ++= sparkProvidedDependencies
+  )
 
 lazy val arrowExportSpike = (project in file("spikes/arrow-export"))
   .dependsOn(extension)
   .settings(sharedSettings)
-  .settings(name := "arrow-export-spike")
+  .settings(
+    name := "arrow-export-spike",
+    libraryDependencies ++= sparkProvidedDependencies
+  )
 
 lazy val root = (project in file("."))
   .aggregate(extension, sparkHooksSpike, arrowExportSpike)
