@@ -15,6 +15,7 @@ compose_images() {
   local project="$1"
   env COMPOSE_PROJECT_NAME="$project" SPARK_IMAGE= SPARK_BUILDER_IMAGE= \
     docker compose \
+      --profile tools \
       --project-name "$project" \
       --env-file "$ROOT_DIR/versions.env" \
       --env-file "$ROOT_DIR/.env.example" \
