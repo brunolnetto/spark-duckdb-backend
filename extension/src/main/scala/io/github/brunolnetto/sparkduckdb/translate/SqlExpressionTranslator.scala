@@ -12,8 +12,8 @@ final case class TranslationFailure(expression: String, reason: String) {
 
 /** Conservative Catalyst-expression to DuckDB SQL translator.
   *
-  * Unsupported expressions are explicit planning-time failures: callers must
-  * fall back to Spark rather than emit partially translated SQL.
+  * Unsupported expressions are explicit planning-time failures: callers must fall back to Spark
+  * rather than emit partially translated SQL.
   */
 object SqlExpressionTranslator {
   def translate(expression: Expression): Either[TranslationFailure, String] =
@@ -128,10 +128,15 @@ object SqlExpressionTranslator {
         val translated = list.map(toSqlExpr)
         translated.collectFirst { case scala.util.Left(error) => error } match {
           case Some(error) => scala.util.Left(error)
-          case None =>
-            scala.util.Right(SqlIn(translatedChild, translated.collect {
-              case scala.util.Right(value) => value
-            }))
+          case None        =>
+            scala.util.Right(
+              SqlIn(
+                translatedChild,
+                translated.collect { case scala.util.Right(value) =>
+                  value
+                }
+              )
+            )
         }
       }
     }
@@ -152,7 +157,7 @@ object SqlExpressionTranslator {
         case StringType =>
           val value = literal.value match {
             case text: UTF8String => text.toString
-            case other => other.toString
+            case other            => other.toString
           }
           if (value.indexOf('\u0000') >= 0)
             return unsupported(literal, "string literals containing NUL require a bound parameter")
@@ -172,18 +177,18 @@ object SqlExpressionTranslator {
       case BooleanType | ByteType | ShortType | IntegerType | LongType | DateType => true
       // Equality with StringType intentionally excludes non-binary collations.
       case StringType => true
-      case _ => false
+      case _          => false
     }
 
   private def sqlType(dataType: DataType): String = dataType match {
     case BooleanType => "BOOLEAN"
-    case ByteType => "TINYINT"
-    case ShortType => "SMALLINT"
+    case ByteType    => "TINYINT"
+    case ShortType   => "SMALLINT"
     case IntegerType => "INTEGER"
-    case LongType => "BIGINT"
-    case StringType => "VARCHAR"
-    case DateType => "DATE"
-    case other => throw new IllegalArgumentException(s"Unsupported SQL type: $other")
+    case LongType    => "BIGINT"
+    case StringType  => "VARCHAR"
+    case DateType    => "DATE"
+    case other       => throw new IllegalArgumentException(s"Unsupported SQL type: $other")
   }
 
   private def unsupported[A](
