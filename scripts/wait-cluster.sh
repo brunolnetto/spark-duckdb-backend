@@ -18,8 +18,8 @@ if [[ ! "$TIMEOUT_SECONDS" =~ ^[1-9][0-9]*$ ]]; then
   echo "CLUSTER_READY_TIMEOUT must be a positive integer (got: $TIMEOUT_SECONDS)" >&2
   exit 2
 fi
-if [[ ! "$MASTER_UI_PORT" =~ ^[1-9][0-9]*$ ]]; then
-  echo "SPARK_MASTER_UI_PORT must be a valid TCP port (got: $MASTER_UI_PORT)" >&2
+if [[ ! "$MASTER_UI_PORT" =~ ^[1-9][0-9]*$ ]] || (( MASTER_UI_PORT > 65535 )); then
+  echo "SPARK_MASTER_UI_PORT must be a TCP port in the range 1..65535 (got: $MASTER_UI_PORT)" >&2
   exit 2
 fi
 
@@ -32,7 +32,13 @@ echo "Waiting for $EXPECTED_WORKERS ALIVE Spark workers at $MASTER_URL (timeout:
 while (( SECONDS < deadline )); do
   if payload="$(curl --fail --silent --show-error --max-time 3 "$MASTER_URL" 2>/dev/null)"; then
     last_payload="$payload"
-    if registered="$(jq -er '[(.workers // [])[] | select(.state == "ALIVE")] | length' <<<"$payload" 2>/dev/null)"; then
+    if registered="$(jq -er '
+      if type != "object" or (.workers | type) != "array" then
+        error("expected an object containing a workers array")
+      else
+        [.workers[] | select(type == "object" and .state == "ALIVE")] | length
+      end
+    ' <<<"$payload" 2>/dev/null)"; then
       if (( registered >= EXPECTED_WORKERS )); then
         echo "Spark cluster ready: $registered/$EXPECTED_WORKERS workers registered as ALIVE."
         exit 0
