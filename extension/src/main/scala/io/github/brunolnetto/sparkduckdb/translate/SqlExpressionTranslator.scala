@@ -27,7 +27,7 @@ object SqlExpressionTranslator {
 
     case attribute: AttributeReference =>
       if (supportedType(attribute.dataType))
-        Right(SqlIdentifier(attribute.name))
+        scala.util.Right(SqlIdentifier(attribute.name))
       else unsupported(expression, s"unsupported attribute type ${attribute.dataType}")
 
     case literal: Literal =>
@@ -126,11 +126,11 @@ object SqlExpressionTranslator {
     else {
       toSqlExpr(child).flatMap { translatedChild =>
         val translated = list.map(toSqlExpr)
-        translated.collectFirst { case Left(error) => error } match {
-          case Some(error) => Left(error)
+        translated.collectFirst { case scala.util.Left(error) => error } match {
+          case Some(error) => scala.util.Left(error)
           case None =>
-            Right(SqlIn(translatedChild, translated.collect {
-              case Right(value) => value
+            scala.util.Right(SqlIn(translatedChild, translated.collect {
+              case scala.util.Right(value) => value
             }))
         }
       }
@@ -142,7 +142,7 @@ object SqlExpressionTranslator {
     if (!supportedType(dataType))
       unsupported(literal, s"unsupported literal type $dataType")
     else if (literal.value == null)
-      Right(SqlLiteral(s"CAST(NULL AS ${sqlType(dataType)})"))
+      scala.util.Right(SqlLiteral(s"CAST(NULL AS ${sqlType(dataType)})"))
     else {
       val sql = dataType match {
         case BooleanType =>
@@ -163,7 +163,7 @@ object SqlExpressionTranslator {
         case _ =>
           return unsupported(literal, s"unsupported literal type $dataType")
       }
-      Right(SqlLiteral(sql))
+      scala.util.Right(SqlLiteral(sql))
     }
   }
 
@@ -190,13 +190,13 @@ object SqlExpressionTranslator {
       expression: Expression,
       reason: String
   ): Either[TranslationFailure, A] =
-    Left(TranslationFailure(expression.getClass.getSimpleName, reason))
+    scala.util.Left(TranslationFailure(expression.getClass.getSimpleName, reason))
 
   private def unsupported[A](
       expression: String,
       reason: String
   ): Either[TranslationFailure, A] =
-    Left(TranslationFailure(expression, reason))
+    scala.util.Left(TranslationFailure(expression, reason))
 
   private def BinaryExpressionName(operator: String): String = s"binary operator $operator"
 }
