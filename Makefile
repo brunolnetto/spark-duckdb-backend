@@ -15,7 +15,7 @@ export
 COMPOSE = docker compose --project-name "$(COMPOSE_PROJECT_NAME)" --env-file versions.env --env-file .env -f compose.yaml
 COMPOSE_RUN_BUILDER = $(COMPOSE) --profile tools run --rm --no-deps -T builder
 
-.PHONY: help doctor setup build up wait status logs down destroy verify-clean restart builder
+.PHONY: help doctor setup build up wait status logs down destroy verify-clean restart builder test-readiness
 
 help:
 	@printf '%s\n' \
@@ -33,6 +33,7 @@ help:
 	  '  make destroy      - remove only Docker resources labelled for this project and build outputs' \
 	  '  make verify-clean - fail if labelled project containers, networks, volumes or images remain' \
 	  '  make restart      - down followed by up' \
+	  '  make test-readiness - test readiness/status failure handling with a mocked master API' \
 	  '' \
 	  'destroy requires typing the Compose project name, unless FORCE=1 is supplied.' \
 	  'The extension is disabled by default. See long-term-prompt.md before enabling offload.'
@@ -86,3 +87,6 @@ verify-clean:
 restart:
 	$(MAKE) down
 	$(MAKE) up
+
+test-readiness:
+	bash scripts/test-readiness.sh
