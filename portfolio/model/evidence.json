@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.0.0",
+  "observed_at": "2026-12-02",
+  "observed_against": {
+    "default_branch": "main",
+    "head": "47f9436"
+  },
+  "provenance": "agent_observation",
+  "verification_values": {
+    "verified": "acceptance criteria supported by evidence present on the default branch",
+    "integrated_unverified": "deliverable merged, but required evidence is missing, stale or exists only off-main",
+    "unintegrated": "deliverable or its evidence exists only on an unmerged branch/PR",
+    "partial": "some criteria evidenced, others pending",
+    "none": "no implementation activity detected"
+  },
+  "repository_observations": [
+    {
+      "id": "O1",
+      "fact": "No .github/ directory (no CI workflows) on main, feat/u1-03-04-probe-matrix or feat/u2-02-04-project-lifecycle.",
+      "method": "git ls-tree"
+    },
+    {
+      "id": "O2",
+      "fact": "main Makefile has no destroy, verify-clean or test-* targets; `build` only runs `compose build spark-master builder` (no sbt test/assembly).",
+      "method": "git show origin/main:Makefile",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O3",
+      "fact": "main SqlExpressionTranslator.scala imports org.apache.spark.sql.catalyst.expressions._ and uses unqualified Left/Right; main build.sbt spike projects dependOn(extension) without declaring Provided Spark deps and keeps scalafmtSbtOnCompile.",
+      "method": "git show (static; not compiled)",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O4",
+      "fact": "reports/prerequisite-probes/ does not exist on main; it exists only on PR #47 branch.",
+      "method": "git ls-tree",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O5",
+      "fact": "ADR-0001/0002/0003 on main are 'Proposed'; 0001/0002 say 'requires execution evidence from spike #9'.",
+      "method": "grep docs/adr"
+    },
+    {
+      "id": "O6",
+      "fact": "docs/progress.md on main still lists #9, #10, #12, #18 validation as pending.",
+      "method": "git show origin/main:docs/progress.md",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O7",
+      "fact": "project/plugins.sbt on main has sbt-assembly and sbt-scalafmt only; no linter (scalafix/scalastyle/wartremover).",
+      "method": "git show"
+    },
+    {
+      "id": "O8",
+      "fact": "PR #47 (open, ready) and PR #48 (open, draft) both carry the #49 build fixes; neither is merged.",
+      "method": "git log origin/main..branch",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O9",
+      "fact": "Untracked local scripts: issues.py is a stale generator whose `create --apply` re-writes every issue body (destroying reconciliation notes); sync_github_issue_dependencies.py aborts on #49/#50 because they lack a '**Bloqueada por:**' line.",
+      "method": "local file read"
+    },
+    {
+      "id": "O10",
+      "fact": "2026-12-02 sync (DEC-01..08): created #51 (under #1) and #52 (under #4, blocked_by #9); added #24<-#52, #38<-#29, #34<-#27; 7 traceability comments; classification labels. Log: portfolio/sync_log/20261202T091328Z.jsonl",
+      "method": "portfolio/sync_github.py --apply + verify"
+    },
+    {
+      "id": "O11",
+      "fact": "PR #47 squash-merged (1013d04) and PR #48 squash-merged (47f9436), so main now has reports/prerequisite-probes/, destroy/verify-clean, build=sbt test+assembly, the Left/Right and spike-dependency fixes, and an updated progress.md. main tree c062811 == locally validated tree 405124e: Docker builder `sbt test extension/assembly` compiled all 3 projects, 18 tests / 3 suites / 0 failures, assembly JAR produced; isolated project destroyed and verify-clean passed.",
+      "method": "gh pr merge --squash; git rev-parse ^{tree}; make build in worktree (COMPOSE_PROJECT_NAME=spark-duckdb-backend-merge-validation)"
+    },
+    {
+      "id": "O12",
+      "fact": "scalafmtOnCompile rewrites DuckDBConfig.scala, SqlExpr.scala and DuckDBArrowExportProbe.scala on compile; main is not scalafmt-clean, so every build leaves local diffs.",
+      "method": "git status after make build"
+    },
+    {
+      "id": "O13",
+      "fact": "No CI still exists on main (O1 unchanged).",
+      "method": "git ls-tree origin/main"
+    }
+  ],
+  "issues": {
+    "7": {
+      "verification": "verified",
+      "deliverable_on_main": true,
+      "prs": [
+        39
+      ],
+      "evidence": [
+        "PR #39 merged",
+        "versions.env on main"
+      ],
+      "caveats": [
+        "Body acceptance checkboxes left unchecked."
+      ]
+    },
+    "8": {
+      "verification": "verified",
+      "deliverable_on_main": true,
+      "prs": [
+        40
+      ],
+      "evidence": [
+        "PR #40 merged",
+        "docs/progress.md and docs/adr/ on main"
+      ]
+    },
+    "9": {
+      "verification": "verified",
+      "deliverable_on_main": true,
+      "prs": [
+        42,
+        47
+      ],
+      "evidence": [
+        "Probe (PR #42) and runner + runtime evidence (PR #47, 1013d04) on main"
+      ],
+      "caveats": [
+        "Split availability at planning time not proven; tracked in #52.",
+        "ADRs 0001/0002 still Proposed."
+      ]
+    },
+    "10": {
+      "verification": "verified",
+      "deliverable_on_main": true,
+      "prs": [
+        43,
+        47
+      ],
+      "evidence": [
+        "amd64 evidence on main (1013d04)",
+        "Closed 2026-12-02; arm64 moved to #51"
+      ]
+    },
+    "11": {
+      "verification": "integrated_unverified",
+      "deliverable_on_main": true,
+      "prs": [
+        41
+      ],
+      "evidence": [
+        "sbt test + assembly pass on main tree c062811 (O11)"
+      ],
+      "caveats": [
+        "'Lint configured' still unevidenced (O7); lint now assigned to #17 (DEC-08)."
+      ]
+    },
+    "12": {
+      "verification": "verified",
+      "deliverable_on_main": true,
+      "prs": [
+        44
+      ],
+      "evidence": [
+        "PR #44 merged",
+        "Owner reconciliation 2026-12-01 against compose.yaml/.env.example",
+        "Happy-path cluster start observed 2026-11-30 (#13 body)"
+      ],
+      "caveats": [
+        "progress.md on main still says validation pending (O6).",
+        "Volume ownership/persistence tracked in #50, not part of #12's own criteria."
+      ]
+    },
+    "13": {
+      "verification": "partial",
+      "deliverable_on_main": true,
+      "prs": [
+        44,
+        48
+      ],
+      "evidence": [
+        "Hardening merged (47f9436)",
+        "Happy path observed 2026-11-30"
+      ],
+      "remaining": [
+        "Real-Docker partial-cluster, timeout and restart validation"
+      ]
+    },
+    "14": {
+      "verification": "verified",
+      "deliverable_on_main": true,
+      "prs": [
+        44,
+        48
+      ],
+      "evidence": [
+        "Merged in 47f9436",
+        "Setup idempotency + builder validation 2026-12-02 (issue body)",
+        "make build on main tree c062811 (O11)"
+      ]
+    },
+    "15": {
+      "verification": "verified",
+      "deliverable_on_main": true,
+      "prs": [
+        44,
+        48
+      ],
+      "evidence": [
+        "destroy/verify-clean merged in 47f9436",
+        "Isolated/partial/foreign-resource validation 2026-12-02 (issue body)",
+        "destroy + verify-clean after O11 build"
+      ]
+    },
+    "16": {
+      "verification": "none",
+      "deliverable_on_main": false,
+      "prs": [],
+      "evidence": [
+        "Regression scripts from PR #48 now on main; no `make test-infra` yet"
+      ]
+    },
+    "17": {
+      "verification": "none",
+      "deliverable_on_main": false,
+      "prs": [],
+      "evidence": [],
+      "caveats": [
+        "No CI anywhere (O1)."
+      ]
+    },
+    "18": {
+      "verification": "verified",
+      "deliverable_on_main": true,
+      "prs": [
+        45
+      ],
+      "evidence": [
+        "DuckDBConfigSpec passes on main tree c062811 (O11)"
+      ]
+    },
+    "23": {
+      "verification": "verified",
+      "deliverable_on_main": true,
+      "prs": [
+        46
+      ],
+      "evidence": [
+        "SqlExpressionTranslatorSpec passes on main tree c062811 (O11)"
+      ]
+    },
+    "24": {
+      "verification": "none",
+      "deliverable_on_main": false,
+      "prs": [],
+      "evidence": [
+        "Research gate split out to #52 (DEC-05)"
+      ]
+    },
+    "49": {
+      "verification": "partial",
+      "deliverable_on_main": true,
+      "prs": [
+        47,
+        48
+      ],
+      "evidence": [
+        "Fixes on main; sbt test + assembly pass on integrated main (O11); evidence comment 2026-12-02"
+      ],
+      "remaining": [
+        "CI coverage (#17)"
+      ]
+    },
+    "50": {
+      "verification": "partial",
+      "deliverable_on_main": false,
+      "prs": [],
+      "evidence": [
+        "3/5 criteria checked",
+        "progress.md updated in PR #48 merge (405124e) to reflect recorded validation"
+      ],
+      "remaining": [
+        "Volume ownership + persistence after down/up",
+        "Owner confirmation that progress.md is coherent"
+      ]
+    },
+    "51": {
+      "verification": "none",
+      "deliverable_on_main": false,
+      "prs": [],
+      "evidence": []
+    },
+    "52": {
+      "verification": "none",
+      "deliverable_on_main": false,
+      "prs": [],
+      "evidence": []
+    }
+  }
+}

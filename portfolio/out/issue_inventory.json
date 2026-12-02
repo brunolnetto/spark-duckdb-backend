@@ -1,0 +1,3122 @@
+{
+  "schema_version": "1.0.0",
+  "artifact": "issue_inventory",
+  "repo": "brunolnetto/spark-duckdb-backend",
+  "snapshot_captured_at": "2026-12-02T14:37:37Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
+  "provenance": "observed_repository_data",
+  "issues": [
+    {
+      "id": "brunolnetto/spark-duckdb-backend#1",
+      "number": 1,
+      "title": "[U1] Reconhecimento e fundação",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/1",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:10Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:14:25Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:foundation",
+        "impact:I4",
+        "size:XL",
+        "type:infrastructure",
+        "type:research",
+        "umbrella"
+      ],
+      "size": "size:XL",
+      "is_umbrella": true,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": null,
+        "native_sub_issues": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          49,
+          51
+        ],
+        "native_blocked_by": [],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          39,
+          40,
+          41,
+          42,
+          43,
+          47
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [],
+        "blocked_by": null,
+        "related": [],
+        "sub_issues": [
+          {
+            "number": 7,
+            "checked": true,
+            "label": "Verificar e fixar versões"
+          },
+          {
+            "number": 8,
+            "checked": true,
+            "label": "Esqueleto do repositório"
+          },
+          {
+            "number": 9,
+            "checked": true,
+            "label": "Spike: hooks do Spark"
+          },
+          {
+            "number": 10,
+            "checked": false,
+            "label": "Spike: export Arrow do DuckDB"
+          },
+          {
+            "number": 11,
+            "checked": true,
+            "label": "Build sbt e assembly"
+          },
+          {
+            "number": 49,
+            "checked": false,
+            "label": "Corrigir resolução de símbolos e dependências dos spikes no build"
+          },
+          {
+            "number": 51,
+            "checked": false,
+            "label": "Validação multiarquitetura (linux/arm64)"
+          }
+        ],
+        "acceptance_checkboxes": {
+          "checked": 4,
+          "unchecked": 3
+        },
+        "mentions": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          49,
+          51
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#2",
+      "number": 2,
+      "title": "[U2] Infraestrutura local e ciclo de vida",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/2",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:13Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:14:27Z",
+      "labels": [
+        "difficulty:D3",
+        "domain:infrastructure",
+        "impact:I3",
+        "size:XL",
+        "type:infrastructure",
+        "type:testing",
+        "umbrella"
+      ],
+      "size": "size:XL",
+      "is_umbrella": true,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": null,
+        "native_sub_issues": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "native_blocked_by": [],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          42,
+          44,
+          48
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [],
+        "blocked_by": null,
+        "related": [],
+        "sub_issues": [
+          {
+            "number": 12,
+            "checked": true,
+            "label": "Imagens e Docker Compose"
+          },
+          {
+            "number": 13,
+            "checked": false,
+            "label": "Healthchecks, up, status e logs"
+          },
+          {
+            "number": 14,
+            "checked": true,
+            "label": "doctor, setup, build e help"
+          },
+          {
+            "number": 15,
+            "checked": true,
+            "label": "down, destroy e verify-clean"
+          },
+          {
+            "number": 16,
+            "checked": false,
+            "label": "Testes de infraestrutura"
+          },
+          {
+            "number": 17,
+            "checked": false,
+            "label": "CI base"
+          }
+        ],
+        "acceptance_checkboxes": {
+          "checked": 3,
+          "unchecked": 3
+        },
+        "mentions": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#3",
+      "number": 3,
+      "title": "[U3] Runtime DuckDB nos executores",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/3",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:15Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:14:30Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:runtime",
+        "impact:I4",
+        "size:XL",
+        "type:feature",
+        "type:research",
+        "umbrella"
+      ],
+      "size": "size:XL",
+      "is_umbrella": true,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": null,
+        "native_sub_issues": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "native_blocked_by": [],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          43,
+          45
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [],
+        "blocked_by": null,
+        "related": [],
+        "sub_issues": [
+          {
+            "number": 18,
+            "checked": true,
+            "label": "Configuração da extensão"
+          },
+          {
+            "number": 19,
+            "checked": false,
+            "label": "SparkPlugin e ciclo de vida"
+          },
+          {
+            "number": 20,
+            "checked": false,
+            "label": "Memória, threads e temporários"
+          },
+          {
+            "number": 21,
+            "checked": false,
+            "label": "Iterador Arrow para ColumnarBatch"
+          },
+          {
+            "number": 22,
+            "checked": false,
+            "label": "Limpeza e cancelamento de task"
+          }
+        ],
+        "acceptance_checkboxes": {
+          "checked": 1,
+          "unchecked": 4
+        },
+        "mentions": [
+          18,
+          19,
+          20,
+          21,
+          22
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#4",
+      "number": 4,
+      "title": "[U4] Offload de scan, filtro e projeção",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/4",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:17Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:14:33Z",
+      "labels": [
+        "difficulty:D5",
+        "domain:offload",
+        "impact:I4",
+        "size:XL",
+        "type:feature",
+        "type:research",
+        "umbrella"
+      ],
+      "size": "size:XL",
+      "is_umbrella": true,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": null,
+        "native_sub_issues": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          52
+        ],
+        "native_blocked_by": [],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          46
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [],
+        "blocked_by": null,
+        "related": [],
+        "sub_issues": [
+          {
+            "number": 23,
+            "checked": true,
+            "label": "Tradutor de expressões para SQL"
+          },
+          {
+            "number": 24,
+            "checked": false,
+            "label": "Elegibilidade de scan e splits"
+          },
+          {
+            "number": 25,
+            "checked": false,
+            "label": "DuckDBScanFilterProjectExec"
+          },
+          {
+            "number": 26,
+            "checked": false,
+            "label": "ColumnarRule e fallback"
+          },
+          {
+            "number": 27,
+            "checked": false,
+            "label": "Métricas e Spark UI"
+          },
+          {
+            "number": 29,
+            "checked": false,
+            "label": "Job de exemplo e make run"
+          },
+          {
+            "number": 52,
+            "checked": false,
+            "label": "Spike: disponibilidade dos splits na decisão de substituição"
+          }
+        ],
+        "acceptance_checkboxes": {
+          "checked": 1,
+          "unchecked": 6
+        },
+        "mentions": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          29,
+          52
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#5",
+      "number": 5,
+      "title": "[U5] Correção e robustez",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/5",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:19Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:14:36Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:verification",
+        "impact:I5",
+        "size:XL",
+        "type:testing",
+        "umbrella"
+      ],
+      "size": "size:XL",
+      "is_umbrella": true,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": null,
+        "native_sub_issues": [
+          28,
+          30,
+          31,
+          32,
+          33,
+          50
+        ],
+        "native_blocked_by": [],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [],
+        "blocked_by": null,
+        "related": [],
+        "sub_issues": [
+          {
+            "number": 28,
+            "checked": false,
+            "label": "Geração de dados"
+          },
+          {
+            "number": 30,
+            "checked": false,
+            "label": "Suíte diferencial"
+          },
+          {
+            "number": 31,
+            "checked": false,
+            "label": "Testes de plano"
+          },
+          {
+            "number": 32,
+            "checked": false,
+            "label": "Testes de caos e concorrência"
+          },
+          {
+            "number": 33,
+            "checked": false,
+            "label": "Agregar suítes e integrar à CI"
+          },
+          {
+            "number": 50,
+            "checked": false,
+            "label": "Validar evidências de issues fechadas (#9, #12, #18)"
+          }
+        ],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 6
+        },
+        "mentions": [
+          9,
+          12,
+          18,
+          28,
+          30,
+          31,
+          32,
+          33,
+          50
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#6",
+      "number": 6,
+      "title": "[U6] Benchmark e fechamento",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/6",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:21Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:14:39Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:benchmark",
+        "external-dependency",
+        "impact:I5",
+        "size:XL",
+        "type:documentation",
+        "type:research",
+        "type:testing",
+        "umbrella"
+      ],
+      "size": "size:XL",
+      "is_umbrella": true,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": null,
+        "native_sub_issues": [
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "native_blocked_by": [],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [],
+        "blocked_by": null,
+        "related": [],
+        "sub_issues": [
+          {
+            "number": 34,
+            "checked": false,
+            "label": "Microbenchmarks: matriz de scan/filter/project, seletividade, largura, concorrência, sink noop e caso híbrido com custo de transição."
+          },
+          {
+            "number": 35,
+            "checked": false,
+            "label": "Runner e relatório: execução reproduzível, amostras brutas, latência, CPU, memória, I/O, conversão Arrow, fração delegada e análise de custo parametrizável."
+          },
+          {
+            "number": 36,
+            "checked": false,
+            "label": "Comparação opcional com Gluten/Velox"
+          },
+          {
+            "number": 37,
+            "checked": false,
+            "label": "Documentação e roadmap"
+          },
+          {
+            "number": 38,
+            "checked": false,
+            "label": "Validação em clone limpo"
+          }
+        ],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 5
+        },
+        "mentions": [
+          34,
+          35,
+          36,
+          37,
+          38
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#7",
+      "number": 7,
+      "title": "[U1-01] Verificar e fixar versões",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/7",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:22Z",
+      "closed_at": "2026-11-30T15:19:16Z",
+      "updated_at": "2026-12-02T09:14:42Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:foundation",
+        "impact:I4",
+        "size:S",
+        "type:infrastructure",
+        "type:research"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 1,
+        "native_sub_issues": [],
+        "native_blocked_by": [],
+        "native_blocking": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "closed_by_prs": [
+          {
+            "number": 39,
+            "merged": true
+          }
+        ],
+        "referencing_prs": [
+          39
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          1
+        ],
+        "blocked_by": [],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 2
+        },
+        "mentions": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#8",
+      "number": 8,
+      "title": "[U1-02] Esqueleto do repositório",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/8",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:25Z",
+      "closed_at": "2026-11-30T15:19:31Z",
+      "updated_at": "2026-12-02T09:14:45Z",
+      "labels": [
+        "difficulty:D1",
+        "domain:foundation",
+        "impact:I2",
+        "size:XS",
+        "type:documentation",
+        "type:infrastructure"
+      ],
+      "size": "size:XS",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 1,
+        "native_sub_issues": [],
+        "native_blocked_by": [],
+        "native_blocking": [
+          11,
+          12
+        ],
+        "closed_by_prs": [
+          {
+            "number": 40,
+            "merged": true
+          }
+        ],
+        "referencing_prs": [
+          40
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          1
+        ],
+        "blocked_by": [],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 2
+        },
+        "mentions": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#9",
+      "number": 9,
+      "title": "[U1-03] Spike: hooks do Spark",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/9",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:27Z",
+      "closed_at": "2026-11-30T23:40:53Z",
+      "updated_at": "2026-12-02T09:14:48Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:foundation",
+        "impact:I4",
+        "size:L",
+        "type:architecture",
+        "type:research"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 1,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          7
+        ],
+        "native_blocking": [
+          19,
+          24,
+          52
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          39,
+          41,
+          42,
+          47
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          1
+        ],
+        "blocked_by": [
+          7
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 6,
+          "unchecked": 0
+        },
+        "mentions": [
+          1,
+          7,
+          42,
+          47
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#10",
+      "number": 10,
+      "title": "[U1-04] Spike: export Arrow do DuckDB",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/10",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:29Z",
+      "closed_at": "2026-12-02T10:06:45Z",
+      "updated_at": "2026-12-02T10:06:45Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:foundation",
+        "external-dependency",
+        "impact:I4",
+        "size:L",
+        "type:architecture",
+        "type:research",
+        "type:testing"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 1,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          7
+        ],
+        "native_blocking": [
+          21
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          39,
+          41,
+          43,
+          47,
+          53
+        ],
+        "comment_count": 3
+      },
+      "declared": {
+        "umbrella": [
+          1
+        ],
+        "blocked_by": [
+          7
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 6,
+          "unchecked": 1
+        },
+        "mentions": [
+          1,
+          7,
+          21,
+          43,
+          47,
+          51
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#11",
+      "number": 11,
+      "title": "[U1-05] Build sbt e assembly",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/11",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:31Z",
+      "closed_at": "2026-11-30T16:26:06Z",
+      "updated_at": "2026-12-02T09:14:54Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:foundation",
+        "impact:I4",
+        "size:S",
+        "type:infrastructure"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 1,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          7,
+          8
+        ],
+        "native_blocking": [
+          14,
+          18,
+          23
+        ],
+        "closed_by_prs": [
+          {
+            "number": 41,
+            "merged": true
+          }
+        ],
+        "referencing_prs": [
+          39,
+          41
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          1
+        ],
+        "blocked_by": [
+          7,
+          8
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          1,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#12",
+      "number": 12,
+      "title": "[U2-01] Imagens e Docker Compose",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/12",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:32Z",
+      "closed_at": "2026-11-30T18:52:02Z",
+      "updated_at": "2026-12-02T09:14:56Z",
+      "labels": [
+        "difficulty:D3",
+        "domain:infrastructure",
+        "impact:I3",
+        "size:L",
+        "type:infrastructure"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 2,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          7,
+          8
+        ],
+        "native_blocking": [
+          13,
+          14,
+          15
+        ],
+        "closed_by_prs": [
+          {
+            "number": 44,
+            "merged": true
+          }
+        ],
+        "referencing_prs": [
+          39,
+          41,
+          44
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          2
+        ],
+        "blocked_by": [
+          7,
+          8
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 4,
+          "unchecked": 0
+        },
+        "mentions": [
+          2,
+          7,
+          8,
+          50
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#13",
+      "number": 13,
+      "title": "[U2-02] Healthchecks, up, status e logs",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/13",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:35Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:14:59Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:infrastructure",
+        "impact:I3",
+        "size:S",
+        "type:infrastructure",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 2,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          12
+        ],
+        "native_blocking": [
+          16,
+          17,
+          19,
+          28
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          48
+        ],
+        "comment_count": 1
+      },
+      "declared": {
+        "umbrella": [
+          2
+        ],
+        "blocked_by": [
+          12
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 4,
+          "unchecked": 2
+        },
+        "mentions": [
+          2,
+          12,
+          44,
+          47,
+          48
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#14",
+      "number": 14,
+      "title": "[U2-03] doctor, setup, build e help",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/14",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:37Z",
+      "closed_at": "2026-12-02T02:32:34Z",
+      "updated_at": "2026-12-02T14:37:23Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:infrastructure",
+        "impact:I2",
+        "size:S",
+        "type:infrastructure"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 2,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          11,
+          12
+        ],
+        "native_blocking": [
+          16,
+          29
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          48
+        ],
+        "comment_count": 2
+      },
+      "declared": {
+        "umbrella": [
+          2
+        ],
+        "blocked_by": [
+          11,
+          12
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 7,
+          "unchecked": 0
+        },
+        "mentions": [
+          2,
+          11,
+          12,
+          44,
+          48
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#15",
+      "number": 15,
+      "title": "[U2-04] down, destroy e verify-clean",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/15",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:39Z",
+      "closed_at": "2026-12-02T01:48:02Z",
+      "updated_at": "2026-12-02T14:37:26Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:infrastructure",
+        "impact:I2",
+        "size:S",
+        "type:infrastructure"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 2,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          12
+        ],
+        "native_blocking": [
+          16,
+          17
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          48
+        ],
+        "comment_count": 2
+      },
+      "declared": {
+        "umbrella": [
+          2
+        ],
+        "blocked_by": [
+          12
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 9,
+          "unchecked": 0
+        },
+        "mentions": [
+          2,
+          12,
+          44,
+          48
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#16",
+      "number": 16,
+      "title": "[U2-05] Testes de infraestrutura",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/16",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:40Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:07Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:infrastructure",
+        "impact:I2",
+        "size:S",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 2,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          13,
+          14,
+          15
+        ],
+        "native_blocking": [
+          33
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          48
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          2
+        ],
+        "blocked_by": [
+          13,
+          14,
+          15
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          2,
+          13,
+          14,
+          15
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#17",
+      "number": 17,
+      "title": "[U2-06] CI base",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/17",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:42Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:16:32Z",
+      "labels": [
+        "difficulty:D3",
+        "domain:infrastructure",
+        "external-dependency",
+        "impact:I4",
+        "size:S",
+        "type:infrastructure",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 2,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          13,
+          15
+        ],
+        "native_blocking": [
+          33
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          48
+        ],
+        "comment_count": 1
+      },
+      "declared": {
+        "umbrella": [
+          2
+        ],
+        "blocked_by": [
+          13,
+          15
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 2
+        },
+        "mentions": [
+          2,
+          11,
+          13,
+          15,
+          49
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#18",
+      "number": 18,
+      "title": "[U3-01] Configuração da extensão",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/18",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:44Z",
+      "closed_at": "2026-11-30T18:36:02Z",
+      "updated_at": "2026-12-02T09:15:13Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:runtime",
+        "impact:I4",
+        "size:S",
+        "type:feature"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 3,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          11
+        ],
+        "native_blocking": [
+          19,
+          24
+        ],
+        "closed_by_prs": [
+          {
+            "number": 45,
+            "merged": true
+          }
+        ],
+        "referencing_prs": [
+          45
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          3
+        ],
+        "blocked_by": [
+          11
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 3,
+          "unchecked": 0
+        },
+        "mentions": [
+          3,
+          11,
+          48
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#19",
+      "number": 19,
+      "title": "[U3-02] SparkPlugin e ciclo de vida",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/19",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:46Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:15Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:runtime",
+        "impact:I4",
+        "size:L",
+        "type:architecture",
+        "type:feature"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 3,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          9,
+          13,
+          18
+        ],
+        "native_blocking": [
+          20,
+          21
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          3
+        ],
+        "blocked_by": [
+          9,
+          13,
+          18
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 4
+        },
+        "mentions": [
+          3,
+          9,
+          13,
+          18
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#20",
+      "number": 20,
+      "title": "[U3-03] Memória, threads e temporários",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/20",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:48Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:18Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:runtime",
+        "impact:I3",
+        "size:L",
+        "type:feature",
+        "type:research"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 3,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          19
+        ],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          3
+        ],
+        "blocked_by": [
+          19
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          3,
+          19
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#21",
+      "number": 21,
+      "title": "[U3-04] Iterador Arrow para ColumnarBatch",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/21",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:50Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:26Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:runtime",
+        "impact:I4",
+        "size:L",
+        "type:feature",
+        "type:integration"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 3,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          10,
+          19
+        ],
+        "native_blocking": [
+          22,
+          25
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          3
+        ],
+        "blocked_by": [
+          10,
+          19
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          3,
+          10,
+          19
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#22",
+      "number": 22,
+      "title": "[U3-05] Limpeza e cancelamento de task",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/22",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:51Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:29Z",
+      "labels": [
+        "difficulty:D3",
+        "domain:runtime",
+        "impact:I3",
+        "size:S",
+        "type:feature",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 3,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          21
+        ],
+        "native_blocking": [
+          25
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          3
+        ],
+        "blocked_by": [
+          21
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          3,
+          21
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#23",
+      "number": 23,
+      "title": "[U4-01] Tradutor de expressões para SQL",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/23",
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
+      "created_at": "2026-11-30T13:56:53Z",
+      "closed_at": "2026-11-30T18:39:45Z",
+      "updated_at": "2026-12-02T09:15:32Z",
+      "labels": [
+        "difficulty:D3",
+        "domain:offload",
+        "impact:I4",
+        "size:L",
+        "type:feature"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 4,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          11
+        ],
+        "native_blocking": [
+          25
+        ],
+        "closed_by_prs": [
+          {
+            "number": 46,
+            "merged": true
+          }
+        ],
+        "referencing_prs": [
+          46
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          4
+        ],
+        "blocked_by": [
+          11
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 4,
+          "unchecked": 0
+        },
+        "mentions": [
+          4,
+          11,
+          48
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#24",
+      "number": 24,
+      "title": "[U4-02] Elegibilidade de scan e splits",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/24",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:55Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:16:28Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:offload",
+        "impact:I4",
+        "size:L",
+        "type:feature",
+        "type:research"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 4,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          9,
+          18,
+          52
+        ],
+        "native_blocking": [
+          25
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          53
+        ],
+        "comment_count": 2
+      },
+      "declared": {
+        "umbrella": [
+          4
+        ],
+        "blocked_by": [
+          9,
+          18
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          4,
+          9,
+          18,
+          47,
+          52
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#25",
+      "number": 25,
+      "title": "[U4-03] DuckDBScanFilterProjectExec",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/25",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:57Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:37Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:offload",
+        "impact:I4",
+        "size:L",
+        "type:feature",
+        "type:integration"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 4,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "native_blocking": [
+          26
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          4
+        ],
+        "blocked_by": [
+          21,
+          22,
+          23,
+          24
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 2
+        },
+        "mentions": [
+          4,
+          21,
+          22,
+          23,
+          24
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#26",
+      "number": 26,
+      "title": "[U4-04] ColumnarRule e fallback",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/26",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:56:59Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:40Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:offload",
+        "impact:I4",
+        "size:L",
+        "type:feature",
+        "type:integration"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 4,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          25
+        ],
+        "native_blocking": [
+          27,
+          29,
+          30,
+          31,
+          32,
+          34
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          4
+        ],
+        "blocked_by": [
+          25
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          4,
+          25
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#27",
+      "number": 27,
+      "title": "[U4-05] Métricas e Spark UI",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/27",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:01Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:43Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:offload",
+        "impact:I3",
+        "size:S",
+        "type:feature"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 4,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          26
+        ],
+        "native_blocking": [
+          34,
+          35
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          53
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          4
+        ],
+        "blocked_by": [
+          26
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          4,
+          26
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#28",
+      "number": 28,
+      "title": "[U5-01] Geração de dados",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/28",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:02Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:45Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:verification",
+        "external-dependency",
+        "impact:I3",
+        "size:S",
+        "type:infrastructure",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 5,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          13
+        ],
+        "native_blocking": [
+          29,
+          30,
+          32,
+          34
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          5
+        ],
+        "blocked_by": [
+          13
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          5,
+          13
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#29",
+      "number": 29,
+      "title": "[U4-06] Job de exemplo e make run",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/29",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:04Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:49Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:offload",
+        "impact:I3",
+        "size:S",
+        "type:feature",
+        "type:integration"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 4,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          14,
+          26,
+          28
+        ],
+        "native_blocking": [
+          38
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          53
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          4
+        ],
+        "blocked_by": [
+          14,
+          26,
+          28
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 2
+        },
+        "mentions": [
+          4,
+          14,
+          26,
+          28
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#30",
+      "number": 30,
+      "title": "[U5-02] Suíte diferencial",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/30",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:06Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:51Z",
+      "labels": [
+        "difficulty:D3",
+        "domain:verification",
+        "impact:I5",
+        "size:L",
+        "type:testing"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 5,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          26,
+          28
+        ],
+        "native_blocking": [
+          33
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          5
+        ],
+        "blocked_by": [
+          26,
+          28
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          5,
+          26,
+          28
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#31",
+      "number": 31,
+      "title": "[U5-03] Testes de plano",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/31",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:11Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:54Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:verification",
+        "impact:I4",
+        "size:S",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 5,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          26
+        ],
+        "native_blocking": [
+          33
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          5
+        ],
+        "blocked_by": [
+          26
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 2
+        },
+        "mentions": [
+          5,
+          26
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#32",
+      "number": 32,
+      "title": "[U5-04] Testes de caos e concorrência",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/32",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:14Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:56Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:verification",
+        "impact:I4",
+        "size:L",
+        "type:testing"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 5,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          26,
+          28
+        ],
+        "native_blocking": [
+          33
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          5
+        ],
+        "blocked_by": [
+          26,
+          28
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          5,
+          26,
+          28
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#33",
+      "number": 33,
+      "title": "[U5-05] Agregar suítes e integrar à CI",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/33",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:17Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:15:59Z",
+      "labels": [
+        "difficulty:D3",
+        "domain:verification",
+        "external-dependency",
+        "impact:I4",
+        "size:S",
+        "type:infrastructure",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 5,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          16,
+          17,
+          30,
+          31,
+          32
+        ],
+        "native_blocking": [
+          37
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          5
+        ],
+        "blocked_by": [
+          16,
+          17,
+          30,
+          31,
+          32
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 2
+        },
+        "mentions": [
+          5,
+          16,
+          17,
+          30,
+          31,
+          32
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#34",
+      "number": 34,
+      "title": "[U6-01] Microbenchmarks",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/34",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:19Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:16:02Z",
+      "labels": [
+        "difficulty:D3",
+        "domain:benchmark",
+        "impact:I5",
+        "size:M",
+        "type:research",
+        "type:testing"
+      ],
+      "size": "size:M",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 6,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          26,
+          27,
+          28
+        ],
+        "native_blocking": [
+          35
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          53
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          6
+        ],
+        "blocked_by": [
+          26,
+          28
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 18
+        },
+        "mentions": [
+          6,
+          26,
+          28
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#35",
+      "number": 35,
+      "title": "[U6-02] Runner e relatório",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/35",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:21Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:16:05Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:benchmark",
+        "impact:I5",
+        "size:L",
+        "type:infrastructure",
+        "type:research",
+        "type:testing"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 6,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          27,
+          34
+        ],
+        "native_blocking": [
+          36,
+          37
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          6
+        ],
+        "blocked_by": [
+          27,
+          34
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 24
+        },
+        "mentions": [
+          6,
+          27,
+          34
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#36",
+      "number": 36,
+      "title": "[U6-03] Comparação opcional com Gluten/Velox",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/36",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:23Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:16:08Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:benchmark",
+        "external-dependency",
+        "impact:I3",
+        "size:L",
+        "type:integration",
+        "type:research"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 6,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          35
+        ],
+        "native_blocking": [
+          38
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          6
+        ],
+        "blocked_by": [
+          35
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 1
+        },
+        "mentions": [
+          6,
+          35
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#37",
+      "number": 37,
+      "title": "[U6-04] Documentação e roadmap",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/37",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:25Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:16:33Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:documentation",
+        "impact:I3",
+        "size:S",
+        "type:documentation"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 6,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          33,
+          35
+        ],
+        "native_blocking": [
+          38
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 1
+      },
+      "declared": {
+        "umbrella": [
+          6
+        ],
+        "blocked_by": [
+          33,
+          35
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 2
+        },
+        "mentions": [
+          6,
+          33,
+          35
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#38",
+      "number": 38,
+      "title": "[U6-05] Validação em clone limpo",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/38",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-11-30T13:57:26Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:16:13Z",
+      "labels": [
+        "difficulty:D3",
+        "domain:governance",
+        "impact:I5",
+        "size:S",
+        "type:documentation",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 6,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          29,
+          36,
+          37
+        ],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          53
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          6
+        ],
+        "blocked_by": [
+          36,
+          37
+        ],
+        "related": [],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 2
+        },
+        "mentions": [
+          6,
+          36,
+          37
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#49",
+      "number": 49,
+      "title": "[U1-06] main provavelmente não compila (Left/Right encobertos e dependências dos spikes)",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/49",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-12-01T18:33:21Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T10:06:43Z",
+      "labels": [
+        "difficulty:D1",
+        "domain:foundation",
+        "impact:I4",
+        "size:S",
+        "type:bug",
+        "type:infrastructure"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 1,
+        "native_sub_issues": [],
+        "native_blocked_by": [],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          47
+        ],
+        "comment_count": 2
+      },
+      "declared": {
+        "umbrella": [
+          1
+        ],
+        "blocked_by": null,
+        "related": [
+          11,
+          23,
+          47
+        ],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 4
+        },
+        "mentions": [
+          1,
+          11,
+          17,
+          23,
+          47,
+          48
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#50",
+      "number": 50,
+      "title": "[U5-06] Validar issues fechadas com verificação pendente (#9, #12, #18)",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/50",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-12-01T18:33:23Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:16:20Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:governance",
+        "impact:I3",
+        "size:S",
+        "type:maintenance",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 5,
+        "native_sub_issues": [],
+        "native_blocked_by": [],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          5
+        ],
+        "blocked_by": null,
+        "related": [
+          9,
+          12,
+          18,
+          47
+        ],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 3,
+          "unchecked": 2
+        },
+        "mentions": [
+          5,
+          9,
+          12,
+          18,
+          24,
+          47,
+          48
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#51",
+      "number": 51,
+      "title": "[U1-07] Validação multiarquitetura (linux/arm64)",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/51",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-12-02T09:14:07Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:17:03Z",
+      "labels": [
+        "difficulty:D2",
+        "domain:foundation",
+        "external-dependency",
+        "impact:I3",
+        "size:S",
+        "type:infrastructure",
+        "type:testing"
+      ],
+      "size": "size:S",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 1,
+        "native_sub_issues": [],
+        "native_blocked_by": [],
+        "native_blocking": [],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          53
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          1
+        ],
+        "blocked_by": [],
+        "related": [
+          10,
+          12
+        ],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 4
+        },
+        "mentions": [
+          1,
+          10,
+          12,
+          21
+        ]
+      }
+    },
+    {
+      "id": "brunolnetto/spark-duckdb-backend#52",
+      "number": 52,
+      "title": "[U4-07] Spike: disponibilidade dos splits na decisão de substituição",
+      "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/52",
+      "github_state": "OPEN",
+      "state_reason": null,
+      "created_at": "2026-12-02T09:14:12Z",
+      "closed_at": null,
+      "updated_at": "2026-12-02T09:17:06Z",
+      "labels": [
+        "difficulty:D4",
+        "domain:offload",
+        "impact:I4",
+        "size:L",
+        "type:research"
+      ],
+      "size": "size:L",
+      "is_umbrella": false,
+      "milestone": null,
+      "assignees": [],
+      "observed": {
+        "native_parent": 4,
+        "native_sub_issues": [],
+        "native_blocked_by": [
+          9
+        ],
+        "native_blocking": [
+          24
+        ],
+        "closed_by_prs": [],
+        "referencing_prs": [
+          53
+        ],
+        "comment_count": 0
+      },
+      "declared": {
+        "umbrella": [
+          4
+        ],
+        "blocked_by": [
+          9
+        ],
+        "related": [
+          9,
+          24,
+          47
+        ],
+        "sub_issues": [],
+        "acceptance_checkboxes": {
+          "checked": 0,
+          "unchecked": 3
+        },
+        "mentions": [
+          4,
+          9,
+          24,
+          47
+        ]
+      }
+    }
+  ],
+  "pull_requests": [
+    {
+      "number": 39,
+      "title": "[U1-01] Pin verified Spark runtime versions and image bases",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-11-30T15:19:14Z",
+      "head": "feat/u1-01-version-lock",
+      "closing_issues": [
+        7
+      ],
+      "ci_rollup": null
+    },
+    {
+      "number": 40,
+      "title": "[U1-02] Add repository skeleton and starter documentation",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-11-30T15:19:29Z",
+      "head": "feat/u1-02-project-skeleton",
+      "closing_issues": [
+        8
+      ],
+      "ci_rollup": null
+    },
+    {
+      "number": 41,
+      "title": "[U1-05] Add sbt multi-project build and assembly contract",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-11-30T16:26:04Z",
+      "head": "feat/u1-05-sbt-build",
+      "closing_issues": [
+        11
+      ],
+      "ci_rollup": null
+    },
+    {
+      "number": 42,
+      "title": "[U1-03] Probe Spark columnar hooks, plugin lifecycle and file splits",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-11-30T16:26:53Z",
+      "head": "feat/u1-03-spark-hooks",
+      "closing_issues": [],
+      "ci_rollup": null
+    },
+    {
+      "number": 43,
+      "title": "[U1-04] Probe DuckDB JDBC Arrow export as Spark ColumnarBatch",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-11-30T18:24:54Z",
+      "head": "feat/u1-04-arrow-export",
+      "closing_issues": [],
+      "ci_rollup": null
+    },
+    {
+      "number": 44,
+      "title": "[U2-01] Add pinned Spark cluster images and Docker Compose",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-11-30T18:52:00Z",
+      "head": "feat/u2-01-compose-infra",
+      "closing_issues": [
+        12
+      ],
+      "ci_rollup": null
+    },
+    {
+      "number": 45,
+      "title": "[U3-01] Add validated DuckDB extension configuration",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-11-30T18:36:01Z",
+      "head": "feat/u3-01-extension-config",
+      "closing_issues": [
+        18
+      ],
+      "ci_rollup": null
+    },
+    {
+      "number": 46,
+      "title": "[U4-01] Add conservative Catalyst-to-SQL expression translation",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-11-30T18:39:43Z",
+      "head": "feat/u4-01-sql-expression-translator",
+      "closing_issues": [
+        23
+      ],
+      "ci_rollup": null
+    },
+    {
+      "number": 47,
+      "title": "[U1-03/U1-04] Add executable prerequisite probe matrix",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-12-02T09:34:36Z",
+      "head": "feat/u1-03-04-probe-matrix",
+      "closing_issues": [],
+      "ci_rollup": null
+    },
+    {
+      "number": 48,
+      "title": "[U2-02/U2-03/U2-04] Complete cluster commands and safe teardown",
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-12-02T10:06:12Z",
+      "head": "feat/u2-02-04-project-lifecycle",
+      "closing_issues": [],
+      "ci_rollup": null
+    },
+    {
+      "number": 53,
+      "title": "chore(portfolio): machine-readable issue portfolio model and sync tooling",
+      "state": "OPEN",
+      "is_draft": false,
+      "merged_at": null,
+      "head": "chore/portfolio-model",
+      "closing_issues": [],
+      "ci_rollup": null
+    }
+  ],
+  "labels": [
+    {
+      "color": "f143ab",
+      "description": "Barrier affecting people with disabilities",
+      "name": "accessibility"
+    },
+    {
+      "color": "d73a4a",
+      "description": "Something isn't working",
+      "name": "bug"
+    },
+    {
+      "color": "0075ca",
+      "description": "Improvements or additions to documentation",
+      "name": "documentation"
+    },
+    {
+      "color": "cfd3d7",
+      "description": "This issue or pull request already exists",
+      "name": "duplicate"
+    },
+    {
+      "color": "a2eeef",
+      "description": "New feature or request",
+      "name": "enhancement"
+    },
+    {
+      "color": "7057ff",
+      "description": "Good for newcomers",
+      "name": "good first issue"
+    },
+    {
+      "color": "008672",
+      "description": "Extra attention is needed",
+      "name": "help wanted"
+    },
+    {
+      "color": "e4e669",
+      "description": "This doesn't seem right",
+      "name": "invalid"
+    },
+    {
+      "color": "d876e3",
+      "description": "Further information is requested",
+      "name": "question"
+    },
+    {
+      "color": "ffffff",
+      "description": "This will not be worked on",
+      "name": "wontfix"
+    },
+    {
+      "color": "FEF2C0",
+      "description": "",
+      "name": "size:XS"
+    },
+    {
+      "color": "5319E7",
+      "description": "",
+      "name": "size:L"
+    },
+    {
+      "color": "FEF2C0",
+      "description": "",
+      "name": "size:S"
+    },
+    {
+      "color": "C5DEF5",
+      "description": "",
+      "name": "size:XL"
+    },
+    {
+      "color": "B60205",
+      "description": "",
+      "name": "umbrella"
+    },
+    {
+      "color": "ededed",
+      "description": "",
+      "name": "size:M"
+    },
+    {
+      "color": "F9D0C4",
+      "description": "Trivial: isolated change, established pattern, negligible uncertainty",
+      "name": "difficulty:D1"
+    },
+    {
+      "color": "F9D0C4",
+      "description": "Bounded: one component or small, well-understood interface",
+      "name": "difficulty:D2"
+    },
+    {
+      "color": "F9D0C4",
+      "description": "Subsystem: meaningful integration inside an established capability boundary",
+      "name": "difficulty:D3"
+    },
+    {
+      "color": "F9D0C4",
+      "description": "Cross-cutting: crosses subsystem contracts, runtime boundaries (driver/executor, JVM/native, Spark/D",
+      "name": "difficulty:D4"
+    },
+    {
+      "color": "F9D0C4",
+      "description": "Program-level: multiple complex workstreams or staged research and validation",
+      "name": "difficulty:D5"
+    },
+    {
+      "color": "C2E0C6",
+      "description": "Subsystem: one subsystem's internal behaviour or contract",
+      "name": "impact:I2"
+    },
+    {
+      "color": "C2E0C6",
+      "description": "Cross-domain: a workflow or capability consumed across domains (infra, runtime, offload, verificatio",
+      "name": "impact:I3"
+    },
+    {
+      "color": "C2E0C6",
+      "description": "Platform: shared architectural contract or reusable platform capability (build, versions, CI, planne",
+      "name": "impact:I4"
+    },
+    {
+      "color": "C2E0C6",
+      "description": "Evidence integrity: directly produces the evidence that answers the PoC's four questions (long-term-",
+      "name": "impact:I5"
+    },
+    {
+      "color": "EDEDED",
+      "description": "",
+      "name": "type:architecture"
+    },
+    {
+      "color": "EDEDED",
+      "description": "",
+      "name": "type:bug"
+    },
+    {
+      "color": "EDEDED",
+      "description": "",
+      "name": "type:documentation"
+    },
+    {
+      "color": "EDEDED",
+      "description": "",
+      "name": "type:feature"
+    },
+    {
+      "color": "EDEDED",
+      "description": "",
+      "name": "type:infrastructure"
+    },
+    {
+      "color": "EDEDED",
+      "description": "",
+      "name": "type:integration"
+    },
+    {
+      "color": "EDEDED",
+      "description": "",
+      "name": "type:maintenance"
+    },
+    {
+      "color": "EDEDED",
+      "description": "",
+      "name": "type:research"
+    },
+    {
+      "color": "EDEDED",
+      "description": "",
+      "name": "type:testing"
+    },
+    {
+      "color": "BFD4F2",
+      "description": "",
+      "name": "domain:benchmark"
+    },
+    {
+      "color": "BFD4F2",
+      "description": "",
+      "name": "domain:documentation"
+    },
+    {
+      "color": "BFD4F2",
+      "description": "",
+      "name": "domain:foundation"
+    },
+    {
+      "color": "BFD4F2",
+      "description": "",
+      "name": "domain:governance"
+    },
+    {
+      "color": "BFD4F2",
+      "description": "",
+      "name": "domain:infrastructure"
+    },
+    {
+      "color": "BFD4F2",
+      "description": "",
+      "name": "domain:offload"
+    },
+    {
+      "color": "BFD4F2",
+      "description": "",
+      "name": "domain:runtime"
+    },
+    {
+      "color": "BFD4F2",
+      "description": "",
+      "name": "domain:verification"
+    },
+    {
+      "color": "FBCA04",
+      "description": "Requires a capability outside this repository",
+      "name": "external-dependency"
+    }
+  ],
+  "milestones": [],
+  "repository_observations": [
+    {
+      "id": "O1",
+      "fact": "No .github/ directory (no CI workflows) on main, feat/u1-03-04-probe-matrix or feat/u2-02-04-project-lifecycle.",
+      "method": "git ls-tree"
+    },
+    {
+      "id": "O2",
+      "fact": "main Makefile has no destroy, verify-clean or test-* targets; `build` only runs `compose build spark-master builder` (no sbt test/assembly).",
+      "method": "git show origin/main:Makefile",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O3",
+      "fact": "main SqlExpressionTranslator.scala imports org.apache.spark.sql.catalyst.expressions._ and uses unqualified Left/Right; main build.sbt spike projects dependOn(extension) without declaring Provided Spark deps and keeps scalafmtSbtOnCompile.",
+      "method": "git show (static; not compiled)",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O4",
+      "fact": "reports/prerequisite-probes/ does not exist on main; it exists only on PR #47 branch.",
+      "method": "git ls-tree",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O5",
+      "fact": "ADR-0001/0002/0003 on main are 'Proposed'; 0001/0002 say 'requires execution evidence from spike #9'.",
+      "method": "grep docs/adr"
+    },
+    {
+      "id": "O6",
+      "fact": "docs/progress.md on main still lists #9, #10, #12, #18 validation as pending.",
+      "method": "git show origin/main:docs/progress.md",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O7",
+      "fact": "project/plugins.sbt on main has sbt-assembly and sbt-scalafmt only; no linter (scalafix/scalastyle/wartremover).",
+      "method": "git show"
+    },
+    {
+      "id": "O8",
+      "fact": "PR #47 (open, ready) and PR #48 (open, draft) both carry the #49 build fixes; neither is merged.",
+      "method": "git log origin/main..branch",
+      "superseded_by": "O11"
+    },
+    {
+      "id": "O9",
+      "fact": "Untracked local scripts: issues.py is a stale generator whose `create --apply` re-writes every issue body (destroying reconciliation notes); sync_github_issue_dependencies.py aborts on #49/#50 because they lack a '**Bloqueada por:**' line.",
+      "method": "local file read"
+    },
+    {
+      "id": "O10",
+      "fact": "2026-12-02 sync (DEC-01..08): created #51 (under #1) and #52 (under #4, blocked_by #9); added #24<-#52, #38<-#29, #34<-#27; 7 traceability comments; classification labels. Log: portfolio/sync_log/20261202T091328Z.jsonl",
+      "method": "portfolio/sync_github.py --apply + verify"
+    },
+    {
+      "id": "O11",
+      "fact": "PR #47 squash-merged (1013d04) and PR #48 squash-merged (47f9436), so main now has reports/prerequisite-probes/, destroy/verify-clean, build=sbt test+assembly, the Left/Right and spike-dependency fixes, and an updated progress.md. main tree c062811 == locally validated tree 405124e: Docker builder `sbt test extension/assembly` compiled all 3 projects, 18 tests / 3 suites / 0 failures, assembly JAR produced; isolated project destroyed and verify-clean passed.",
+      "method": "gh pr merge --squash; git rev-parse ^{tree}; make build in worktree (COMPOSE_PROJECT_NAME=spark-duckdb-backend-merge-validation)"
+    },
+    {
+      "id": "O12",
+      "fact": "scalafmtOnCompile rewrites DuckDBConfig.scala, SqlExpr.scala and DuckDBArrowExportProbe.scala on compile; main is not scalafmt-clean, so every build leaves local diffs.",
+      "method": "git status after make build"
+    },
+    {
+      "id": "O13",
+      "fact": "No CI still exists on main (O1 unchanged).",
+      "method": "git ls-tree origin/main"
+    }
+  ]
+}

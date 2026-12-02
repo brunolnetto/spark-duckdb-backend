@@ -1,0 +1,334 @@
+{
+  "schema_version": "1.0.0",
+  "artifact": "ownership_hierarchy",
+  "repo": "brunolnetto/spark-duckdb-backend",
+  "snapshot_captured_at": "2026-12-02T14:37:37Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
+  "levels": [
+    "portfolio",
+    "epic(umbrella)",
+    "atomic"
+  ],
+  "note": "No intermediate workstream level exists or is needed; the umbrellas map 1:1 to spec section 9 phases (U6 covers phases 5-6).",
+  "portfolio": {
+    "id": "brunolnetto/spark-duckdb-backend",
+    "purpose": "PoC: embed DuckDB in Spark executors to offload scan/filter/project, answering four evidence questions (long-term-prompt.md section 1)."
+  },
+  "epics": [
+    {
+      "number": 1,
+      "title": "[U1] Reconhecimento e fundação",
+      "classification": {
+        "difficulty": "D4",
+        "impact": "I4"
+      },
+      "children": [
+        {
+          "number": 7,
+          "title": "[U1-01] Verificar e fixar versões",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 8,
+          "title": "[U1-02] Esqueleto do repositório",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 9,
+          "title": "[U1-03] Spike: hooks do Spark",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 10,
+          "title": "[U1-04] Spike: export Arrow do DuckDB",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 11,
+          "title": "[U1-05] Build sbt e assembly",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 49,
+          "title": "[U1-06] main provavelmente não compila (Left/Right encobertos e dependências dos spikes)",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 51,
+          "title": "[U1-07] Validação multiarquitetura (linux/arm64)",
+          "github_state": "OPEN"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "title": "[U2] Infraestrutura local e ciclo de vida",
+      "classification": {
+        "difficulty": "D3",
+        "impact": "I3"
+      },
+      "children": [
+        {
+          "number": 12,
+          "title": "[U2-01] Imagens e Docker Compose",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 13,
+          "title": "[U2-02] Healthchecks, up, status e logs",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 14,
+          "title": "[U2-03] doctor, setup, build e help",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 15,
+          "title": "[U2-04] down, destroy e verify-clean",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 16,
+          "title": "[U2-05] Testes de infraestrutura",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 17,
+          "title": "[U2-06] CI base",
+          "github_state": "OPEN"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "title": "[U3] Runtime DuckDB nos executores",
+      "classification": {
+        "difficulty": "D4",
+        "impact": "I4"
+      },
+      "children": [
+        {
+          "number": 18,
+          "title": "[U3-01] Configuração da extensão",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 19,
+          "title": "[U3-02] SparkPlugin e ciclo de vida",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 20,
+          "title": "[U3-03] Memória, threads e temporários",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 21,
+          "title": "[U3-04] Iterador Arrow para ColumnarBatch",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 22,
+          "title": "[U3-05] Limpeza e cancelamento de task",
+          "github_state": "OPEN"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "title": "[U4] Offload de scan, filtro e projeção",
+      "classification": {
+        "difficulty": "D5",
+        "impact": "I4"
+      },
+      "children": [
+        {
+          "number": 23,
+          "title": "[U4-01] Tradutor de expressões para SQL",
+          "github_state": "CLOSED"
+        },
+        {
+          "number": 24,
+          "title": "[U4-02] Elegibilidade de scan e splits",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 25,
+          "title": "[U4-03] DuckDBScanFilterProjectExec",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 26,
+          "title": "[U4-04] ColumnarRule e fallback",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 27,
+          "title": "[U4-05] Métricas e Spark UI",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 29,
+          "title": "[U4-06] Job de exemplo e make run",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 52,
+          "title": "[U4-07] Spike: disponibilidade dos splits na decisão de substituição",
+          "github_state": "OPEN"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "title": "[U5] Correção e robustez",
+      "classification": {
+        "difficulty": "D4",
+        "impact": "I5"
+      },
+      "children": [
+        {
+          "number": 28,
+          "title": "[U5-01] Geração de dados",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 30,
+          "title": "[U5-02] Suíte diferencial",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 31,
+          "title": "[U5-03] Testes de plano",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 32,
+          "title": "[U5-04] Testes de caos e concorrência",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 33,
+          "title": "[U5-05] Agregar suítes e integrar à CI",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 50,
+          "title": "[U5-06] Validar issues fechadas com verificação pendente (#9, #12, #18)",
+          "github_state": "OPEN"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "title": "[U6] Benchmark e fechamento",
+      "classification": {
+        "difficulty": "D4",
+        "impact": "I5"
+      },
+      "children": [
+        {
+          "number": 34,
+          "title": "[U6-01] Microbenchmarks",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 35,
+          "title": "[U6-02] Runner e relatório",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 36,
+          "title": "[U6-03] Comparação opcional com Gluten/Velox",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 37,
+          "title": "[U6-04] Documentação e roadmap",
+          "github_state": "OPEN"
+        },
+        {
+          "number": 38,
+          "title": "[U6-05] Validação em clone limpo",
+          "github_state": "OPEN"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "issue": 1,
+      "kind": "checklist_checkbox_drift",
+      "child": 10,
+      "checked": false,
+      "child_state": "CLOSED"
+    },
+    {
+      "issue": 1,
+      "kind": "checklist_title_drift",
+      "child": 49,
+      "listed_as": "Corrigir resolução de símbolos e dependências dos spikes no build",
+      "actual_title": "main provavelmente não compila (Left/Right encobertos e dependências dos spikes)"
+    },
+    {
+      "issue": 5,
+      "kind": "checklist_title_drift",
+      "child": 50,
+      "listed_as": "Validar evidências de issues fechadas (#9, #12, #18)",
+      "actual_title": "Validar issues fechadas com verificação pendente (#9, #12, #18)"
+    }
+  ],
+  "ownership_cycles": [],
+  "scope_gaps": [
+    {
+      "umbrella": 2,
+      "kind": "uncovered_scope",
+      "evidence": "long-term-prompt.md section 9 phase 1 deliverable 'job Spark puro'",
+      "detail": "No U2 child delivers a pure-Spark job; #29 (U4) compares with/without DuckDB and is blocked by offload work.",
+      "confidence": "medium"
+    },
+    {
+      "umbrella": 6,
+      "kind": "uncovered_scope",
+      "evidence": "long-term-prompt.md section 13 ADR list",
+      "detail": "ADR 'SQL versus Substrait' has no owning issue (#37 'consolidar ADRs' may absorb it).",
+      "confidence": "medium"
+    },
+    {
+      "umbrella": 1,
+      "kind": "uncovered_scope",
+      "evidence": "#11 criterion 'Formatação e lint configurados'; spec section 12 'formatação, lint'",
+      "detail": "Only sbt-scalafmt is configured; no lint tool exists or is owned.",
+      "confidence": "high"
+    },
+    {
+      "umbrella": null,
+      "kind": "uncovered_scope",
+      "evidence": "#10 arm64 criterion; docs/progress.md (#12) arm64 note",
+      "detail": "Multi-architecture validation has no owning issue.",
+      "confidence": "high"
+    },
+    {
+      "umbrella": null,
+      "kind": "weak_aggregate_acceptance",
+      "evidence": "umbrella bodies #1-#5",
+      "detail": "Completion = 'all sub-issues closed'; closed != verified (see #14, #15). Spec section 9 phase acceptance is not mirrored. #6 is the exception.",
+      "confidence": "high"
+    },
+    {
+      "umbrella": 5,
+      "kind": "ownership_mismatch",
+      "evidence": "#50 residual scope",
+      "detail": "#50's remaining scope (volume ownership/persistence after down/up, progress.md) is U2/governance, not U5 robustness.",
+      "confidence": "medium"
+    },
+    {
+      "umbrella": 4,
+      "kind": "child_exceeds_parent_contract",
+      "evidence": "#24 comment 2026-12-01",
+      "detail": "#24 now contains unresolved research that may change the U4 design (whole-file eligibility may be infeasible).",
+      "confidence": "high"
+    }
+  ]
+}

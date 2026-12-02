@@ -1,0 +1,884 @@
+{
+  "schema_version": "1.0.0",
+  "artifact": "classification_manifest",
+  "repo": "brunolnetto/spark-duckdb-backend",
+  "snapshot_captured_at": "2026-12-02T14:37:37Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
+  "scales": {
+    "difficulty": {
+      "D1": "Trivial: isolated change, established pattern, negligible uncertainty",
+      "D2": "Bounded: one component or small, well-understood interface",
+      "D3": "Subsystem: meaningful integration inside an established capability boundary",
+      "D4": "Cross-cutting: crosses subsystem contracts, runtime boundaries (driver/executor, JVM/native, Spark/DuckDB) or architectural interfaces",
+      "D5": "Program-level: multiple complex workstreams or staged research and validation"
+    },
+    "impact": {
+      "I1": "Local: one function or isolated component",
+      "I2": "Subsystem: one subsystem's internal behaviour or contract",
+      "I3": "Cross-domain: a workflow or capability consumed across domains (infra, runtime, offload, verification, benchmark)",
+      "I4": "Platform: shared architectural contract or reusable platform capability (build, versions, CI, planner hook, runtime, Arrow boundary)",
+      "I5": "Evidence integrity: directly produces the evidence that answers the PoC's four questions (long-term-prompt.md section 1)"
+    },
+    "domains": [
+      "foundation",
+      "infrastructure",
+      "runtime",
+      "offload",
+      "verification",
+      "benchmark",
+      "documentation",
+      "governance"
+    ],
+    "risk": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "scope_confidence": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "research_status": [
+      "research",
+      "implementation",
+      "mixed",
+      "validation"
+    ]
+  },
+  "notes": [
+    "Priority is intentionally NOT assigned: the repository has no priority signal and the mission forbids deriving it from difficulty or impact. See audit_report.md 'Recommended next actions' for a critical-path ordering, which is not a priority.",
+    "I5 is reserved for the four issues whose output IS the PoC's scientific answer (correctness evidence, benchmark methodology/report, clean-clone definition of done).",
+    "Umbrellas are hierarchy nodes and are classified for aggregate reasoning only; they are excluded from the Difficulty x Impact matrix."
+  ],
+  "issues": [
+    {
+      "number": 1,
+      "title": "[U1] Reconhecimento e fundação",
+      "node": "umbrella",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "research",
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "program",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Phase 0 of the spec: version pinning, skeleton, two spikes, build. Aggregate acceptance is only 'all sub-issues closed'.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 2,
+      "title": "[U2] Infraestrutura local e ciclo de vida",
+      "node": "umbrella",
+      "difficulty": "D3",
+      "impact": "I3",
+      "work_types": [
+        "infrastructure",
+        "testing"
+      ],
+      "domain": "infrastructure",
+      "component": "program",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Phase 1 (cluster, Makefile, CI). Spec phase-1 deliverable 'job Spark puro' has no owning child.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 3,
+      "title": "[U3] Runtime DuckDB nos executores",
+      "node": "umbrella",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "research"
+      ],
+      "domain": "runtime",
+      "component": "program",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Phase 2: embedded DuckDB lifecycle, resources, Arrow streaming, cancellation inside executors.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 4,
+      "title": "[U4] Offload de scan, filtro e projeção",
+      "node": "umbrella",
+      "difficulty": "D5",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "research"
+      ],
+      "domain": "offload",
+      "component": "program",
+      "risk": "high",
+      "scope_confidence": "low",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Phase 3: the core offload; contains an unresolved research gate (split availability at replacement time, #24) on which the whole capability depends.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 5,
+      "title": "[U5] Correção e robustez",
+      "node": "umbrella",
+      "difficulty": "D4",
+      "impact": "I5",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "verification",
+      "component": "program",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Phase 4 plus correctness evidence (differential suite). Also currently owns a backlog-reconciliation item (#50) whose scope is mostly U2.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 6,
+      "title": "[U6] Benchmark e fechamento",
+      "node": "umbrella",
+      "difficulty": "D4",
+      "impact": "I5",
+      "work_types": [
+        "research",
+        "testing",
+        "documentation"
+      ],
+      "domain": "benchmark",
+      "component": "program",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "research",
+      "external_dependency": "Gluten/Velox release compatibility (optional)",
+      "rationale": "Phases 5-6. Only umbrella with an explicit evidence definition beyond 'all children closed'.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 7,
+      "title": "[U1-01] Verificar e fixar versões",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I4",
+      "work_types": [
+        "infrastructure",
+        "research"
+      ],
+      "domain": "foundation",
+      "component": "versions",
+      "risk": "low",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Bounded lookup + pin file, but every other component consumes the pinned matrix (platform contract).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 8,
+      "title": "[U1-02] Esqueleto do repositório",
+      "node": "atomic",
+      "difficulty": "D1",
+      "impact": "I2",
+      "work_types": [
+        "documentation",
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "repository",
+      "risk": "low",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Scaffolding only.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 9,
+      "title": "[U1-03] Spike: hooks do Spark",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "research",
+        "architecture"
+      ],
+      "domain": "foundation",
+      "component": "spark-planner-hooks",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "research",
+      "external_dependency": null,
+      "rationale": "Spike across driver planning (ColumnarRule, AQE, DPP) and executor plugin lifecycle; produces ADR-0001/0002 that gate the offload design. Result on split timing is explicitly inconclusive.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 10,
+      "title": "[U1-04] Spike: export Arrow do DuckDB",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "research",
+        "architecture",
+        "testing"
+      ],
+      "domain": "foundation",
+      "component": "arrow-interop",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Crosses the JVM/native boundary (DuckDB JDBC -> Arrow C Data -> Spark ColumnarBatch); ADR-0003. Remaining open criterion (arm64) is a platform-support validation, not research. arm64 criterion moved to #51 (DEC-04); closed 2026-12-02 after PR #47 merged.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 11,
+      "title": "[U1-05] Build sbt e assembly",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I4",
+      "work_types": [
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "build",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "sbt multi-project + assembly is the build contract for all code; 'lint configured' criterion is unevidenced (only sbt-scalafmt plugin present on main).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 12,
+      "title": "[U2-01] Imagens e Docker Compose",
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I3",
+      "work_types": [
+        "infrastructure"
+      ],
+      "domain": "infrastructure",
+      "component": "compose",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Multi-stage images + Compose cluster used by integration tests, examples and benchmarks.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 13,
+      "title": "[U2-02] Healthchecks, up, status e logs",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "infrastructure",
+        "testing"
+      ],
+      "domain": "infrastructure",
+      "component": "makefile-lifecycle",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Readiness gate consumed by runtime, data and CI work. Remaining work is real-Docker failure-path validation.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 14,
+      "title": "[U2-03] doctor, setup, build e help",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I2",
+      "work_types": [
+        "infrastructure"
+      ],
+      "domain": "infrastructure",
+      "component": "makefile-lifecycle",
+      "risk": "low",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Developer-facing setup targets.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 15,
+      "title": "[U2-04] down, destroy e verify-clean",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I2",
+      "work_types": [
+        "infrastructure"
+      ],
+      "domain": "infrastructure",
+      "component": "makefile-lifecycle",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Bounded, but enforces non-negotiable rule 7 (project-scoped teardown); a defect destroys foreign Docker resources, hence high risk despite I2.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 16,
+      "title": "[U2-05] Testes de infraestrutura",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I2",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "infrastructure",
+      "component": "infra-tests",
+      "risk": "low",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Automates checks already performed manually in #15/#13; overlap noted in cross_relationship_manifest.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 17,
+      "title": "[U2-06] CI base",
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I4",
+      "work_types": [
+        "infrastructure",
+        "testing"
+      ],
+      "domain": "infrastructure",
+      "component": "ci",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": "GitHub Actions runners with Docker",
+      "rationale": "No CI exists on any branch; CI is the shared gate the definition of done requires ('CI verde').",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 18,
+      "title": "[U3-01] Configuração da extensão",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I4",
+      "work_types": [
+        "feature"
+      ],
+      "domain": "runtime",
+      "component": "extension-config",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "spark.duckdb.* contract incl. the enabled=false kill switch (rule 5) consumed by every runtime/offload component.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 19,
+      "title": "[U3-02] SparkPlugin e ciclo de vida",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "architecture"
+      ],
+      "domain": "runtime",
+      "component": "executor-runtime",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Per-executor runtime lifecycle across the driver/executor plugin boundary, thread-safe init, runtime-scope ADR.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 20,
+      "title": "[U3-03] Memória, threads e temporários",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I3",
+      "work_types": [
+        "feature",
+        "research"
+      ],
+      "domain": "runtime",
+      "component": "executor-runtime",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Resource governance between two engines sharing one executor (native memory, threads vs cores, temp dirs); acceptance requires experimental verification.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 21,
+      "title": "[U3-04] Iterador Arrow para ColumnarBatch",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "integration"
+      ],
+      "domain": "runtime",
+      "component": "arrow-interop",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Production Arrow->ColumnarBatch streaming with buffer ownership across native/JVM; every offloaded row crosses it.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 22,
+      "title": "[U3-05] Limpeza e cancelamento de task",
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I3",
+      "work_types": [
+        "feature",
+        "testing"
+      ],
+      "domain": "runtime",
+      "component": "executor-runtime",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Task completion/cancel listeners within the runtime subsystem; correctness of failure semantics (rule 3).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 23,
+      "title": "[U4-01] Tradutor de expressões para SQL",
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I4",
+      "work_types": [
+        "feature"
+      ],
+      "domain": "offload",
+      "component": "sql-translation",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Typed Catalyst->SQL translation with allowlist and injection-safe escaping; semantic contract for all offloaded predicates.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 24,
+      "title": "[U4-02] Elegibilidade de scan e splits",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature"
+      ],
+      "domain": "offload",
+      "component": "scan-eligibility",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Eligibility implementation; its research gate is now #52 (DEC-05).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 25,
+      "title": "[U4-03] DuckDBScanFilterProjectExec",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "integration"
+      ],
+      "domain": "offload",
+      "component": "physical-exec",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Physical node integrating translator, eligibility, runtime and Arrow iterator; acceptance criteria are thin (2 items).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 26,
+      "title": "[U4-04] ColumnarRule e fallback",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "integration"
+      ],
+      "domain": "offload",
+      "component": "planner-rule",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Plan substitution with fallback across AQE/codegen modes; single largest fan-out node in the graph.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 27,
+      "title": "[U4-05] Métricas e Spark UI",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "feature"
+      ],
+      "domain": "offload",
+      "component": "observability",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Metrics/EXPLAIN visibility consumed by plan tests, benchmarks and the DoD ('offload proven by plan and metrics').",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 28,
+      "title": "[U5-01] Geração de dados",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "testing",
+        "infrastructure"
+      ],
+      "domain": "verification",
+      "component": "test-data",
+      "risk": "low",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": "TPC-H data generator",
+      "rationale": "Shared datasets for example job, differential, chaos and benchmark workloads.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 29,
+      "title": "[U4-06] Job de exemplo e make run",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "feature",
+        "integration"
+      ],
+      "domain": "offload",
+      "component": "example-job",
+      "risk": "low",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "`make run` is part of the DoD command sequence (spec section 15), yet nothing downstream depends on it.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 30,
+      "title": "[U5-02] Suíte diferencial",
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I5",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "verification",
+      "component": "differential-tests",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Primary evidence for question 2 (identical results).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 31,
+      "title": "[U5-03] Testes de plano",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I4",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "verification",
+      "component": "plan-tests",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Proves delegation actually happened (equal results do not prove offload).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 32,
+      "title": "[U5-04] Testes de caos e concorrência",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "verification",
+      "component": "chaos-tests",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Executor loss, speculation, cancellation, memory/temp pressure across Spark scheduler and DuckDB runtime; evidence for question 1.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 33,
+      "title": "[U5-05] Agregar suítes e integrar à CI",
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I4",
+      "work_types": [
+        "testing",
+        "infrastructure"
+      ],
+      "domain": "verification",
+      "component": "ci",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": "GitHub Actions runners with Docker",
+      "rationale": "Aggregates suites and runs reduced-cluster integration in CI (shared gate).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 34,
+      "title": "[U6-01] Microbenchmarks",
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I5",
+      "work_types": [
+        "research",
+        "testing"
+      ],
+      "domain": "benchmark",
+      "component": "bench-matrix",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "research",
+      "external_dependency": null,
+      "rationale": "Matrix design determines whether any performance claim is valid (isolation, noop sink, offload confirmation).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 35,
+      "title": "[U6-02] Runner e relatório",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I5",
+      "work_types": [
+        "research",
+        "testing",
+        "infrastructure"
+      ],
+      "domain": "benchmark",
+      "component": "bench-harness",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "research",
+      "external_dependency": null,
+      "rationale": "Runner + statistics + cost model spanning Spark metrics, DuckDB timing, cgroups; primary evidence for question 3.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 36,
+      "title": "[U6-03] Comparação opcional com Gluten/Velox",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I3",
+      "work_types": [
+        "research",
+        "integration"
+      ],
+      "domain": "benchmark",
+      "component": "bench-harness",
+      "risk": "medium",
+      "scope_confidence": "low",
+      "research_status": "research",
+      "external_dependency": "Official Gluten/Velox release compatible with pinned Spark and architecture",
+      "rationale": "Optional third configuration; acceptance allows documenting infeasibility.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 37,
+      "title": "[U6-04] Documentação e roadmap",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "documentation"
+      ],
+      "domain": "documentation",
+      "component": "docs",
+      "risk": "low",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Roadmap answers question 4; scope should explicitly cover the spec section 13 ADR list (SQL vs Substrait has no owner).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 38,
+      "title": "[U6-05] Validação em clone limpo",
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I5",
+      "work_types": [
+        "testing",
+        "documentation"
+      ],
+      "domain": "governance",
+      "component": "definition-of-done",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Executes the full DoD sequence in a clean clone and writes the final report answering all four questions.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 49,
+      "title": "[U1-06] main provavelmente não compila (Left/Right encobertos e dependências dos spikes)",
+      "node": "atomic",
+      "difficulty": "D1",
+      "impact": "I4",
+      "work_types": [
+        "bug",
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "build",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Small known fix (qualify scala.util.Left/Right; declare Provided deps in spikes), but if main does not compile, every closed code issue's evidence on main is suspect. CI criterion modelled as validates_with #17 (DEC-06).",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 50,
+      "title": "[U5-06] Validar issues fechadas com verificação pendente (#9, #12, #18)",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "maintenance",
+        "testing"
+      ],
+      "domain": "governance",
+      "component": "evidence-reconciliation",
+      "risk": "low",
+      "scope_confidence": "low",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Backlog/evidence hygiene. Residual scope (volume ownership + persistence after down/up) is U2 infrastructure validation, not U5 robustness.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 51,
+      "title": "[U1-07] Validação multiarquitetura (linux/arm64)",
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "testing",
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "multi-arch",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "validation",
+      "external_dependency": "linux/arm64 execution environment",
+      "rationale": "Re-runs existing amd64 validations (#10 probe, #12 cluster) on arm64; gates multi-platform support claims only. Created per DEC-04.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    },
+    {
+      "number": 52,
+      "title": "[U4-07] Spike: disponibilidade dos splits na decisão de substituição",
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "research"
+      ],
+      "domain": "offload",
+      "component": "scan-eligibility",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "research",
+      "external_dependency": null,
+      "rationale": "Decides whether whole-file eligibility is feasible at the ColumnarRule decision point under AQE/DPP; outcome can reshape U4. Created per DEC-05 from #24's comment.",
+      "provenance": "agent_inference",
+      "approved_by_human": false
+    }
+  ]
+}

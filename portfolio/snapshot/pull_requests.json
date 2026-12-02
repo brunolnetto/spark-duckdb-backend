@@ -1,0 +1,312 @@
+[
+  {
+    "number": 39,
+    "title": "[U1-01] Pin verified Spark runtime versions and image bases",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-11-30T15:19:14Z",
+    "createdAt": "2026-11-30T15:16:09Z",
+    "headRefName": "feat/u1-01-version-lock",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Escopo\n\nImplementa a issue #7 com a linha de base de versões verificadas e sua proveniência.\n\n- Centraliza Spark 4.1.4, Scala 2.13.17, Java 17, Arrow 18.3.0 e DuckDB JDBC 2.0.1.0 em `versions.env`.\n- Registra coordenadas Maven, fontes primárias, limites de compatibilidade e o que ainda depende dos spikes.\n- Fixa as imagens-base Temurin JDK/JRE por tag e OCI index digest multi-plataforma.\n- Define a estratégia de construir a imagem Spark do projeto a partir da distribuição oficial 4.1.4, em vez de usar uma tag 4.1.3 ou uma imagem cuja compatibilidade multi-arquitetura não foi confirmada.\n\n## Evidências principais\n\n- POM oficial da tag Spark `v4.1.4`: Java 17, Scala 2.13.17 e Arrow 18.3.0.\n- Documentação Spark 4.1.4: coordenada `spark-sql_2.13:4.1.4`.\n- Documentação oficial DuckDB 2.0.1: coordenada `org.duckdb:duckdb_jdbc:2.0.1.0`.\n- Docker Hub: OCI index digests das bases Eclipse Temurin 17 JDK/JRE.\n\n## Limites explícitos\n\nEsta PR fixa versões; não afirma que o runtime já compila ou que o export Arrow do DuckDB é interoperável com Arrow 18.3.0. Isso continua dependendo dos spikes #9 e #10 e do build #11. A verificação SHA-512/PGP da distribuição Spark deve ser implementada no Docker build da issue #12.\n\n## Validação\n\nFontes oficiais e coordenadas foram verificadas. Build sbt e Docker build ainda não existem nesta etapa e, portanto, não foram executados.\n\nCloses #7\nPart of #1",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/39",
+    "closingIssuesReferences": {
+      "nodes": [
+        {
+          "number": 7
+        }
+      ]
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "0624560ce9b9948c6e5250db750b0fb2f51e82ed",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 40,
+    "title": "[U1-02] Add repository skeleton and starter documentation",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-11-30T15:19:29Z",
+    "createdAt": "2026-11-30T15:16:13Z",
+    "headRefName": "feat/u1-02-project-skeleton",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Escopo\n\nImplementa a issue #8 sem antecipar a implementação da infraestrutura ou da extensão.\n\n- Adiciona README inicial com objetivo, restrições arquiteturais e estado real do projeto.\n- Cria a estrutura de diretórios para Docker, extensão Scala, jobs, dados, benchmarks, scripts, testes, documentação, ADRs, relatórios e workflows.\n- Adiciona `docs/progress.md` e orientação para registrar ADRs.\n- Adiciona documentos iniciais de arquitetura, semântica, operação e roadmap, sem inventar decisões ainda não comprovadas.\n- Atualiza o `.gitignore` preservando as regras existentes e acrescentando artefatos JVM/Scala/sbt e saídas geradas.\n- Adiciona um `Makefile` com apenas o alvo `help`; os comandos operacionais serão implementados nas issues próprias.\n- Reutiliza o `LICENSE` Apache-2.0 e o `.gitignore` já existentes, em vez de duplicar ou substituir conteúdo válido.\n\n## Validação\n\nRevisão estática da árvore e do conteúdo. Não há build, cluster ou testes de integração para executar nesta etapa; o README deixa esse limite explícito.\n\nCloses #8\nPart of #1",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/40",
+    "closingIssuesReferences": {
+      "nodes": [
+        {
+          "number": 8
+        }
+      ]
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "637c2e7a978271a3f8ad31d3bd3b8024451335d9",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 41,
+    "title": "[U1-05] Add sbt multi-project build and assembly contract",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-11-30T16:26:04Z",
+    "createdAt": "2026-11-30T15:36:34Z",
+    "headRefName": "feat/u1-05-sbt-build",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Escopo\n\nImplementa a issue #11 com um build sbt multi-project centralizado.\n\n- Fixa sbt 1.13.1, Scala 2.13.17, Java 17, sbt-assembly 2.4.2, sbt-scalafmt 2.6.2 e ScalaTest 3.2.20.\n- Lê a matriz de versões de `versions.env`, evitando cópias divergentes em subprojetos.\n- Cria três projetos sbt: `extension`, `sparkHooksSpike` e `arrowExportSpike`.\n- Mantém Spark SQL e os módulos Arrow fornecidos pelo Spark no escopo `Provided`.\n- Inclui DuckDB JDBC e Arrow C Data no artefato da extensão, excluindo as dependências Arrow duplicadas transitivas para usar a versão fornecida pelo Spark.\n- Configura assembly com concatenação de service providers e `reference.conf`, descarte de assinaturas e estratégia padrão para os demais conflitos.\n- Adiciona ScalaTest, scalafmt e uma suíte mínima de contrato do toolchain.\n- Documenta os comandos e o limite de classpath em `docs/build.md`.\n\n## Por que os spikes são subprojetos\n\nOs spikes #9 e #10 precisam compilar e executar com exatamente o mesmo Spark, DuckDB e Arrow do artefato principal. Separá-los em projetos dependentes de `extension` evita builds independentes e divergências de classpath.\n\n## Validação\n\nO build, os testes, scalafmt e assembly estão configurados, mas **não foram executados neste ambiente**. A primeira execução deverá ocorrer no builder da issue #12 ou em um host com Java 17 e sbt 1.13.1. Esta PR não declara JAR compilado nem testes verdes.\n\nCloses #11\nPart of #1",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/41",
+    "closingIssuesReferences": {
+      "nodes": [
+        {
+          "number": 11
+        }
+      ]
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "d1e141fe22e3922d0568b67f62b9b52beffba236",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 42,
+    "title": "[U1-03] Probe Spark columnar hooks, plugin lifecycle and file splits",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-11-30T16:26:53Z",
+    "createdAt": "2026-11-30T15:53:40Z",
+    "headRefName": "feat/u1-03-spark-hooks",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Issue\n\nRefs #9  \nPart of #1\n\n## Scope\n\nAdds an executable Spark 4.1.4 spike rather than a production planner rule.\n\n- Registers identity `ColumnarRule` implementations in both `preColumnarTransitions` and `postColumnarTransitions`, recording the scan nodes visible at each phase.\n- Registers a `SparkPlugin` to log driver and executor initialization/shutdown.\n- Runs a Parquet scan with a deliberately small split target and checks row count plus checksum.\n- Runs a partitioned Parquet scan joined to a broadcast dimension to create a dynamic partition pruning candidate.\n- After each action, inspects the executed physical plan, `FileSourceScanExec.inputRDD.partitions`, `FilePartition` and `PartitionedFile` ranges.\n- Adds proposed ADRs for the planning hook (#0001) and whole-file split eligibility (#0002).\n- Provides a script to run AQE and whole-stage codegen on/off.\n\n## Important guardrail\n\nThe probe deliberately does **not** access the lazy `inputRDD` from inside an early `ColumnarRule`. It inspects the split RDD after the action, when AQE/DPP have executed. That gives visibility into actual ranges but does not prove those ranges are safe to materialize before planning. The ADR keeps the production decision open until this is measured.\n\n## Validation status\n\nThe code and upstream Spark 4.1.4 APIs were reviewed statically. The probe has **not** been executed in this environment. Keep this PR in Draft until both modes have been run in the builder/cluster, and the logs show:\n- both columnar hook phases and plugin lifecycle;\n- correct plain-scan and DPP row counts;\n- actual split ranges for each scan;\n- the observed behavior under AQE/codegen on and off.\n\n## Stack\n\nThis is stacked on [PR #41](https://github.com/brunolnetto/spark-duckdb-backend/pull/41), which supplies the shared sbt multi-project build. Keep the base branch as `feat/u1-05-sbt-build` until #41 is merged; then retarget this PR to `main` and replace `Refs #9` with `Closes #9`.",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/42",
+    "closingIssuesReferences": {
+      "nodes": []
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "cc6c43bd976ec53857a32aa65c15d152d46b9b89",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 43,
+    "title": "[U1-04] Probe DuckDB JDBC Arrow export as Spark ColumnarBatch",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-11-30T18:24:54Z",
+    "createdAt": "2026-11-30T15:53:42Z",
+    "headRefName": "feat/u1-04-arrow-export",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Issue\n\nRefs #10  \nPart of #1\n\n## Scope\n\nAdds an executable interoperability spike around DuckDB JDBC 2.0.1.0.\n\n- Runs a query returning integer, string, nullable integer and boolean columns.\n- Calls `DuckDBResultSet.arrowExportStream(allocator, batchSize)` and consumes it as an Arrow `ArrowReader`.\n- Wraps Arrow `FieldVector` values with Spark `ArrowColumnVector` and exposes each reader batch as a Spark `ColumnarBatch`.\n- Avoids JDBC `ResultSet.getXxx` row getters and consumes the data batch-by-batch.\n- Checks all 4,097 IDs exactly once, string/boolean values and nullable patterns.\n- Uses a borrowed-vector adapter whose `close()` is a no-op: `ArrowReader` owns and reuses the `VectorSchemaRoot`; closing a Spark batch must not close the reader's vectors.\n- Closes reader and result set before asserting the root allocator reports zero allocated bytes.\n- Adds proposed ADR #0003 comparing JDBC Arrow C Data with custom JNI.\n\n## Compatibility risk made explicit\n\nSpark 4.1.4 pins Arrow Java 18.3.0. DuckDB Java 2.0.1's upstream Arrow test classpath lists Arrow 17.0.0. The bridge uses reflection, but that does not establish compatibility. This probe compiles and is intended to run against Spark's Arrow 18.3.0 classpath.\n\n## Validation status\n\nThe probe has **not** been executed in this environment. Keep this PR in Draft until the builder runs it with the exact pinned dependencies on amd64 and arm64, including the allocator-zero assertion. Executor cancellation, early close/limit and retained-batch lifetime remain future tests; this spike does not claim those are solved.\n\n## Stack\n\nThis is stacked on [PR #41](https://github.com/brunolnetto/spark-duckdb-backend/pull/41), which supplies the shared sbt multi-project build. Keep the base branch as `feat/u1-05-sbt-build` until #41 is merged; then retarget this PR to `main` and replace `Refs #10` with `Closes #10`.",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/43",
+    "closingIssuesReferences": {
+      "nodes": []
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "9d99699a95447ffbf741e483b9021acc0c095b11",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 44,
+    "title": "[U2-01] Add pinned Spark cluster images and Docker Compose",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-11-30T18:52:00Z",
+    "createdAt": "2026-11-30T15:53:45Z",
+    "headRefName": "feat/u2-01-compose-infra",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Issue\n\nCloses #12  \nPart of #2\n\n## Scope\n\nAdds the first reproducible local cluster and builder image contract.\n\n- Multi-stage Dockerfile: downloads the official Apache Spark 4.1.4 binary distribution, verifies its SHA-512 checksum and PGP signature against Apache Spark KEYS, and builds a Temurin JRE runtime image.\n- Uses the pinned, multi-platform Temurin JDK/JRE OCI digests from `versions.env`; avoids a floating or unverified Spark image tag.\n- Adds a builder target with Java 17, the pinned sbt installer/checksum, Spark 4.1.4 and a bind-mounted workspace.\n- Adds Compose services for one master, scalable workers, History Server and an opt-in `tools` builder.\n- Shares named data, eventlog, work/spill, DuckDB temp and sbt/Ivy cache volumes. Runtime and builder use the same absolute shared paths.\n- Labels services, image builds, network and volumes with `io.github.brunolnetto.spark-duckdb-backend.project`.\n- Publishes only master RPC/UI and History UI on `127.0.0.1`; worker UIs stay internal.\n- Adds CPU/memory limits and defaults sized for an approximately 8-core / 16-GiB workstation.\n- Uses one configurable UID/GID in both runtime and builder images so host workspace files and named volumes have consistent ownership.\n- Adds a readiness gate that waits until the expected number of workers appear as `ALIVE` in the master's JSON API.\n- Adds `make doctor/setup/build/up/status/logs/down/restart/builder`; `down` preserves named volumes.\n- Does not add destructive prune/destroy behavior; that belongs to a later issue.\n\n## Conflict resolution\n\nThe branch now incorporates the current `main`. Infrastructure files removed from `main` were restored as part of this PR; README and progress documentation were reconciled with the build, probes and configuration work already integrated.\n\n## Validation status\n\nDocker validation has **not** been run in this environment. The PR is open for review, but must not be considered runtime-validated. Before merging, run and record:\n\n- `docker compose config --quiet`;\n- builds of the runtime and builder targets;\n- `make up`, confirming the configured workers reach `ALIVE`;\n- verification that published ports bind only to loopback;\n- verification of volume paths, labels and ownership;\n- up/down/up, confirming named volumes persist.\n\nRun the same checks on linux/amd64 and linux/arm64 before claiming both architectures are supported.",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/44",
+    "closingIssuesReferences": {
+      "nodes": [
+        {
+          "number": 12
+        }
+      ]
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "80a0b274e5bab3ab1d20777901f3954d030bdbb1",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 45,
+    "title": "[U3-01] Add validated DuckDB extension configuration",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-11-30T18:36:01Z",
+    "createdAt": "2026-11-30T18:30:53Z",
+    "headRefName": "feat/u3-01-extension-config",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Issue\n\nCloses #18\nPart of #3\n\n## Scope\n\n- Adds a typed `DuckDBConfig` parser for the supported `spark.duckdb.*` keys.\n- Keeps offload disabled by default and uses explicit, bounded DuckDB resource defaults.\n- Strictly validates booleans, positive integer settings, memory units and absolute temporary paths.\n- Exposes a `SparkConf` snapshot adapter while ignoring unrelated Spark settings.\n- Documents the distinction between session/query-planning settings and immutable executor-runtime settings.\n- Adds unit tests for defaults, valid values, malformed values, resource bounds and path validation.\n\n## Validation status\n\nStatic implementation only. The ScalaTest suite and sbt compile have **not** been executed in this environment. In particular, verify the pinned Spark 4.1.4 API compatibility and run `sbt 'extension/test'` before merging.\n\n## Guardrails\n\nThis PR does not initialize DuckDB, create directories, mutate global executor state, or claim that runtime memory/thread enforcement is implemented. Those belong to subsequent runtime work.",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/45",
+    "closingIssuesReferences": {
+      "nodes": [
+        {
+          "number": 18
+        }
+      ]
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "b6223961035170d747301e7aea2dbe4fa71f55dc",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 46,
+    "title": "[U4-01] Add conservative Catalyst-to-SQL expression translation",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-11-30T18:39:43Z",
+    "createdAt": "2026-11-30T18:32:50Z",
+    "headRefName": "feat/u4-01-sql-expression-translator",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Issue\n\nCloses #23\nPart of #4\n\n## Scope\n\n- Introduces a small typed SQL expression IR and a dedicated renderer.\n- Translates the explicitly supported Catalyst allowlist: attributes, aliases, typed literals, comparisons, null-safe equality, boolean operators, null predicates, `IN` and `InSet`.\n- Enforces matching operand types and the supported scalar type set.\n- Quotes identifiers, escapes string literals, emits typed NULLs, and rejects NUL-containing string literals until bound parameters are available.\n- Uses an explicit failure result for unsupported expressions so the caller can choose planning-time fallback.\n- Adds unit tests for SQL output, escaping, deterministic `InSet` ordering, three-valued-logic constructs and unsupported expressions.\n- Documents the supported semantics and known boundaries.\n\n## Validation status\n\nStatic implementation only. The ScalaTest suite and sbt compile have **not** been executed in this environment. Run `sbt 'extension/test'` against the pinned Spark 4.1.4 / Scala 2.13.17 toolchain before merging.\n\n## Semantic guardrails\n\nThis is an expression translator only. It does not yet integrate with scan planning, projection binding, SQL statement construction, parameter binding, or fallback metrics. Unsupported expressions must remain on Spark; do not catch translation failures at task runtime and silently retry.",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/46",
+    "closingIssuesReferences": {
+      "nodes": [
+        {
+          "number": 23
+        }
+      ]
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "cb7abe9ac902b290c964c201676c432f2e964a30",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 47,
+    "title": "[U1-03/U1-04] Add executable prerequisite probe matrix",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-12-02T09:34:36Z",
+    "createdAt": "2026-11-30T18:59:39Z",
+    "headRefName": "feat/u1-03-04-probe-matrix",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Issues\n\nRefs #9, #10  \nPart of #1\n\n## Scope\n\nThe Spark hooks and DuckDB Arrow probes were introduced by the earlier spike PRs. This follow-up makes their execution path reliable and provides one reproducible entry point for prerequisite validation.\n\n- Fixes the executable bit on `scripts/run-spark-hooks-probe.sh`; the documented direct invocation previously failed on a fresh checkout.\n- Validates the Spark submit path and boolean configuration values before launching a probe.\n- Allows both individual probe runners to skip their build step after a shared assembly build.\n- Adds `scripts/run-prerequisite-probes.sh`, which builds both assemblies once, requires Spark 4.1.4, runs all four AQE / whole-stage-codegen combinations, and then runs the DuckDB JDBC Arrow export probe.\n- Documents the matrix and keeps the ADRs explicitly provisional where the runtime evidence does not justify a stronger claim.\n\n## Runtime validation evidence\n\nExecuted on 2026-11-30 against the pinned Spark 4.1.4 distribution in Linux/amd64. Evidence is committed in this PR at `6cc8fbb` under `reports/prerequisite-probes/`.\n\n- All four AQE / whole-stage-codegen combinations completed successfully.\n- The Spark hooks probe observed the Dynamic Partition Pruning expression in every matrix combination and asserted that the pruned scan contained exactly groups `{1, 3, 5}`.\n- The plain Parquet query returned 50,000 rows with checksum `2499950000`; the DPP query returned 18,750 rows in each combination.\n- Executor plugin init and shutdown were observed on both executors across all four runs; see the compact `executor-plugin-lifecycle.txt` and `runtime-validation-summary.md` evidence summaries. The raw executor stderr files were reviewed and removed from the current branch tree; they contained transient Docker-private IPs, temporary paths, container identifiers and JVM command lines, but no common credential patterns were identified.\n- DuckDB Arrow export succeeded with 4,097 rows across 9 batches; the Arrow allocator reported 217 bytes before close and 0 bytes after close.\n\n## Important validation boundaries\n\nThe Spark hooks probe materializes `scan.inputRDD.partitions` only after the query action. This validates post-action split observation, **not** safe availability during early planning or at the ColumnarRule replacement decision. Planning-time availability therefore remains unproven; no production scan replacement/offload is enabled, and Spark fallback remains required.\n\nThe Arrow result is limited to Linux/amd64. Linux/arm64 has not been tested, so this PR makes no multi-platform compatibility claim.\n\n## Reproduce\n\nRun from the repository root with the pinned Spark distribution:\n\n```bash\nSPARK_HOME=/opt/spark scripts/run-prerequisite-probes.sh\n```\n\n## Related build repair\n\nThis PR also carries the compile/build corrections tracked by #49:\n\n- Qualifies Scala `Left` / `Right` as `scala.util.Left` / `scala.util.Right` to avoid Spark Catalyst symbol shadowing.\n- Adds the Spark-provided dependencies explicitly to both `sparkHooksSpike` and `arrowExportSpike`.\n- Removes the unsupported `scalafmtSbtOnCompile` setting.\n\nRefs #49 (not `Fixes #49`): the probe runner assembles both spike projects on this branch, but validation on the exact merged `main` commit and CI coverage remain outstanding.\n",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/47",
+    "closingIssuesReferences": {
+      "nodes": []
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "3865efed1e0fcd403b61b346257737aaf085ba5f",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 48,
+    "title": "[U2-02/U2-03/U2-04] Complete cluster commands and safe teardown",
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-12-02T10:06:12Z",
+    "createdAt": "2026-11-30T19:02:58Z",
+    "headRefName": "feat/u2-02-04-project-lifecycle",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Issues\n\nRefs #13, #14, #15  \nPart of #2\n\n## Scope\n\n### #13 — readiness and status\n\n- Keeps the readiness gate based on the configured number of `ALIVE` workers.\n- Validates worker count, UI port and timeout before polling.\n- Handles unreachable or malformed master API responses without aborting before diagnostics.\n- Adds a status command that reports registered workers and each worker's state, cores and memory, and exits nonzero when the cluster is not ready.\n\n### #14 — setup and build\n\n- Makes `help` the default target without generating `.env` as a side effect.\n- Includes `.env` only when it already exists; setup creates it with restrictive permissions and `cp -n`, never overwriting an existing file.\n- Extends `make build` to build runtime/builder images, run sbt tests and assemble the extension JAR inside the builder without requiring a running cluster.\n- Makes `make setup` validate Compose and invoke the full build.\n- Verified `make setup` twice in a clean, isolated worktree using a dedicated Compose project. The first run created `.env` from `.env.example`; the second preserved a customized `.env` byte for byte (SHA-256: `57004a556e2156526345bbfbd59747bd2b2aa76ddbf53af545bc45eba8517ee3`).\n- Both setup invocations completed their builder build path; the validated sbt test run passed **18/18 tests across 3 suites**, both spike projects compiled, and `extension/assembly` succeeded.\n\n### #15 — scoped destroy and verification\n\n- Adds a confirmation-protected `make destroy`; non-interactive use requires `FORCE=1`.\n- Removes only containers, networks, volumes and images carrying the exact project label key/value.\n- Removes only generated build/runtime directories under this checkout.\n- Preserves `.env` and `reports/`.\n- Adds `make verify-clean`, which fails when labelled project Docker resources remain.\n- Does not use Docker prune commands or global name/tag-based deletion.\n- Real-Docker full and partial teardown tests passed; unrelated sentinel volume survived both.\n\n## Validation performed\n\n### Static and mocked checks\n\n- `bash -n` passed for the updated readiness, status and cleanup scripts.\n- `test-project-cleanup.sh` passed: residual containers, networks, volumes and images are independently detected; an empty project is accepted.\n- `test-compose-image-isolation.sh` passed with Compose's `tools` profile enabled: runtime and builder image tags are distinct across two project names.\n- Mocked master API checks verified ready and not-ready worker counts.\n- Makefile checks verified default `help`, no incidental `.env` creation for `make help` / `make -n build`, and the builder sbt command is included in `build`.\n\n### Real Docker / Compose validation\n\n- Project-scoped runtime and builder images built successfully for the isolated validation and setup projects.\n- `make setup` completed twice; customized `.env` remained byte-for-byte unchanged on the second execution.\n- The builder ran the full build: **18 tests passed**, 3 suites completed, `spark-hooks` and `arrow-export` compiled, and extension assembly succeeded.\n- Compose startup completed with master, History Server and two workers healthy; Spark reported **2/2 workers ALIVE**. UI ports were bound to loopback.\n- Full-project teardown began with 4 labelled containers, 1 network, 6 volumes and 6 image IDs. `destroy` removed them and `verify-clean` passed.\n- Partial-startup teardown was exercised with a separate project containing the master container but not workers/History Server. It removed the labelled container, network, volumes and image; `verify-clean` passed.\n- An unrelated sentinel volume carrying the custom label key with a different project value survived both teardowns.\n- `.env` and `reports/` were preserved during teardown; the checks compared the `.env` SHA-256 and a `reports/` tree/content snapshot.\n- The first partial-startup attempt encountered an occupied host port (8080); that attempt's labelled resources were cleaned. The completed partial-startup validation used alternative ports.\n\n## Remaining validation\n\n- #13 still needs explicit real-Docker failure-path coverage for unreachable/malformed master responses and timeout diagnostics.\n- #16 infrastructure tests and #17 base CI remain open under umbrella #2.\n\nPR remains Draft pending the remaining #13 validation and final review.\n\n## Project isolation hardening\n\n- The default runtime image tag is scoped by both `COMPOSE_PROJECT_NAME` and `SPARK_VERSION`.\n- The builder image uses a separate project-scoped tag.\n- Explicit `SPARK_IMAGE` / `SPARK_BUILDER_IMAGE` overrides remain supported; using the same explicit tag across projects is an intentional opt-out from isolation.\n- Added `scripts/test-project-cleanup.sh` for independently testing residual Docker resource kinds through a mocked CLI.\n- Added `scripts/test-compose-image-isolation.sh` for checking runtime/builder image tag isolation across project names.\n- Removed the unsupported `scalafmtSbtOnCompile` setting; retained `scalafmtOnCompile`.\n- Qualified Scala `Either` constructors/extractors to avoid collisions with Spark Catalyst's `Left`/`Right` expressions.\n- Added direct Spark/Arrow Provided dependencies to the probe spike projects.\n- Corrected the string-translator test to compare the complete SQL result.",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/48",
+    "closingIssuesReferences": {
+      "nodes": []
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "405124e5fb60044ea402f4d20856e35c47aa8f95",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "number": 53,
+    "title": "chore(portfolio): machine-readable issue portfolio model and sync tooling",
+    "state": "OPEN",
+    "isDraft": false,
+    "mergedAt": null,
+    "createdAt": "2026-12-02T10:09:06Z",
+    "headRefName": "chore/portfolio-model",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Summary\n\nAdds `portfolio/`, a machine-readable model of the issue backlog with tooling to keep it current.\n\n- **Observed data:** `snapshot/` is a read-only GitHub capture (`fetch_snapshot.sh`).\n- **Judgments:** `model/` holds classifications, typed relationships, evidence observations (O1–O13), and decisions (`decisions.json`, decided by Claude under delegation).\n- **Derived outputs:** `build_portfolio.py` is deterministic and offline. It writes `out/`: inventory, classification, hierarchy, dependency graph, cross-epic relationships, execution readiness, the difficulty × impact matrix, a validation report, the sync plan and `audit_report.md`.\n- **Sync:** `sync_github.py` only adds, never removes, and is idempotent. It previews by default, refuses to run on validation errors, re-checks live GitHub for conflicts and cycles before writing, and verifies after writing.\n- **Schema:** `schema/portfolio.schema.json` covers every artifact.\n\nStart with `portfolio/out/audit_report.md`.\n\n## Already applied to GitHub (2026-12-02)\n\n- Created #51 (arm64 validation, moved out of #10) and #52 (split-timing spike, split out of #24).\n- Added dependencies: #24 waits on #52, #38 waits on #29, #34 waits on #27.\n- Added classification labels (`difficulty:*`, `impact:*`, `type:*`, `domain:*`, `external-dependency`).\n- Posted 7 traceability comments.\n- Recorded the squash merges of #47 and #48, the integrated-`main` build evidence (all 3 projects compile, 18/18 tests pass, assembly builds), and the closure of #10.\n\n## Notes\n\n- This PR changes no code. The only files outside `portfolio/` that matter are left untouched: the untracked `issues.py` is documented as hazardous, because `create --apply` rewrites every issue body.\n- Known remaining warnings are listed in `out/validation_report.json`.\n\n## Test plan\n\n- [x] `python3 portfolio/build_portfolio.py` exits 0 and its output is byte-identical across runs\n- [x] Every `out/*.json` validates against the schema\n- [x] `python3 portfolio/sync_github.py` dry-run reports 0 pending actions\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/53",
+    "closingIssuesReferences": {
+      "nodes": []
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "c7a552f7f795d5c0af10a9f4fb979fddcf81945f",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
+  }
+]

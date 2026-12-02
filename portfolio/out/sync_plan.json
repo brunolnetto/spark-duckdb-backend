@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.0.0",
+  "artifact": "sync_plan",
+  "repo": "brunolnetto/spark-duckdb-backend",
+  "snapshot_captured_at": "2026-12-02T14:37:37Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
+  "mode": "dry-run",
+  "github_mutations_performed": false,
+  "policy": {
+    "additive_only": true,
+    "never_automated": [
+      "removing labels or relationships",
+      "replacing a parent",
+      "rewriting issue bodies (only appending a checklist line for a newly created child)",
+      "reopening/closing issues"
+    ]
+  },
+  "decisions": {
+    "DEC-01": "approved",
+    "DEC-02": "approved",
+    "DEC-03": "approved",
+    "DEC-04": "approved",
+    "DEC-05": "approved",
+    "DEC-06": "approved",
+    "EDGE-R01": "approved",
+    "EDGE-R02": "approved",
+    "EDGE-R16": "rejected",
+    "DEC-07": "rejected",
+    "DEC-08": "approved",
+    "DEC-09": "rejected",
+    "DEC-10": "approved"
+  },
+  "created_issue_refs": {
+    "multiarch": 51,
+    "split-spike": 52
+  },
+  "executable_actions": [
+    {
+      "decision": "DEC-04",
+      "kind": "create_issue",
+      "key": "multiarch",
+      "title": "[U1-07] Validação multiarquitetura (linux/arm64)",
+      "parent": 1,
+      "blocked_by": [],
+      "labels": [
+        "size:S"
+      ],
+      "checklist_line": "(S) Validação multiarquitetura (linux/arm64)",
+      "body": "**Tamanho:** S (até 1 dia)\n**Umbrella:** #1\n**Bloqueada por:** nada\n**Especificação:** long-term-prompt.md, seção 3; docs/progress.md\n**Relacionadas:** #10, #12\n\n**Objetivo:** Repetir em linux/arm64 as validações já feitas em linux/amd64 antes de declarar suporte multiplataforma.\n\n**Critérios de aceite**\n- [ ] Probe Arrow de #10 executado em linux/arm64 com Spark 4.1.4 / Arrow Java 18.3.0 / DuckDB JDBC 2.0.1.0, com saída registrada (inclusive allocator antes/depois do close)\n- [ ] Imagens e cluster Compose de #12 construídos e iniciados em linux/arm64, com workers `ALIVE`\n- [ ] Qualquer incompatibilidade binária/ABI observada investigada; não presumir compatibilidade\n- [ ] Matriz de suporte da documentação lista somente arquiteturas efetivamente validadas\n\n**Origem:** critério linux/arm64 movido de #10 para que o spike amd64 possa ser concluído sem bloquear #21 (decisão DEC-04 da auditoria de portfólio em `portfolio/`).\n\n**Sempre:** Não declarar suporte multiplataforma sem execução real. Comandos realmente executados.\n"
+    },
+    {
+      "decision": "DEC-05",
+      "kind": "create_issue",
+      "key": "split-spike",
+      "title": "[U4-07] Spike: disponibilidade dos splits na decisão de substituição",
+      "parent": 4,
+      "blocked_by": [
+        9
+      ],
+      "labels": [
+        "size:L"
+      ],
+      "checklist_line": "(L) Spike: disponibilidade dos splits na decisão de substituição",
+      "body": "**Tamanho:** L (2 a 4 dias)\n**Umbrella:** #4\n**Bloqueada por:** #9\n**Especificação:** long-term-prompt.md, seção 8.4; docs/adr/0002-file-split-eligibility.md\n**Relacionadas:** #9, #24, #47\n\n**Objetivo:** Determinar, com evidência, se os splits finais são conhecidos de forma segura no momento em que a `ColumnarRule` decide a substituição, com AQE e DPP, sem materializar `inputRDD` antecipadamente.\n\n**Critérios de aceite**\n- [ ] Experimento que observe os splits no momento da decisão de substituição, com AQE e DPP ligados e desligados\n- [ ] ADR 0002 atualizado com a conclusão\n- [ ] Se não for possível garantir os splits finais, fallback do scan inteiro ou estratégia alternativa registrada\n\n**Origem:** risco registrado no comentário de 2026-12-01 em #24, separado como pesquisa própria (decisão DEC-05 da auditoria de portfólio). #24 passa a depender desta issue.\n\n**Sempre:** Não registrar observação pós-ação como prova de disponibilidade segura dos splits no planejamento. Resultado negativo, medido e explicado, é conclusão válida.\n"
+    },
+    {
+      "decision": "DEC-05",
+      "kind": "add_dependency",
+      "target": 24,
+      "blocker": "new:split-spike"
+    },
+    {
+      "decision": "EDGE-R01",
+      "kind": "add_dependency",
+      "target": 38,
+      "blocker": 29
+    },
+    {
+      "decision": "EDGE-R02",
+      "kind": "add_dependency",
+      "target": 34,
+      "blocker": 27
+    },
+    {
+      "decision": "DEC-04",
+      "kind": "add_comment",
+      "issue": 10,
+      "key": "dec-04-10",
+      "body": "**Critério linux/arm64 movido para new:multiarch (auditoria de portfólio, DEC-04).** Os demais critérios estão concluídos para linux/amd64. Como #21 depende desta issue, manter #10 aberta apenas por arm64 bloqueia o iterador Arrow sem necessidade técnica. Recomendação ao mantenedor: marcar o critério arm64 como movido e fechar esta issue após o merge do PR #47. Nenhuma alteração de estado foi feita automaticamente."
+    },
+    {
+      "decision": "DEC-05",
+      "kind": "add_comment",
+      "issue": 24,
+      "key": "dec-05-24",
+      "body": "**Pesquisa separada em new:split-spike (auditoria de portfólio, DEC-05).** Os três itens do comentário de 2026-12-01 (experimento no momento da decisão, ADR 0002, fallback/estratégia alternativa) agora são os critérios de new:split-spike, e esta issue foi marcada como bloqueada por ela. O escopo desta issue fica restrito à implementação da elegibilidade conforme a conclusão do spike."
+    },
+    {
+      "decision": "DEC-06",
+      "kind": "add_comment",
+      "issue": 49,
+      "key": "dec-06-49",
+      "body": "**Nota de dependência (auditoria de portfólio, DEC-06).** O critério \"CI (#17) cobrindo compilação e testes\" é tratado como validação, não como bloqueio nativo: a CI de #17 não pode ficar verde enquanto o `main` não compilar, então modelar #17 como bloqueador desta issue criaria um ciclo (#17 ↔ #49). A cobertura em CI continua rastreada em #17."
+    },
+    {
+      "decision": "DEC-08",
+      "kind": "add_comment",
+      "issue": 17,
+      "key": "dec-08-17",
+      "body": "**Escopo sem dono atribuído a esta issue (auditoria de portfólio, DEC-08).**\n- Lint: a seção 12 exige formatação **e** lint; hoje só `sbt-scalafmt` está configurado (critério de #11 sem evidência).\n- Job Spark puro da fase 1 (seção 9): coberto pelo smoke test do cluster desta issue.\n- Compilação e testes do `main` (critério de #49)."
+    },
+    {
+      "decision": "DEC-08",
+      "kind": "add_comment",
+      "issue": 37,
+      "key": "dec-08-37",
+      "body": "**Escopo sem dono atribuído a esta issue (auditoria de portfólio, DEC-08).** A seção 13 lista o ADR \"SQL versus Substrait\", que não pertence a nenhuma outra issue. Incluí-lo na consolidação de ADRs."
+    },
+    {
+      "decision": "DEC-02",
+      "kind": "add_comment",
+      "issue": 14,
+      "key": "dec-02-14-merged",
+      "body": "**Atualização (auditoria de portfólio, DEC-02).** O PR #48 foi integrado ao `main` (`47f9436`, squash) em 2026-12-02. A árvore do `main` é idêntica à validada localmente no builder Docker (`sbt test`: 18 testes, 0 falhas; `extension/assembly` gerado). O comentário anterior, que dizia que o entregável existia somente no PR #48, está superado; o estado derivado agora é `completed`."
+    },
+    {
+      "decision": "DEC-02",
+      "kind": "add_comment",
+      "issue": 15,
+      "key": "dec-02-15-merged",
+      "body": "**Atualização (auditoria de portfólio, DEC-02).** O PR #48 foi integrado ao `main` (`47f9436`, squash) em 2026-12-02: `destroy` e `verify-clean` agora existem no `main` e foram executados após a validação do build, sem recursos remanescentes do projeto isolado. O comentário anterior, que dizia que esses alvos existiam somente no PR #48, está superado; o estado derivado agora é `completed`."
+    }
+  ],
+  "labels_to_create": [],
+  "label_additions": [],
+  "dependency_additions": [],
+  "conflicts": [],
+  "ambiguous": [
+    {
+      "edge": "#10 blocks #21",
+      "assessment": "resolved",
+      "recommendation": "#10 closed 2026-12-02 (arm64 -> #51)."
+    },
+    {
+      "edge": "#13 blocks #19",
+      "assessment": "over_constrained",
+      "recommendation": "Keep the edge; treat as satisfied once PR #48 merges, or narrow #13."
+    },
+    {
+      "edge": "#13 blocks #28",
+      "assessment": "over_constrained",
+      "recommendation": "Same as #13 -> #19."
+    },
+    {
+      "edge": "#36 blocks #38",
+      "assessment": "optional_input_modelled_as_blocker",
+      "recommendation": "Keep; time-box #36 or confirm that documenting infeasibility early satisfies it."
+    },
+    {
+      "edge": "#9 blocks #24",
+      "assessment": "resolved_by_decomposition",
+      "recommendation": "DEC-05 applied: research gate is now #52 (#24 blocked_by #52)."
+    }
+  ],
+  "excluded_from_sync": [
+    {
+      "edge": "R03",
+      "type": "validates_with",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R04",
+      "type": "blocks",
+      "reason": "inferred / not approved"
+    },
+    {
+      "edge": "R05",
+      "type": "blocks",
+      "reason": "inferred / not approved"
+    },
+    {
+      "edge": "R06",
+      "type": "blocks",
+      "reason": "inferred / not approved"
+    },
+    {
+      "edge": "R07",
+      "type": "provides_evidence_for",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R08",
+      "type": "provides_evidence_for",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R09",
+      "type": "provides_evidence_for",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R10",
+      "type": "provides_evidence_for",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R11",
+      "type": "provides_evidence_for",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R12",
+      "type": "provides_evidence_for",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R13",
+      "type": "references",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R14",
+      "type": "consumes_evidence_from",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R15",
+      "type": "extends",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R16",
+      "type": "validates_with",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R17",
+      "type": "validates_with",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R18",
+      "type": "references",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R19",
+      "type": "related_to",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R20",
+      "type": "related_to",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R21",
+      "type": "related_to",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R22",
+      "type": "related_to",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R23",
+      "type": "related_to",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R24",
+      "type": "extends",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R25",
+      "type": "candidate_for",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R26",
+      "type": "extends",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    },
+    {
+      "edge": "R27",
+      "type": "validates_with",
+      "reason": "non-blocking relationship type (kept in manifests only)"
+    }
+  ],
+  "pending_decisions": []
+}
