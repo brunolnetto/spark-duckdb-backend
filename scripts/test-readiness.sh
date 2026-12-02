@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-ROOT_DIR="$(cd "$(dirname "\${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 MOCK_BIN="$TMP_DIR/bin"
@@ -17,9 +17,11 @@ cat >"$MOCK_BIN/curl" <<'MOCK_CURL'
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-case "\${MOCK_CURL_MODE:-ready}" in
+case "${MOCK_CURL_MODE:-ready}" in
   ready)
-    printf '%s\n' "\${MOCK_CURL_PAYLOAD:-{\"workers\":[{\"id\":\"worker-1\",\"host\":\"127.0.0.1\",\"port\":40001,\"state\":\"ALIVE\",\"cores\":2,\"memory\":2048},{\"id\":\"worker-2\",\"host\":\"127.0.0.1\",\"port\":40002,\"state\":\"ALIVE\",\"cores\":2,\"memory\":2048}]}}"
+    cat <<'JSON'
+{"workers":[{"id":"worker-1","host":"127.0.0.1","port":40001,"state":"ALIVE","cores":2,"memory":2048},{"id":"worker-2","host":"127.0.0.1","port":40002,"state":"ALIVE","cores":2,"memory":2048}]}
+JSON
     ;;
   partial)
     printf '%s\n' '{"workers":[{"id":"worker-1","host":"127.0.0.1","port":40001,"state":"ALIVE","cores":2,"memory":2048}]}'
@@ -35,7 +37,7 @@ case "\${MOCK_CURL_MODE:-ready}" in
     exit 7
     ;;
   *)
-    echo "Unknown MOCK_CURL_MODE: \${MOCK_CURL_MODE}" >&2
+    echo "Unknown MOCK_CURL_MODE: ${MOCK_CURL_MODE}" >&2
     exit 90
     ;;
 esac
@@ -45,8 +47,8 @@ cat >"$MOCK_BIN/docker" <<'MOCK_DOCKER'
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-printf '%s\n' "$*" >>"\${MOCK_DOCKER_LOG:?MOCK_DOCKER_LOG is required}"
-if [[ "\${1:-}" == "compose" && " $* " == *" logs "* ]]; then
+printf '%s\n' "$*" >>"${MOCK_DOCKER_LOG:?MOCK_DOCKER_LOG is required}"
+if [[ "${1:-}" == "compose" && " $* " == *" logs "* ]]; then
   echo "mock recent Spark master log line"
   echo "mock recent Spark worker log line"
   exit 0
