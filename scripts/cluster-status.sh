@@ -24,7 +24,7 @@ if ! payload="$(curl --fail --silent --show-error --max-time 3 "$MASTER_URL" 2>/
   exit 1
 fi
 
-if ! jq -e . >/dev/null 2>&1 <<<"$payload"; then
+if ! jq -e 'type' >/dev/null 2>&1 <<<"$payload"; then
   echo "Spark master returned invalid JSON." >&2
   exit 1
 fi
