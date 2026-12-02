@@ -16,20 +16,19 @@ private object ProbeTrace {
   val preRules = new AtomicInteger(0)
   val postRules = new AtomicInteger(0)
 
-  /**
-   * Traverse through AQE and query-stage wrappers in addition to ordinary SparkPlan children.
-   * AdaptiveSparkPlanExec and QueryStageExec are leaf nodes to SparkPlan.collect, but their
-   * wrapped plans can contain the FileSourceScanExec nodes this probe needs to inspect.
-   */
+  /** Traverse through AQE and query-stage wrappers in addition to ordinary SparkPlan children.
+    * AdaptiveSparkPlanExec and QueryStageExec are leaf nodes to SparkPlan.collect, but their
+    * wrapped plans can contain the FileSourceScanExec nodes this probe needs to inspect.
+    */
   def collectFileScans(plan: SparkPlan): Seq[FileSourceScanExec] = {
     val current = plan match {
       case scan: FileSourceScanExec => Seq(scan)
-      case _ => Seq.empty
+      case _                        => Seq.empty
     }
     val children: Seq[SparkPlan] = plan match {
       case adaptive: AdaptiveSparkPlanExec => Seq(adaptive.executedPlan)
-      case stage: QueryStageExec => Seq(stage.plan)
-      case other => other.children
+      case stage: QueryStageExec           => Seq(stage.plan)
+      case other                           => other.children
     }
     current ++ children.flatMap(collectFileScans)
   }
@@ -37,9 +36,9 @@ private object ProbeTrace {
   def hook(stage: String, plan: SparkPlan): Unit = {
     val scans = collectFileScans(plan)
     stage match {
-      case "pre" => preRules.incrementAndGet()
+      case "pre"  => preRules.incrementAndGet()
       case "post" => postRules.incrementAndGet()
-      case _ =>
+      case _      =>
     }
     System.err.println(
       s"[spark-hooks-probe] columnar-stage=$stage scans=${scans.size} root=${plan.nodeName} " +
@@ -130,12 +129,36 @@ object SparkHooksProbeMain {
       val partitionFilters = scan.partitionFilters.map(_.toString)
       val hasDynamicPruning = partitionFilters.exists(_.toLowerCase.contains("dynamicpruning"))
 
+      if (label == "dynamic-pruning") {
+        require(
+          hasDynamicPruning,
+          s"Expected DynamicPruning expression in partition filters, got: " +
+            partitionFilters.mkString(", ")
+        )
+      }
+
       // inputRDD is lazy. Accessing it materializes the scan RDD and its FilePartition list.
       // We intentionally do this only after the action, not from ColumnarRule, so DPP and AQE
       // have had a chance to produce the executed scan.
       val partitions = scan.inputRDD.partitions
       val filePartitions = partitions.collect { case p: FilePartition => p }
       val files = filePartitions.flatMap(_.files)
+
+      if (label == "dynamic-pruning") {
+        val observedGroups = files.flatMap { file =>
+          """(?:^|/)grp=([^/]+)(?:/|$)""".r
+            .findFirstMatchIn(file.filePath.toString)
+            .map(_.group(1))
+        }.toSet
+
+        val expectedGroups = Set("1", "3", "5")
+
+        require(
+          observedGroups == expectedGroups,
+          s"Expected only partitions $expectedGroups, got: $observedGroups"
+        )
+      }
+
       val wholeFiles = files.count { file =>
         file.start == 0L && file.fileSize >= 0L && file.length == file.fileSize
       }
@@ -161,7 +184,8 @@ object SparkHooksProbeMain {
   }
 
   def main(args: Array[String]): Unit = {
-    val spark = SparkSession.builder()
+    val spark = SparkSession
+      .builder()
       .appName("spark-duckdb-spark-hooks-probe")
       .getOrCreate()
 
@@ -175,14 +199,16 @@ object SparkHooksProbeMain {
       val plainPath = root.resolve("plain-parquet").toString
       val partitionedPath = root.resolve("partitioned-parquet").toString
 
-      spark.range(0L, 100000L)
+      spark
+        .range(0L, 100000L)
         .selectExpr("CAST(id AS INT) AS id", "CAST(id % 16 AS INT) AS grp")
         .repartition(1)
         .write
         .mode("overwrite")
         .parquet(plainPath)
 
-      val plainQuery = spark.read.parquet(plainPath)
+      val plainQuery = spark.read
+        .parquet(plainPath)
         .filter(org.apache.spark.sql.functions.col("id") % 2 === 0)
         .select("id", "grp")
 
@@ -193,7 +219,8 @@ object SparkHooksProbeMain {
       inspectExecutedScans("plain", plainQuery)
 
       // A partitioned fact scan joined to a broadcast dimension creates a DPP candidate.
-      spark.range(0L, 100000L)
+      spark
+        .range(0L, 100000L)
         .selectExpr("CAST(id AS INT) AS id", "CAST(id % 16 AS INT) AS grp")
         .repartition(1)
         .write
@@ -202,8 +229,15 @@ object SparkHooksProbeMain {
         .parquet(partitionedPath)
 
       import spark.implicits._
-      val selectedGroups = spark.createDataset(Seq(1, 3, 5)).toDF("grp")
-      val dppQuery = spark.read.parquet(partitionedPath)
+      val selectedGroups = spark
+        .range(0L, 16L)
+        .filter($"id".isin(1L, 3L, 5L))
+        .selectExpr("CAST(id AS INT) AS grp")
+
+      System.err.println("[spark-hooks-probe] selected-groups-optimized-plan:")
+      System.err.println(selectedGroups.queryExecution.optimizedPlan.treeString)
+      val dppQuery = spark.read
+        .parquet(partitionedPath)
         .join(broadcast(selectedGroups), Seq("grp"))
         .select($"id", $"grp")
 

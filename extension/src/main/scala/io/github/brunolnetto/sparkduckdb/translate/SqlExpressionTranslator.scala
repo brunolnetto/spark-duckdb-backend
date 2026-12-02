@@ -12,8 +12,8 @@ final case class TranslationFailure(expression: String, reason: String) {
 
 /** Conservative Catalyst-expression to DuckDB SQL translator.
   *
-  * Unsupported expressions are explicit planning-time failures: callers must
-  * fall back to Spark rather than emit partially translated SQL.
+  * Unsupported expressions are explicit planning-time failures: callers must fall back to Spark
+  * rather than emit partially translated SQL.
   */
 object SqlExpressionTranslator {
   def translate(expression: Expression): Either[TranslationFailure, String] =
@@ -27,7 +27,7 @@ object SqlExpressionTranslator {
 
     case attribute: AttributeReference =>
       if (supportedType(attribute.dataType))
-        Right(SqlIdentifier(attribute.name))
+        scala.util.Right(SqlIdentifier(attribute.name))
       else unsupported(expression, s"unsupported attribute type ${attribute.dataType}")
 
     case literal: Literal =>
@@ -126,12 +126,17 @@ object SqlExpressionTranslator {
     else {
       toSqlExpr(child).flatMap { translatedChild =>
         val translated = list.map(toSqlExpr)
-        translated.collectFirst { case Left(error) => error } match {
-          case Some(error) => Left(error)
-          case None =>
-            Right(SqlIn(translatedChild, translated.collect {
-              case Right(value) => value
-            }))
+        translated.collectFirst { case scala.util.Left(error) => error } match {
+          case Some(error) => scala.util.Left(error)
+          case None        =>
+            scala.util.Right(
+              SqlIn(
+                translatedChild,
+                translated.collect { case scala.util.Right(value) =>
+                  value
+                }
+              )
+            )
         }
       }
     }
@@ -142,7 +147,7 @@ object SqlExpressionTranslator {
     if (!supportedType(dataType))
       unsupported(literal, s"unsupported literal type $dataType")
     else if (literal.value == null)
-      Right(SqlLiteral(s"CAST(NULL AS ${sqlType(dataType)})"))
+      scala.util.Right(SqlLiteral(s"CAST(NULL AS ${sqlType(dataType)})"))
     else {
       val sql = dataType match {
         case BooleanType =>
@@ -152,7 +157,7 @@ object SqlExpressionTranslator {
         case StringType =>
           val value = literal.value match {
             case text: UTF8String => text.toString
-            case other => other.toString
+            case other            => other.toString
           }
           if (value.indexOf('\u0000') >= 0)
             return unsupported(literal, "string literals containing NUL require a bound parameter")
@@ -163,7 +168,7 @@ object SqlExpressionTranslator {
         case _ =>
           return unsupported(literal, s"unsupported literal type $dataType")
       }
-      Right(SqlLiteral(sql))
+      scala.util.Right(SqlLiteral(sql))
     }
   }
 
@@ -172,31 +177,31 @@ object SqlExpressionTranslator {
       case BooleanType | ByteType | ShortType | IntegerType | LongType | DateType => true
       // Equality with StringType intentionally excludes non-binary collations.
       case StringType => true
-      case _ => false
+      case _          => false
     }
 
   private def sqlType(dataType: DataType): String = dataType match {
     case BooleanType => "BOOLEAN"
-    case ByteType => "TINYINT"
-    case ShortType => "SMALLINT"
+    case ByteType    => "TINYINT"
+    case ShortType   => "SMALLINT"
     case IntegerType => "INTEGER"
-    case LongType => "BIGINT"
-    case StringType => "VARCHAR"
-    case DateType => "DATE"
-    case other => throw new IllegalArgumentException(s"Unsupported SQL type: $other")
+    case LongType    => "BIGINT"
+    case StringType  => "VARCHAR"
+    case DateType    => "DATE"
+    case other       => throw new IllegalArgumentException(s"Unsupported SQL type: $other")
   }
 
   private def unsupported[A](
       expression: Expression,
       reason: String
   ): Either[TranslationFailure, A] =
-    Left(TranslationFailure(expression.getClass.getSimpleName, reason))
+    scala.util.Left(TranslationFailure(expression.getClass.getSimpleName, reason))
 
   private def unsupported[A](
       expression: String,
       reason: String
   ): Either[TranslationFailure, A] =
-    Left(TranslationFailure(expression, reason))
+    scala.util.Left(TranslationFailure(expression, reason))
 
   private def BinaryExpressionName(operator: String): String = s"binary operator $operator"
 }

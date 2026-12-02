@@ -1,0 +1,21 @@
+Spark executor plugin lifecycle evidence
+Run date: 2026-11-30
+Platform: Linux/amd64
+Application scope: four Spark hooks probe runs (the complete AQE x whole-stage-codegen matrix).
+
+For each configuration below, executor IDs 0 and 1 each emitted both
+[spark-hooks-probe] executor-plugin-init and
+[spark-hooks-probe] executor-plugin-shutdown markers.
+
+| AQE | Whole-stage codegen | Executors with init + shutdown |
+| --- | --- | --- |
+| true | true | 0, 1 |
+| true | false | 0, 1 |
+| false | true | 0, 1 |
+| false | false | 0, 1 |
+
+This is an aggregate of the eight executor stderr files captured during the
+2026-11-30 run. The raw stderr files were reviewed and are intentionally not
+retained in the current branch; they included transient Docker-private IPs,
+temporary output paths, container host identifiers and JVM command lines.
+No common credential patterns were identified in the pattern-based review.
