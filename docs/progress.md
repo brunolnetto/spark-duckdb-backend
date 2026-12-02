@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-A fundação do build, a configuração da extensão e os probes de pré-requisito foram implementados. Em 2026-11-30, os probes foram executados com Spark 4.1.4 em Linux/amd64: a matriz Spark hooks/DPP passou nas quatro combinações AQE/codegen e o export Arrow passou com Arrow Java 18.3.0 e DuckDB JDBC 2.0.1.0. A validação ARM64 do Arrow permanece pendente. A infraestrutura Docker está implementada em código, mas ainda precisa de validação operacional. Runtime DuckDB de produção e scan offload não estão implementados.
+A fundação do build, a configuração da extensão e os probes de pré-requisito foram implementados. Em 2026-11-30, os probes foram executados com Spark 4.1.4 em Linux/amd64: a matriz Spark hooks/DPP passou nas quatro combinações AQE/codegen e o export Arrow passou com Arrow Java 18.3.0 e DuckDB JDBC 2.0.1.0. A validação ARM64 permanece pendente (#51). O caminho feliz de inicialização, setup/build e teardown seletivo foram validados em Docker real; os caminhos de falha do readiness gate e a persistência de volumes ainda não. Runtime DuckDB de produção e scan offload não estão implementados.
 
 ## Concluído no repositório
 
@@ -24,17 +24,25 @@ A implementação contempla:
 - Volumes nomeados, labels do projeto, limites de recursos e portas publicadas somente em loopback.
 - Makefile com doctor, setup, build, up, readiness gate, status, logs, down, destroy e verify-clean.
 
-**Validação operacional pendente:** configuração e build das imagens via Docker, inicialização e registro dos workers, estado parcial, diagnóstico de timeout, reinício, idempotência de setup e isolamento de destroy. Não declarar ciclo de vida validado antes desses testes em Compose real.
+**Validado em Docker real** (evidências registradas nas issues):
+
+- 2026-11-30 (#13): master e History Server healthy; dois workers registrados como `ALIVE` (2/2). Somente caminho feliz.
+- 2026-12-02 (#14): `make setup` executado duas vezes sem alterar `.env`; build no builder com `sbt test` (18 testes, 3 suítes, 0 falhas) e `extension/assembly`.
+- 2026-12-02 (#15): `destroy` e `verify-clean` em projeto completo e após inicialização parcial; recurso Docker alheio sobreviveu; `.env` e `reports/` preservados.
+
+**Validação operacional pendente:** cluster parcial, diagnóstico de timeout e reinício (#13); ownership dos volumes e persistência após `down`/`up` (#50); testes automatizados de infraestrutura (#16). Não declarar o ciclo de vida validado em condições de falha antes disso.
 
 ## Em andamento
 
-- #10: repetir o probe Arrow em Linux/arm64 antes de qualquer declaração de suporte multiplataforma.
-- #13–#15: validar em Docker real os comandos de readiness/status, setup/build e teardown seletivo; os critérios restantes estão nas issues correspondentes.
-- #16–#17: testes de infraestrutura e CI dependem da validação de #13–#15.
+- #51: repetir o probe Arrow e o cluster Compose em Linux/arm64 antes de qualquer declaração de suporte multiplataforma (critério movido de #10).
+- #52: spike sobre a disponibilidade dos splits no momento da decisão de substituição; pré-requisito de #24.
+- #13: validar em Docker real os caminhos de falha de readiness/status.
+- #49: confirmar `sbt compile` e `sbt test assembly` no commit integrado do `main`.
+- #16–#17: testes de infraestrutura e CI dependem da validação de #13.
 
 ## Não comprovado
 
-- Disponibilidade segura dos splits no momento da decisão de substituição durante o planejamento.
+- Disponibilidade segura dos splits no momento da decisão de substituição durante o planejamento (#52).
 - Runtime DuckDB de produção nos executores, integração completa com ColumnarBatch, scan/filter/projection offload, fallback sob falhas, comportamento sob concorrência e ganhos de desempenho.
 - Compatibilidade Arrow em Linux/arm64.
 - Ciclo de vida Docker operacional e seguro em condições de falha.

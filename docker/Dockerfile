@@ -58,8 +58,10 @@ RUN set -eux; \
 
 RUN groupadd --gid "${SPARK_GID}" spark \
     && useradd --uid "${SPARK_UID}" --gid spark --create-home --shell /bin/bash spark \
-    && mkdir -p /workspace /home/spark/.sbt /home/spark/.ivy2 /var/lib/spark/work \
-    && chown -R spark:spark /workspace /home/spark /var/lib/spark
+    && mkdir -p /workspace /home/spark/.sbt /home/spark/.ivy2 \
+       /var/lib/spark/work /opt/spark/work \
+    && chown -R spark:spark /workspace /home/spark /var/lib/spark \
+    && chown spark:spark /opt/spark/work
 
 COPY --chown=spark:spark docker/spark-defaults.conf /opt/spark/conf/spark-defaults.conf
 

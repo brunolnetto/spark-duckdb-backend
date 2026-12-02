@@ -3,22 +3,42 @@
 ## Pré-requisitos do host
 
 - Docker Engine ativo e Docker Compose v2.
-- `curl` e `jq` para o health/readiness gate do cluster.
+- `curl` e `jq` para os health/readiness checks e inspeção do master.
+- GNU Make e Bash.
 
 Java 17, sbt e Spark 4.1.4 são instalados nas imagens; não precisam existir no host.
 
-## Setup e cluster
+## Setup e build
 
 ```bash
 make doctor
 make setup
-make up
-make status
 ```
 
-`make setup` copia `.env.example` para `.env` somente quando `.env` não existe; nunca sobrescreve configurações locais. Em seguida, valida o Compose e constrói a imagem de runtime e a imagem builder.
+`make doctor` verifica Docker CLI, Compose v2, curl, jq e conectividade com o daemon. O comando não cria nem altera `.env`.
+
+`make setup` cria `.env` somente quando ele ainda não existe; nunca sobrescreve configurações locais. Depois valida a configuração do Compose, constrói as imagens runtime/builder, executa os testes sbt e monta o JAR da extensão.
+
+`make build` repete a construção das imagens e executa `sbt test extension/assembly` dentro do builder, sem exigir que o cluster esteja iniciado.
+
+O alvo padrão do Make é `help`. A leitura opcional de `.env` ocorre somente quando o arquivo já existe; portanto, `make help` e `make doctor` não geram arquivos locais.
+
+## Cluster e readiness
+
+```bash
+make up
+make wait
+make status
+make logs
+make logs S=spark-worker
+make restart
+```
 
 `make up` sobe o master, o número configurado de workers e o History Server. Depois consulta a API JSON do master e só retorna sucesso quando o número esperado de workers está em estado `ALIVE`. O timeout padrão é 180 segundos e pode ser ajustado em `.env`.
+
+Se o timeout ocorrer, o readiness script imprime a última resposta do master, o motivo observado e os logs recentes do master e workers. Valores inválidos de workers, porta ou timeout falham antes do polling.
+
+`make status` mostra o estado dos serviços pelo Compose e consulta também a API do master: total de workers registrados, quantidade `ALIVE` e estado individual de cada worker. Se o master estiver indisponível ou houver menos workers ativos que o esperado, o comando retorna código diferente de zero com orientação de diagnóstico.
 
 ## Endpoints e exposição
 
@@ -55,4 +75,23 @@ O projeto Compose, serviços, rede, volumes e imagens recebem o label `io.github
 
 ## Teardown
 
-`make down` remove containers, rede e órfãos do projeto, mas preserva os volumes. A operação destrutiva `destroy`, incluindo verificação de ownership e preservação de `.env`/reports, pertence a uma issue posterior e não é implementada aqui.
+`make down` remove containers, rede e órfãos do projeto, mas preserva os volumes e imagens. É seguro executar após um `up` parcial, desde que o Compose project name usado seja o mesmo.
+
+`make destroy` é a operação destrutiva e remove somente recursos Docker que carregam exatamente o label `io.github.brunolnetto.spark-duckdb-backend.project=<COMPOSE_PROJECT_NAME>`: containers, redes, volumes e imagens. Também remove diretórios gerados de build/runtime (`target`, `.bsp`, `.bloop`, `.metals`, `.sparkStaging`, `spark-warehouse` e `metastore_db`) dentro deste checkout. Não usa `docker system prune`, `docker volume prune` ou remoção global por nome/tag.
+
+Por padrão, o comando exige digitar o nome do projeto para confirmar:
+
+```bash
+make destroy
+```
+
+Em automação ou após confirmação explícita, use:
+
+```bash
+FORCE=1 make destroy
+make verify-clean
+```
+
+`destroy` preserva `.env` e todo o conteúdo de `reports/`. A remoção de uma rede ou volume em uso por recurso sem o label do projeto falha de forma conservadora, em vez de forçar a remoção desse recurso alheio.
+
+`make verify-clean` falha se ainda existir container, rede, volume ou imagem com o label exato do projeto. Ele não faz limpeza por conta própria.

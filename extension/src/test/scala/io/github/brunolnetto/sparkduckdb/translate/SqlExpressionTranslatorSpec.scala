@@ -64,7 +64,7 @@ final class SqlExpressionTranslatorSpec extends AnyFunSuite {
     assert(
       SqlExpressionTranslator
         .translate(expression)
-        .contains("E'x'' OR 1=1 --'")
+        .contains("(\"name\" = E'x'' OR 1=1 --')")
     )
   }
 
