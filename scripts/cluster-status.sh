@@ -13,13 +13,23 @@ if [[ ! "$EXPECTED_WORKERS" =~ ^[1-9][0-9]*$ ]]; then
   exit 2
 fi
 
+if [[ ! "$MASTER_UI_PORT" =~ ^[1-9][0-9]*$ ]] || (( MASTER_UI_PORT > 65535 )); then
+  echo "SPARK_MASTER_UI_PORT must be a TCP port in the range 1..65535 (got: $MASTER_UI_PORT)" >&2
+  exit 2
+fi
+
 if ! payload="$(curl --fail --silent --show-error --max-time 3 "$MASTER_URL" 2>/dev/null)"; then
   echo "Spark master API is unavailable at $MASTER_URL." >&2
   echo "The cluster may be stopped or the master may still be starting; inspect: make logs S=spark-master" >&2
   exit 1
 fi
 
-if ! jq -e '(.workers | type) == "array"' >/dev/null 2>&1 <<<"$payload"; then
+if ! jq -e . >/dev/null 2>&1 <<<"$payload"; then
+  echo "Spark master returned invalid JSON." >&2
+  exit 1
+fi
+
+if ! jq -e 'type == "object" and (.workers | type) == "array"' >/dev/null 2>&1 <<<"$payload"; then
   echo "Spark master returned JSON without the expected workers array." >&2
   exit 1
 fi
