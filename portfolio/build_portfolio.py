@@ -588,15 +588,14 @@ def write_report(meta, raw, inv, C, state, R, readiness, matrix, pf, checks, cro
          "Provenance legend: **observed** (GitHub/repo data) · **declared** (issue body/comment) · **inferred** (agent judgment, unapproved) · **derived** (computed state) · **decided** (human).", "",
          "## 1. Headline findings", ""]
     closed_unverified = [r for r in readiness if r["github_state"] == "CLOSED" and r["derived_state"] != "completed"]
-    L += [f"1. **{len(closed_unverified)} closed issues are not evidence-complete** (derived): " + ", ".join(f"{t(r['number'])} → `{r['derived_state']}`" for r in closed_unverified) + ". "
-          "#14 and #15 are the sharpest cases: `destroy`, `verify-clean` and the sbt test/assembly `build` do not exist on `main`; they live only on draft PR #48.",
-          "2. **`main` very probably does not compile** (observed statically, not compiled): unqualified `Left`/`Right` under `catalyst.expressions._` in #23's translator, and spike projects missing `Provided` deps (#49). The fixes sit on unmerged PRs #47 and #48. This undermines evidence for closed #11, #18 and #23 on `main`.",
-          "3. **No CI exists on any branch.** The definition of done requires 'CI verde'; #17 is blocked behind #13.",
-          "4. **The native dependency graph is a valid DAG** and matches the body declarations for all 32 original children. The two newer issues (#49, #50) lack a `**Bloqueada por:**` line, which makes the local `sync_github_issue_dependencies.py` abort.",
-          "5. **The offload design depends on an unresolved research question** (are final splits known at replacement time under AQE/DPP?). #9 closed with this explicitly unproven. Per DEC-05 the research is now its own issue, #52, and #24 is blocked by it.",
-          "6. **Over-constrained edges hold back runtime work**: #21 waits on #10, which was open only for linux/arm64 (now moved to #51 per DEC-04; closing #10 is left to the owner). #19 and #28 wait on #13, which stays open only for failure-path diagnostics.",
-          "7. **The DoD gate (#38) can become unblocked while required work is still open**: " + ", ".join(t(n) for n in [int(x.split()[0][1:]) for x in next(c for c in checks if c['id'] == 'V30')['details']]) + " are not upstream of #38 natively (`make run` is part of the DoD sequence).",
-          "8. **`issues.py create --apply` is destructive**: it rewrites every issue body from stale tuples, erasing the reconciliation and evidence notes. It is untracked; treat as retired until a decision is made (DEC-10).", ""]
+    L += [f"1. **{len(closed_unverified)} closed issue(s) not evidence-complete** (derived): " + (", ".join(f"{t(r['number'])} → `{r['derived_state']}`" for r in closed_unverified) or "none") + ".",
+          "2. **2026-12-02: PRs #47 and #48 squash-merged.** `main` (`47f9436`) has a tree byte-identical to one validated in Docker: all 3 sbt projects compile, 18/18 tests pass, the assembly JAR builds (observation O11). That clears the integration gaps behind #9, #14, #15, #18 and #23. #10 closed; arm64 continues in #51.",
+          "3. **Still no CI on any branch** (O13). The definition of done requires 'CI verde'; #49 stays open only for CI coverage, and #17 is blocked behind #13's failure-path validation.",
+          "4. **`main` is not scalafmt-clean** (O12): `scalafmtOnCompile` rewrites three source files on every build, leaving local diffs.",
+          "5. **The offload design still depends on an unresolved research question** (are final splits known at replacement time under AQE/DPP?). It is now its own issue, #52, and gates #24.",
+          "6. **#13 is the single gate on the critical path**: #19, #28, #16 and #17 wait on its failure-path diagnostics (partial cluster, timeout, restart). Narrowing #13 or finishing that validation unblocks the most work.",
+          "7. **Not upstream of the DoD gate (#38) by design:** " + ", ".join(t(n) for n in [int(x.split()[0][1:]) for x in next(c for c in checks if c['id'] == 'V30')['details']]) + ".",
+          "8. **`issues.py create --apply` is destructive** (DEC-10): it rewrites every issue body from stale tuples. Do not run it.", ""]
 
     L += ["## 2. Inventory (observed)", "",
           f"{len(raw)} issues (6 umbrellas, {len(raw) - 6} atomic), {sum(r['state'] == 'CLOSED' for r in raw.values())} closed; 10 PRs (8 merged, #47 open, #48 open draft). "
@@ -661,10 +660,10 @@ def write_report(meta, raw, inv, C, state, R, readiness, matrix, pf, checks, cro
     for e in pf["per_epic"]:
         L.append(f"| {t(e['epic'])} | `{e['derived_state']}` | {e['children']} | {e['closed_on_github']} | {e['completed']} | {e['remaining_days']} |")
     L += ["", "**Recommended next actions** (critical-path ordering, not priority):", "",
-          "1. Merge PR #47, then PR #48 after it leaves draft. Together they resolve #49 and integrate #9, #13, #14 and #15. Then rerun `sbt compile test assembly` on `main` and record the result in #49, #11, #18 and #23.",
-          "2. Close #10 once PR #47 merges; its arm64 criterion moved to a dedicated issue (DEC-04). That removes the only thing holding #21 besides #19.",
-          "3. Run the split-timing spike (DEC-05) before any #24/#25 implementation. Its outcome can invalidate the whole-file eligibility design.",
-          "4. Start #17 (CI) as soon as `main` compiles. It gates the DoD and protects against a recurrence of #49.", ""]
+          "1. Finish #13's real-Docker failure-path validation (partial cluster, timeout, restart). It is the head of the critical path and unblocks #16, #17, #19 and #28.",
+          "2. Start #52 (split-timing spike) in parallel; it is ready once #9's evidence counts, and its outcome can invalidate the whole-file eligibility design.",
+          "3. #51 (arm64) is ready and independent of everything else.",
+          "4. Format `main` once with scalafmt so builds stop rewriting sources (O12); then CI (#17) can enforce formatting.", ""]
 
     L += ["## 9. Validation", "", "| Check | Severity | Status | Title |", "|---|---|---|---|"]
     for c in checks:

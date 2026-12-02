@@ -326,10 +326,10 @@
     {
       "source": 10,
       "target": 21,
-      "assessment": "over_constrained",
+      "assessment": "resolved",
       "evidence_strength": "high",
       "rationale": "#10 is open only for the linux/arm64 criterion. #21 needs the amd64 spike result and ADR-0003 (both done). Keeping the edge makes #21 appear blocked on multi-arch validation.",
-      "recommendation": "DEC-04 applied: arm64 moved to #51 and comment posted on #10. Edge resolves when the owner closes #10."
+      "recommendation": "#10 closed 2026-12-02 (arm64 -> #51)."
     },
     {
       "source": 13,

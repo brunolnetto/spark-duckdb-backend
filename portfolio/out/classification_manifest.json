@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "artifact": "classification_manifest",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T09:17:00Z",
-  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "scales": {
     "difficulty": {
       "D1": "Trivial: isolated change, established pattern, negligible uncertainty",
@@ -249,7 +249,7 @@
       "scope_confidence": "medium",
       "research_status": "mixed",
       "external_dependency": null,
-      "rationale": "Crosses the JVM/native boundary (DuckDB JDBC -> Arrow C Data -> Spark ColumnarBatch); ADR-0003. Remaining open criterion (arm64) is a platform-support validation, not research. arm64 criterion moved to #51 (DEC-04); closure left to the owner.",
+      "rationale": "Crosses the JVM/native boundary (DuckDB JDBC -> Arrow C Data -> Spark ColumnarBatch); ADR-0003. Remaining open criterion (arm64) is a platform-support validation, not research. arm64 criterion moved to #51 (DEC-04); closed 2026-12-02 after PR #47 merged.",
       "provenance": "agent_inference",
       "approved_by_human": false
     },

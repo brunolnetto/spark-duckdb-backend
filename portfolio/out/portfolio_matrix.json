@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "artifact": "portfolio_matrix",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T09:17:00Z",
-  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "provenance": "derived",
   "native_blocks_count": 59,
   "difficulty_x_impact": {
@@ -125,23 +125,23 @@
     },
     "D2": {
       "I1": 0,
-      "I2": 3,
+      "I2": 1,
       "I3": 7,
-      "I4": 3,
+      "I4": 2,
       "I5": 0
     },
     "D3": {
       "I1": 0,
       "I2": 0,
       "I3": 1,
-      "I4": 3,
+      "I4": 2,
       "I5": 3
     },
     "D4": {
       "I1": 0,
       "I2": 0,
       "I3": 2,
-      "I4": 9,
+      "I4": 7,
       "I5": 1
     },
     "D5": {
@@ -174,32 +174,28 @@
       35,
       36,
       37,
-      38,
-      52
+      38
     ],
     "ready": [
-      51
-    ],
-    "in_progress": [
-      13,
-      14,
-      15
-    ],
-    "in_review": [
-      9,
-      49
+      51,
+      52
     ],
     "validation_pending": [
-      10,
       11,
-      18,
-      23,
+      13,
+      49,
       50
     ],
     "completed": [
       7,
       8,
-      12
+      9,
+      10,
+      12,
+      14,
+      15,
+      18,
+      23
     ]
   },
   "critical_path": {
@@ -247,26 +243,8 @@
       "title": "[U2-02] Healthchecks, up, status e logs",
       "transitive_dependents": 20,
       "direct_dependents": 4,
-      "derived_state": "in_progress",
-      "impact": "I3",
-      "difficulty": "D2"
-    },
-    {
-      "issue": 9,
-      "title": "[U1-03] Spike: hooks do Spark",
-      "transitive_dependents": 19,
-      "direct_dependents": 3,
-      "derived_state": "in_review",
-      "impact": "I4",
-      "difficulty": "D4"
-    },
-    {
-      "issue": 18,
-      "title": "[U3-01] Configuração da extensão",
-      "transitive_dependents": 18,
-      "direct_dependents": 2,
       "derived_state": "validation_pending",
-      "impact": "I4",
+      "impact": "I3",
       "difficulty": "D2"
     },
     {
@@ -275,15 +253,6 @@
       "transitive_dependents": 16,
       "direct_dependents": 2,
       "derived_state": "blocked",
-      "impact": "I4",
-      "difficulty": "D4"
-    },
-    {
-      "issue": 10,
-      "title": "[U1-04] Spike: export Arrow do DuckDB",
-      "transitive_dependents": 15,
-      "direct_dependents": 1,
-      "derived_state": "validation_pending",
       "impact": "I4",
       "difficulty": "D4"
     },
@@ -301,6 +270,33 @@
       "title": "[U4-07] Spike: disponibilidade dos splits na decisão de substituição",
       "transitive_dependents": 14,
       "direct_dependents": 1,
+      "derived_state": "ready",
+      "impact": "I4",
+      "difficulty": "D4"
+    },
+    {
+      "issue": 22,
+      "title": "[U3-05] Limpeza e cancelamento de task",
+      "transitive_dependents": 13,
+      "direct_dependents": 1,
+      "derived_state": "blocked",
+      "impact": "I3",
+      "difficulty": "D3"
+    },
+    {
+      "issue": 24,
+      "title": "[U4-02] Elegibilidade de scan e splits",
+      "transitive_dependents": 13,
+      "direct_dependents": 1,
+      "derived_state": "blocked",
+      "impact": "I4",
+      "difficulty": "D4"
+    },
+    {
+      "issue": 25,
+      "title": "[U4-03] DuckDBScanFilterProjectExec",
+      "transitive_dependents": 12,
+      "direct_dependents": 1,
       "derived_state": "blocked",
       "impact": "I4",
       "difficulty": "D4"
@@ -310,62 +306,51 @@
     {
       "wave": 1,
       "issues": [
-        9,
-        10,
         11,
         13,
-        15,
         49,
         50,
-        51
+        51,
+        52
       ]
     },
     {
       "wave": 2,
       "issues": [
-        14,
+        16,
         17,
-        18,
-        23,
-        28,
-        52
+        19,
+        24,
+        28
       ]
     },
     {
       "wave": 3,
-      "issues": [
-        16,
-        19,
-        24
-      ]
-    },
-    {
-      "wave": 4,
       "issues": [
         20,
         21
       ]
     },
     {
-      "wave": 5,
+      "wave": 4,
       "issues": [
         22
       ]
     },
     {
-      "wave": 6,
+      "wave": 5,
       "issues": [
         25
       ]
     },
     {
-      "wave": 7,
+      "wave": 6,
       "issues": [
         26
       ]
     },
     {
-      "wave": 8,
+      "wave": 7,
       "issues": [
         27,
         29,
@@ -375,50 +360,43 @@
       ]
     },
     {
-      "wave": 9,
+      "wave": 8,
       "issues": [
         33,
         34
       ]
     },
     {
-      "wave": 10,
+      "wave": 9,
       "issues": [
         35
       ]
     },
     {
-      "wave": 11,
+      "wave": 10,
       "issues": [
         36,
         37
       ]
     },
     {
-      "wave": 12,
+      "wave": 11,
       "issues": [
         38
       ]
     }
   ],
   "actionable_now": [
-    9,
-    10,
     11,
     13,
-    14,
-    15,
-    18,
-    23,
     49,
     50,
-    51
+    51,
+    52
   ],
   "high_difficulty_unfinished": {
-    "count": 12,
+    "count": 10,
     "issues": [
-      9,
-      10,
       19,
       20,
       21,
@@ -446,36 +424,36 @@
       "title": "[U1] Reconhecimento e fundação",
       "derived_state": "in_progress",
       "children": 7,
-      "completed": 2,
-      "closed_on_github": 4,
-      "remaining_days": 5.5
+      "completed": 4,
+      "closed_on_github": 5,
+      "remaining_days": 2.25
     },
     {
       "epic": 2,
       "title": "[U2] Infraestrutura local e ciclo de vida",
       "derived_state": "in_progress",
       "children": 6,
-      "completed": 1,
+      "completed": 3,
       "closed_on_github": 3,
-      "remaining_days": 3.5
+      "remaining_days": 3.0
     },
     {
       "epic": 3,
       "title": "[U3] Runtime DuckDB nos executores",
-      "derived_state": "in_progress",
+      "derived_state": "blocked",
       "children": 5,
-      "completed": 0,
+      "completed": 1,
       "closed_on_github": 1,
-      "remaining_days": 10.25
+      "remaining_days": 10.0
     },
     {
       "epic": 4,
       "title": "[U4] Offload de scan, filtro e projeção",
       "derived_state": "in_progress",
       "children": 7,
-      "completed": 0,
+      "completed": 1,
       "closed_on_github": 1,
-      "remaining_days": 14.25
+      "remaining_days": 14.0
     },
     {
       "epic": 5,

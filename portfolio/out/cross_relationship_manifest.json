@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "artifact": "cross_relationship_manifest",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T09:17:00Z",
-  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "note": "Epics are ownership boundaries, not execution boundaries.",
   "blocking_edges_between_epics": {
     "native": {
@@ -110,7 +110,7 @@
       "blocking": true,
       "native": true,
       "confidence": "high",
-      "assessment": "over_constrained"
+      "assessment": "resolved"
     },
     {
       "source": 11,

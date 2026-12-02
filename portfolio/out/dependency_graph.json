@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "artifact": "dependency_graph",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T09:17:00Z",
-  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "conventions": {
     "blocks": "source must complete before target can complete its defined scope. Inverse 'blocked_by' is derived, never stored.",
     "parent_of": "source is the ownership parent of target. Inverse 'contains' is derived.",
@@ -35,7 +35,7 @@
       "number": 3,
       "title": "[U3] Runtime DuckDB nos executores",
       "umbrella": 3,
-      "derived_state": "in_progress"
+      "derived_state": "blocked"
     },
     {
       "number": 4,
@@ -71,13 +71,13 @@
       "number": 9,
       "title": "[U1-03] Spike: hooks do Spark",
       "umbrella": 1,
-      "derived_state": "in_review"
+      "derived_state": "completed"
     },
     {
       "number": 10,
       "title": "[U1-04] Spike: export Arrow do DuckDB",
       "umbrella": 1,
-      "derived_state": "validation_pending"
+      "derived_state": "completed"
     },
     {
       "number": 11,
@@ -95,19 +95,19 @@
       "number": 13,
       "title": "[U2-02] Healthchecks, up, status e logs",
       "umbrella": 2,
-      "derived_state": "in_progress"
+      "derived_state": "validation_pending"
     },
     {
       "number": 14,
       "title": "[U2-03] doctor, setup, build e help",
       "umbrella": 2,
-      "derived_state": "in_progress"
+      "derived_state": "completed"
     },
     {
       "number": 15,
       "title": "[U2-04] down, destroy e verify-clean",
       "umbrella": 2,
-      "derived_state": "in_progress"
+      "derived_state": "completed"
     },
     {
       "number": 16,
@@ -125,7 +125,7 @@
       "number": 18,
       "title": "[U3-01] Configuração da extensão",
       "umbrella": 3,
-      "derived_state": "validation_pending"
+      "derived_state": "completed"
     },
     {
       "number": 19,
@@ -155,7 +155,7 @@
       "number": 23,
       "title": "[U4-01] Tradutor de expressões para SQL",
       "umbrella": 4,
-      "derived_state": "validation_pending"
+      "derived_state": "completed"
     },
     {
       "number": 24,
@@ -251,7 +251,7 @@
       "number": 49,
       "title": "[U1-06] main provavelmente não compila (Left/Right encobertos e dependências dos spikes)",
       "umbrella": 1,
-      "derived_state": "in_review"
+      "derived_state": "validation_pending"
     },
     {
       "number": 50,
@@ -269,7 +269,7 @@
       "number": 52,
       "title": "[U4-07] Spike: disponibilidade dos splits na decisão de substituição",
       "umbrella": 4,
-      "derived_state": "blocked"
+      "derived_state": "ready"
     }
   ],
   "edges": [
@@ -1023,10 +1023,10 @@
       "assessment": {
         "source": 10,
         "target": 21,
-        "assessment": "over_constrained",
+        "assessment": "resolved",
         "evidence_strength": "high",
         "rationale": "#10 is open only for the linux/arm64 criterion. #21 needs the amd64 spike result and ADR-0003 (both done). Keeping the edge makes #21 appear blocked on multi-arch validation.",
-        "recommendation": "DEC-04 applied: arm64 moved to #51 and comment posted on #10. Edge resolves when the owner closes #10."
+        "recommendation": "#10 closed 2026-12-02 (arm64 -> #51)."
       },
       "audited_at": "2026-12-02"
     },

@@ -210,7 +210,7 @@
       "scope_confidence": "medium",
       "research_status": "mixed",
       "external_dependency": null,
-      "rationale": "Crosses the JVM/native boundary (DuckDB JDBC -> Arrow C Data -> Spark ColumnarBatch); ADR-0003. Remaining open criterion (arm64) is a platform-support validation, not research. arm64 criterion moved to #51 (DEC-04); closure left to the owner."
+      "rationale": "Crosses the JVM/native boundary (DuckDB JDBC -> Arrow C Data -> Spark ColumnarBatch); ADR-0003. Remaining open criterion (arm64) is a platform-support validation, not research. arm64 criterion moved to #51 (DEC-04); closed 2026-12-02 after PR #47 merged."
     },
     "11": {
       "node": "atomic",

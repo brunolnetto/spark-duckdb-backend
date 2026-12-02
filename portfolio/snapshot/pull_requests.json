@@ -234,9 +234,9 @@
   {
     "number": 47,
     "title": "[U1-03/U1-04] Add executable prerequisite probe matrix",
-    "state": "OPEN",
+    "state": "MERGED",
     "isDraft": false,
-    "mergedAt": null,
+    "mergedAt": "2026-12-02T09:34:36Z",
     "createdAt": "2026-11-30T18:59:39Z",
     "headRefName": "feat/u1-03-04-probe-matrix",
     "baseRefName": "main",
@@ -260,9 +260,9 @@
   {
     "number": 48,
     "title": "[U2-02/U2-03/U2-04] Complete cluster commands and safe teardown",
-    "state": "OPEN",
-    "isDraft": true,
-    "mergedAt": null,
+    "state": "MERGED",
+    "isDraft": false,
+    "mergedAt": "2026-12-02T10:06:12Z",
     "createdAt": "2026-11-30T19:02:58Z",
     "headRefName": "feat/u2-02-04-project-lifecycle",
     "baseRefName": "main",
@@ -276,7 +276,7 @@
       "nodes": [
         {
           "commit": {
-            "oid": "9f6aef3f18fe396ce12fc7ba4c27fc8b1c4b2cf4",
+            "oid": "405124e5fb60044ea402f4d20856e35c47aa8f95",
             "statusCheckRollup": null
           }
         }

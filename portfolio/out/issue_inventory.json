@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "artifact": "issue_inventory",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T09:17:00Z",
-  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "provenance": "observed_repository_data",
   "issues": [
     {
@@ -744,11 +744,11 @@
       "number": 10,
       "title": "[U1-04] Spike: export Arrow do DuckDB",
       "url": "https://github.com/brunolnetto/spark-duckdb-backend/issues/10",
-      "github_state": "OPEN",
-      "state_reason": null,
+      "github_state": "CLOSED",
+      "state_reason": "COMPLETED",
       "created_at": "2026-11-30T13:56:29Z",
-      "closed_at": null,
-      "updated_at": "2026-12-02T09:16:26Z",
+      "closed_at": "2026-12-02T10:06:45Z",
+      "updated_at": "2026-12-02T10:06:45Z",
       "labels": [
         "difficulty:D4",
         "domain:foundation",
@@ -779,7 +779,7 @@
           43,
           47
         ],
-        "comment_count": 2
+        "comment_count": 3
       },
       "declared": {
         "umbrella": [
@@ -2469,7 +2469,7 @@
       "state_reason": null,
       "created_at": "2026-12-01T18:33:21Z",
       "closed_at": null,
-      "updated_at": "2026-12-02T09:16:30Z",
+      "updated_at": "2026-12-02T10:06:43Z",
       "labels": [
         "difficulty:D1",
         "domain:foundation",
@@ -2491,7 +2491,7 @@
         "referencing_prs": [
           47
         ],
-        "comment_count": 1
+        "comment_count": 2
       },
       "declared": {
         "umbrella": [
@@ -2513,7 +2513,8 @@
           11,
           17,
           23,
-          47
+          47,
+          48
         ]
       }
     },
@@ -2584,9 +2585,15 @@
       "state_reason": null,
       "created_at": "2026-12-02T09:14:07Z",
       "closed_at": null,
-      "updated_at": "2026-12-02T09:14:07Z",
+      "updated_at": "2026-12-02T09:17:03Z",
       "labels": [
-        "size:S"
+        "difficulty:D2",
+        "domain:foundation",
+        "external-dependency",
+        "impact:I3",
+        "size:S",
+        "type:infrastructure",
+        "type:testing"
       ],
       "size": "size:S",
       "is_umbrella": false,
@@ -2632,9 +2639,13 @@
       "state_reason": null,
       "created_at": "2026-12-02T09:14:12Z",
       "closed_at": null,
-      "updated_at": "2026-12-02T09:14:12Z",
+      "updated_at": "2026-12-02T09:17:06Z",
       "labels": [
-        "size:L"
+        "difficulty:D4",
+        "domain:offload",
+        "impact:I4",
+        "size:L",
+        "type:research"
       ],
       "size": "size:L",
       "is_umbrella": false,
@@ -2775,9 +2786,9 @@
     {
       "number": 47,
       "title": "[U1-03/U1-04] Add executable prerequisite probe matrix",
-      "state": "OPEN",
+      "state": "MERGED",
       "is_draft": false,
-      "merged_at": null,
+      "merged_at": "2026-12-02T09:34:36Z",
       "head": "feat/u1-03-04-probe-matrix",
       "closing_issues": [],
       "ci_rollup": null
@@ -2785,9 +2796,9 @@
     {
       "number": 48,
       "title": "[U2-02/U2-03/U2-04] Complete cluster commands and safe teardown",
-      "state": "OPEN",
-      "is_draft": true,
-      "merged_at": null,
+      "state": "MERGED",
+      "is_draft": false,
+      "merged_at": "2026-12-02T10:06:12Z",
       "head": "feat/u2-02-04-project-lifecycle",
       "closing_issues": [],
       "ci_rollup": null
@@ -3020,17 +3031,20 @@
     {
       "id": "O2",
       "fact": "main Makefile has no destroy, verify-clean or test-* targets; `build` only runs `compose build spark-master builder` (no sbt test/assembly).",
-      "method": "git show origin/main:Makefile"
+      "method": "git show origin/main:Makefile",
+      "superseded_by": "O11"
     },
     {
       "id": "O3",
       "fact": "main SqlExpressionTranslator.scala imports org.apache.spark.sql.catalyst.expressions._ and uses unqualified Left/Right; main build.sbt spike projects dependOn(extension) without declaring Provided Spark deps and keeps scalafmtSbtOnCompile.",
-      "method": "git show (static; not compiled)"
+      "method": "git show (static; not compiled)",
+      "superseded_by": "O11"
     },
     {
       "id": "O4",
       "fact": "reports/prerequisite-probes/ does not exist on main; it exists only on PR #47 branch.",
-      "method": "git ls-tree"
+      "method": "git ls-tree",
+      "superseded_by": "O11"
     },
     {
       "id": "O5",
@@ -3040,7 +3054,8 @@
     {
       "id": "O6",
       "fact": "docs/progress.md on main still lists #9, #10, #12, #18 validation as pending.",
-      "method": "git show origin/main:docs/progress.md"
+      "method": "git show origin/main:docs/progress.md",
+      "superseded_by": "O11"
     },
     {
       "id": "O7",
@@ -3050,7 +3065,8 @@
     {
       "id": "O8",
       "fact": "PR #47 (open, ready) and PR #48 (open, draft) both carry the #49 build fixes; neither is merged.",
-      "method": "git log origin/main..branch"
+      "method": "git log origin/main..branch",
+      "superseded_by": "O11"
     },
     {
       "id": "O9",
@@ -3061,6 +3077,21 @@
       "id": "O10",
       "fact": "2026-12-02 sync (DEC-01..08): created #51 (under #1) and #52 (under #4, blocked_by #9); added #24<-#52, #38<-#29, #34<-#27; 7 traceability comments; classification labels. Log: portfolio/sync_log/20261202T091328Z.jsonl",
       "method": "portfolio/sync_github.py --apply + verify"
+    },
+    {
+      "id": "O11",
+      "fact": "PR #47 squash-merged (1013d04) and PR #48 squash-merged (47f9436), so main now has reports/prerequisite-probes/, destroy/verify-clean, build=sbt test+assembly, the Left/Right and spike-dependency fixes, and an updated progress.md. main tree c062811 == locally validated tree 405124e: Docker builder `sbt test extension/assembly` compiled all 3 projects, 18 tests / 3 suites / 0 failures, assembly JAR produced; isolated project destroyed and verify-clean passed.",
+      "method": "gh pr merge --squash; git rev-parse ^{tree}; make build in worktree (COMPOSE_PROJECT_NAME=spark-duckdb-backend-merge-validation)"
+    },
+    {
+      "id": "O12",
+      "fact": "scalafmtOnCompile rewrites DuckDBConfig.scala, SqlExpr.scala and DuckDBArrowExportProbe.scala on compile; main is not scalafmt-clean, so every build leaves local diffs.",
+      "method": "git status after make build"
+    },
+    {
+      "id": "O13",
+      "fact": "No CI still exists on main (O1 unchanged).",
+      "method": "git ls-tree origin/main"
     }
   ]
 }

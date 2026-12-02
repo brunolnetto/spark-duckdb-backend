@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "artifact": "sync_plan",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T09:17:00Z",
-  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "mode": "dry-run",
   "github_mutations_performed": false,
   "policy": {
@@ -35,30 +35,6 @@
     "split-spike": 52
   },
   "executable_actions": [
-    {
-      "kind": "add_labels",
-      "decision": "DEC-01",
-      "issue": 51,
-      "labels": [
-        "difficulty:D2",
-        "domain:foundation",
-        "external-dependency",
-        "impact:I3",
-        "type:infrastructure",
-        "type:testing"
-      ]
-    },
-    {
-      "kind": "add_labels",
-      "decision": "DEC-01",
-      "issue": 52,
-      "labels": [
-        "difficulty:D4",
-        "domain:offload",
-        "impact:I4",
-        "type:research"
-      ]
-    },
     {
       "decision": "DEC-04",
       "kind": "create_issue",
@@ -156,35 +132,14 @@
     }
   ],
   "labels_to_create": [],
-  "label_additions": [
-    {
-      "issue": 51,
-      "add": [
-        "difficulty:D2",
-        "domain:foundation",
-        "external-dependency",
-        "impact:I3",
-        "type:infrastructure",
-        "type:testing"
-      ]
-    },
-    {
-      "issue": 52,
-      "add": [
-        "difficulty:D4",
-        "domain:offload",
-        "impact:I4",
-        "type:research"
-      ]
-    }
-  ],
+  "label_additions": [],
   "dependency_additions": [],
   "conflicts": [],
   "ambiguous": [
     {
       "edge": "#10 blocks #21",
-      "assessment": "over_constrained",
-      "recommendation": "DEC-04 applied: arm64 moved to #51 and comment posted on #10. Edge resolves when the owner closes #10."
+      "assessment": "resolved",
+      "recommendation": "#10 closed 2026-12-02 (arm64 -> #51)."
     },
     {
       "edge": "#13 blocks #19",

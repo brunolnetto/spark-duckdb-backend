@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "artifact": "execution_readiness",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T09:17:00Z",
-  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "states": [
     "blocked",
     "ready",
@@ -28,17 +28,20 @@
     {
       "id": "O2",
       "fact": "main Makefile has no destroy, verify-clean or test-* targets; `build` only runs `compose build spark-master builder` (no sbt test/assembly).",
-      "method": "git show origin/main:Makefile"
+      "method": "git show origin/main:Makefile",
+      "superseded_by": "O11"
     },
     {
       "id": "O3",
       "fact": "main SqlExpressionTranslator.scala imports org.apache.spark.sql.catalyst.expressions._ and uses unqualified Left/Right; main build.sbt spike projects dependOn(extension) without declaring Provided Spark deps and keeps scalafmtSbtOnCompile.",
-      "method": "git show (static; not compiled)"
+      "method": "git show (static; not compiled)",
+      "superseded_by": "O11"
     },
     {
       "id": "O4",
       "fact": "reports/prerequisite-probes/ does not exist on main; it exists only on PR #47 branch.",
-      "method": "git ls-tree"
+      "method": "git ls-tree",
+      "superseded_by": "O11"
     },
     {
       "id": "O5",
@@ -48,7 +51,8 @@
     {
       "id": "O6",
       "fact": "docs/progress.md on main still lists #9, #10, #12, #18 validation as pending.",
-      "method": "git show origin/main:docs/progress.md"
+      "method": "git show origin/main:docs/progress.md",
+      "superseded_by": "O11"
     },
     {
       "id": "O7",
@@ -58,7 +62,8 @@
     {
       "id": "O8",
       "fact": "PR #47 (open, ready) and PR #48 (open, draft) both carry the #49 build fixes; neither is merged.",
-      "method": "git log origin/main..branch"
+      "method": "git log origin/main..branch",
+      "superseded_by": "O11"
     },
     {
       "id": "O9",
@@ -69,6 +74,21 @@
       "id": "O10",
       "fact": "2026-12-02 sync (DEC-01..08): created #51 (under #1) and #52 (under #4, blocked_by #9); added #24<-#52, #38<-#29, #34<-#27; 7 traceability comments; classification labels. Log: portfolio/sync_log/20261202T091328Z.jsonl",
       "method": "portfolio/sync_github.py --apply + verify"
+    },
+    {
+      "id": "O11",
+      "fact": "PR #47 squash-merged (1013d04) and PR #48 squash-merged (47f9436), so main now has reports/prerequisite-probes/, destroy/verify-clean, build=sbt test+assembly, the Left/Right and spike-dependency fixes, and an updated progress.md. main tree c062811 == locally validated tree 405124e: Docker builder `sbt test extension/assembly` compiled all 3 projects, 18 tests / 3 suites / 0 failures, assembly JAR produced; isolated project destroyed and verify-clean passed.",
+      "method": "gh pr merge --squash; git rev-parse ^{tree}; make build in worktree (COMPOSE_PROJECT_NAME=spark-duckdb-backend-merge-validation)"
+    },
+    {
+      "id": "O12",
+      "fact": "scalafmtOnCompile rewrites DuckDBConfig.scala, SqlExpr.scala and DuckDBArrowExportProbe.scala on compile; main is not scalafmt-clean, so every build leaves local diffs.",
+      "method": "git status after make build"
+    },
+    {
+      "id": "O13",
+      "fact": "No CI still exists on main (O1 unchanged).",
+      "method": "git ls-tree origin/main"
     }
   ],
   "issues": [
@@ -81,7 +101,7 @@
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "aggregate of children: ready=1, in_review=2, validation_pending=2, completed=2"
+        "aggregate of children: ready=1, validation_pending=2, completed=4"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -95,7 +115,7 @@
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "aggregate of children: blocked=2, in_progress=3, completed=1"
+        "aggregate of children: blocked=2, validation_pending=1, completed=3"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -104,12 +124,12 @@
       "number": 3,
       "title": "[U3] Runtime DuckDB nos executores",
       "github_state": "OPEN",
-      "derived_state": "in_progress",
+      "derived_state": "blocked",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "aggregate of children: blocked=4, validation_pending=1"
+        "aggregate of children: blocked=4, completed=1"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -123,7 +143,7 @@
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "aggregate of children: blocked=6, validation_pending=1"
+        "aggregate of children: blocked=5, ready=1, completed=1"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -195,36 +215,34 @@
       "number": 9,
       "title": "[U1-03] Spike: hooks do Spark",
       "github_state": "CLOSED",
-      "derived_state": "in_review",
-      "consistent_with_github": false,
+      "derived_state": "completed",
+      "consistent_with_github": true,
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "closed on GitHub but deliverable/evidence only on unmerged PR(s) [47]",
-        "Closed while its execution evidence is unmerged.",
-        "Split availability at planning time: not proven (explicitly recorded)."
+        "closed; evidence on default branch",
+        "Split availability at planning time not proven; tracked in #52.",
+        "ADRs 0001/0002 still Proposed."
       ],
       "evidence": [
-        "Probe merged in PR #42",
-        "Runner and runtime evidence only on open PR #47 (O4)",
-        "ADRs still Proposed (O5)"
+        "Probe (PR #42) and runner + runtime evidence (PR #47, 1013d04) on main"
       ],
       "provenance": "derived"
     },
     {
       "number": 10,
       "title": "[U1-04] Spike: export Arrow do DuckDB",
-      "github_state": "OPEN",
-      "derived_state": "validation_pending",
+      "github_state": "CLOSED",
+      "derived_state": "completed",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "remaining: Owner closure: arm64 criterion moved to #51 (DEC-04); evidence on PR #47 must merge"
+        "closed; evidence on default branch"
       ],
       "evidence": [
-        "Adapter merged in PR #43",
-        "amd64 run evidence on PR #47"
+        "amd64 evidence on main (1013d04)",
+        "Closed 2026-12-02; arm64 moved to #51"
       ],
       "provenance": "derived"
     },
@@ -238,12 +256,10 @@
       "blocked_by_github_view": [],
       "reasons": [
         "closed; verification=integrated_unverified",
-        "main probably does not compile (O3, #49).",
-        "'Lint configured' unevidenced (O7).",
-        "Acceptance checkboxes unchecked."
+        "'Lint configured' still unevidenced (O7); lint now assigned to #17 (DEC-08)."
       ],
       "evidence": [
-        "PR #41 merged"
+        "sbt test + assembly pass on main tree c062811 (O11)"
       ],
       "provenance": "derived"
     },
@@ -271,16 +287,16 @@
       "number": 13,
       "title": "[U2-02] Healthchecks, up, status e logs",
       "github_state": "OPEN",
-      "derived_state": "in_progress",
+      "derived_state": "validation_pending",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "draft PR(s) [48]; remaining: Real-Docker partial-cluster, timeout and restart validation"
+        "remaining: Real-Docker partial-cluster, timeout and restart validation"
       ],
       "evidence": [
-        "Basic targets merged in PR #44",
-        "Hardening on draft PR #48"
+        "Hardening merged (47f9436)",
+        "Happy path observed 2026-11-30"
       ],
       "provenance": "derived"
     },
@@ -288,18 +304,19 @@
       "number": 14,
       "title": "[U2-03] doctor, setup, build e help",
       "github_state": "CLOSED",
-      "derived_state": "in_progress",
-      "consistent_with_github": false,
+      "derived_state": "completed",
+      "consistent_with_github": true,
       "blocked_by_evidence_view": [
         11
       ],
       "blocked_by_github_view": [],
       "reasons": [
-        "closed on GitHub but deliverable/evidence only on unmerged PR(s) [48]",
-        "Closed while 'build runs sbt test + assembly' exists only on draft PR #48 (O2)."
+        "closed; evidence on default branch"
       ],
       "evidence": [
-        "Validated 2026-12-02 on PR #48 worktree (sbt test 18/18, assembly, setup idempotency)"
+        "Merged in 47f9436",
+        "Setup idempotency + builder validation 2026-12-02 (issue body)",
+        "make build on main tree c062811 (O11)"
       ],
       "provenance": "derived"
     },
@@ -307,16 +324,17 @@
       "number": 15,
       "title": "[U2-04] down, destroy e verify-clean",
       "github_state": "CLOSED",
-      "derived_state": "in_progress",
-      "consistent_with_github": false,
+      "derived_state": "completed",
+      "consistent_with_github": true,
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "closed on GitHub but deliverable/evidence only on unmerged PR(s) [48]",
-        "Closed while destroy/verify-clean do not exist on main (O2)."
+        "closed; evidence on default branch"
       ],
       "evidence": [
-        "Validated 2026-12-02 on PR #48 (isolated projects, foreign sentinel survived)"
+        "destroy/verify-clean merged in 47f9436",
+        "Isolated/partial/foreign-resource validation 2026-12-02 (issue body)",
+        "destroy + verify-clean after O11 build"
       ],
       "provenance": "derived"
     },
@@ -327,19 +345,16 @@
       "derived_state": "blocked",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [
-        13,
-        14,
-        15
+        13
       ],
       "blocked_by_github_view": [
         13
       ],
       "reasons": [
-        "unresolved predecessors: #13(in_progress), #14(in_progress), #15(in_progress)",
-        "activity detected on PR(s) [48]"
+        "unresolved predecessors: #13(validation_pending)"
       ],
       "evidence": [
-        "Regression scripts (test-project-cleanup.sh, test-readiness) on draft PR #48; no `make test-infra`"
+        "Regression scripts from PR #48 now on main; no `make test-infra` yet"
       ],
       "provenance": "derived"
     },
@@ -350,14 +365,13 @@
       "derived_state": "blocked",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [
-        13,
-        15
+        13
       ],
       "blocked_by_github_view": [
         13
       ],
       "reasons": [
-        "unresolved predecessors: #13(in_progress), #15(in_progress)"
+        "unresolved predecessors: #13(validation_pending)"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -366,19 +380,17 @@
       "number": 18,
       "title": "[U3-01] Configuração da extensão",
       "github_state": "CLOSED",
-      "derived_state": "validation_pending",
-      "consistent_with_github": false,
+      "derived_state": "completed",
+      "consistent_with_github": true,
       "blocked_by_evidence_view": [
         11
       ],
       "blocked_by_github_view": [],
       "reasons": [
-        "closed; verification=integrated_unverified",
-        "Tests not run on main's exact commit; main probably does not compile (O3)."
+        "closed; evidence on default branch"
       ],
       "evidence": [
-        "PR #45 merged",
-        "18/18 tests on PR #48 builder"
+        "DuckDBConfigSpec passes on main tree c062811 (O11)"
       ],
       "provenance": "derived"
     },
@@ -389,15 +401,13 @@
       "derived_state": "blocked",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [
-        9,
-        13,
-        18
+        13
       ],
       "blocked_by_github_view": [
         13
       ],
       "reasons": [
-        "unresolved predecessors: #9(in_review), #13(in_progress), #18(validation_pending)"
+        "unresolved predecessors: #13(validation_pending)"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -427,15 +437,13 @@
       "derived_state": "blocked",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [
-        10,
         19
       ],
       "blocked_by_github_view": [
-        10,
         19
       ],
       "reasons": [
-        "unresolved predecessors: #10(validation_pending), #19(blocked)"
+        "unresolved predecessors: #19(blocked)"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -462,19 +470,17 @@
       "number": 23,
       "title": "[U4-01] Tradutor de expressões para SQL",
       "github_state": "CLOSED",
-      "derived_state": "validation_pending",
-      "consistent_with_github": false,
+      "derived_state": "completed",
+      "consistent_with_github": true,
       "blocked_by_evidence_view": [
         11
       ],
       "blocked_by_github_view": [],
       "reasons": [
-        "closed; verification=integrated_unverified",
-        "The Left/Right shadowing (O3) is in this issue's file on main."
+        "closed; evidence on default branch"
       ],
       "evidence": [
-        "PR #46 merged",
-        "18/18 tests on PR #48 builder"
+        "SqlExpressionTranslatorSpec passes on main tree c062811 (O11)"
       ],
       "provenance": "derived"
     },
@@ -485,15 +491,13 @@
       "derived_state": "blocked",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [
-        9,
-        18,
         52
       ],
       "blocked_by_github_view": [
         52
       ],
       "reasons": [
-        "unresolved predecessors: #9(in_review), #18(validation_pending), #52(blocked)"
+        "unresolved predecessors: #52(ready)"
       ],
       "evidence": [
         "Research gate split out to #52 (DEC-05)"
@@ -509,7 +513,6 @@
       "blocked_by_evidence_view": [
         21,
         22,
-        23,
         24
       ],
       "blocked_by_github_view": [
@@ -518,7 +521,7 @@
         24
       ],
       "reasons": [
-        "unresolved predecessors: #21(blocked), #22(blocked), #23(validation_pending), #24(blocked)"
+        "unresolved predecessors: #21(blocked), #22(blocked), #24(blocked)"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -572,7 +575,7 @@
         13
       ],
       "reasons": [
-        "unresolved predecessors: #13(in_progress)"
+        "unresolved predecessors: #13(validation_pending)"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -584,7 +587,6 @@
       "derived_state": "blocked",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [
-        14,
         26,
         28
       ],
@@ -593,7 +595,7 @@
         28
       ],
       "reasons": [
-        "unresolved predecessors: #14(in_progress), #26(blocked), #28(blocked)"
+        "unresolved predecessors: #26(blocked), #28(blocked)"
       ],
       "evidence": [],
       "provenance": "derived"
@@ -788,15 +790,15 @@
       "number": 49,
       "title": "[U1-06] main provavelmente não compila (Left/Right encobertos e dependências dos spikes)",
       "github_state": "OPEN",
-      "derived_state": "in_review",
+      "derived_state": "validation_pending",
       "consistent_with_github": true,
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "open PR(s) [47]"
+        "remaining: CI coverage (#17)"
       ],
       "evidence": [
-        "Fixes on PR #47 (ready) and PR #48 (draft) (O8)"
+        "Fixes on main; sbt test + assembly pass on integrated main (O11); evidence comment 2026-12-02"
       ],
       "provenance": "derived"
     },
@@ -809,10 +811,11 @@
       "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "remaining: Volume ownership + persistence after down/up; progress.md coherence after PR #47/#48 merge"
+        "remaining: Volume ownership + persistence after down/up; Owner confirmation that progress.md is coherent"
       ],
       "evidence": [
-        "3/5 criteria checked by owner reconciliation"
+        "3/5 criteria checked",
+        "progress.md updated in PR #48 merge (405124e) to reflect recorded validation"
       ],
       "provenance": "derived"
     },
@@ -834,14 +837,12 @@
       "number": 52,
       "title": "[U4-07] Spike: disponibilidade dos splits na decisão de substituição",
       "github_state": "OPEN",
-      "derived_state": "blocked",
+      "derived_state": "ready",
       "consistent_with_github": true,
-      "blocked_by_evidence_view": [
-        9
-      ],
+      "blocked_by_evidence_view": [],
       "blocked_by_github_view": [],
       "reasons": [
-        "unresolved predecessors: #9(in_review)"
+        "all predecessors completed; acceptance criteria present in body"
       ],
       "evidence": [],
       "provenance": "derived"

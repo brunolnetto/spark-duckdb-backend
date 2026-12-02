@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "artifact": "validation_report",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T09:17:00Z",
-  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "summary": {
     "checks": 18,
     "failed": 7,
@@ -46,6 +46,13 @@
       "status": "fail",
       "title": "Umbrella checklists mirror child state and titles",
       "details": [
+        {
+          "issue": 1,
+          "kind": "checklist_checkbox_drift",
+          "child": 10,
+          "checked": false,
+          "child_state": "CLOSED"
+        },
         {
           "issue": 1,
           "kind": "checklist_title_drift",
@@ -133,52 +140,12 @@
           "blocker_state": "validation_pending"
         },
         {
-          "edge": "#14 blocks #16",
-          "blocker_state": "in_progress"
-        },
-        {
-          "edge": "#15 blocks #16",
-          "blocker_state": "in_progress"
-        },
-        {
-          "edge": "#15 blocks #17",
-          "blocker_state": "in_progress"
-        },
-        {
           "edge": "#11 blocks #18",
-          "blocker_state": "validation_pending"
-        },
-        {
-          "edge": "#9 blocks #19",
-          "blocker_state": "in_review"
-        },
-        {
-          "edge": "#18 blocks #19",
           "blocker_state": "validation_pending"
         },
         {
           "edge": "#11 blocks #23",
           "blocker_state": "validation_pending"
-        },
-        {
-          "edge": "#9 blocks #24",
-          "blocker_state": "in_review"
-        },
-        {
-          "edge": "#18 blocks #24",
-          "blocker_state": "validation_pending"
-        },
-        {
-          "edge": "#23 blocks #25",
-          "blocker_state": "validation_pending"
-        },
-        {
-          "edge": "#14 blocks #29",
-          "blocker_state": "in_progress"
-        },
-        {
-          "edge": "#9 blocks #52",
-          "blocker_state": "in_review"
         }
       ]
     },
@@ -189,32 +156,7 @@
       "title": "No closed issue lacks verified completion",
       "details": [
         {
-          "issue": 9,
-          "github": "CLOSED",
-          "derived": "in_review"
-        },
-        {
           "issue": 11,
-          "github": "CLOSED",
-          "derived": "validation_pending"
-        },
-        {
-          "issue": 14,
-          "github": "CLOSED",
-          "derived": "in_progress"
-        },
-        {
-          "issue": 15,
-          "github": "CLOSED",
-          "derived": "in_progress"
-        },
-        {
-          "issue": 18,
-          "github": "CLOSED",
-          "derived": "validation_pending"
-        },
-        {
-          "issue": 23,
           "github": "CLOSED",
           "derived": "validation_pending"
         }
@@ -228,6 +170,7 @@
       "details": [
         "#7 (2 unchecked)",
         "#8 (2 unchecked)",
+        "#10 (1 unchecked)",
         "#11 (3 unchecked)"
       ]
     },

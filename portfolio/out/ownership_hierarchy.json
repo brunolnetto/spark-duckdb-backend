@@ -2,8 +2,8 @@
   "schema_version": "1.0.0",
   "artifact": "ownership_hierarchy",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T09:17:00Z",
-  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "levels": [
     "portfolio",
     "epic(umbrella)",
@@ -41,7 +41,7 @@
         {
           "number": 10,
           "title": "[U1-04] Spike: export Arrow do DuckDB",
-          "github_state": "OPEN"
+          "github_state": "CLOSED"
         },
         {
           "number": 11,
@@ -257,6 +257,13 @@
     }
   ],
   "findings": [
+    {
+      "issue": 1,
+      "kind": "checklist_checkbox_drift",
+      "child": 10,
+      "checked": false,
+      "child_state": "CLOSED"
+    },
     {
       "issue": 1,
       "kind": "checklist_title_drift",
