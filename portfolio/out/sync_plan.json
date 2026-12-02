@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "artifact": "sync_plan",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "snapshot_captured_at": "2026-12-02T14:37:37Z",
   "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "mode": "dry-run",
   "github_mutations_performed": false,
@@ -82,20 +82,6 @@
       "blocker": 27
     },
     {
-      "decision": "DEC-02",
-      "kind": "add_comment",
-      "issue": 14,
-      "key": "dec-02-14",
-      "body": "**Rastreabilidade (auditoria de portfólio, DEC-02).** Esta issue permanece fechada, mas o entregável validado em 2026-12-02 (build com `sbt test` e `extension/assembly`, garantias de `.env`) existe somente no PR #48, ainda em draft. No `main` (876a403), `make build` apenas constrói as imagens. Até o merge do PR #48, o estado derivado no modelo de portfólio é `in_progress`."
-    },
-    {
-      "decision": "DEC-02",
-      "kind": "add_comment",
-      "issue": 15,
-      "key": "dec-02-15",
-      "body": "**Rastreabilidade (auditoria de portfólio, DEC-02).** Esta issue permanece fechada, mas `destroy` e `verify-clean` existem somente no PR #48, ainda em draft; o `Makefile` do `main` (876a403) não possui esses alvos. Até o merge do PR #48, o estado derivado no modelo de portfólio é `in_progress`."
-    },
-    {
       "decision": "DEC-04",
       "kind": "add_comment",
       "issue": 10,
@@ -129,6 +115,20 @@
       "issue": 37,
       "key": "dec-08-37",
       "body": "**Escopo sem dono atribuído a esta issue (auditoria de portfólio, DEC-08).** A seção 13 lista o ADR \"SQL versus Substrait\", que não pertence a nenhuma outra issue. Incluí-lo na consolidação de ADRs."
+    },
+    {
+      "decision": "DEC-02",
+      "kind": "add_comment",
+      "issue": 14,
+      "key": "dec-02-14-merged",
+      "body": "**Atualização (auditoria de portfólio, DEC-02).** O PR #48 foi integrado ao `main` (`47f9436`, squash) em 2026-12-02. A árvore do `main` é idêntica à validada localmente no builder Docker (`sbt test`: 18 testes, 0 falhas; `extension/assembly` gerado). O comentário anterior, que dizia que o entregável existia somente no PR #48, está superado; o estado derivado agora é `completed`."
+    },
+    {
+      "decision": "DEC-02",
+      "kind": "add_comment",
+      "issue": 15,
+      "key": "dec-02-15-merged",
+      "body": "**Atualização (auditoria de portfólio, DEC-02).** O PR #48 foi integrado ao `main` (`47f9436`, squash) em 2026-12-02: `destroy` e `verify-clean` agora existem no `main` e foram executados após a validação do build, sem recursos remanescentes do projeto isolado. O comentário anterior, que dizia que esses alvos existiam somente no PR #48, está superado; o estado derivado agora é `completed`."
     }
   ],
   "labels_to_create": [],

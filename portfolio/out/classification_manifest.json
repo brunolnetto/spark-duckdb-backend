@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "artifact": "classification_manifest",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "snapshot_captured_at": "2026-12-02T14:37:37Z",
   "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "scales": {
     "difficulty": {

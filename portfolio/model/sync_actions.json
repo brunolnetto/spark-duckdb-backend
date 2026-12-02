@@ -1,51 +1,121 @@
 {
   "schema_version": "1.0.0",
-  "description": "Structural GitHub actions, each gated by a decision in decisions.json. build_portfolio.py copies the approved ones into out/sync_plan.json#executable_actions. Issue refs are integers or 'new:<key>' for issues created by a create_issue action.",
+  "description": "Structural GitHub actions, each gated by a decision in decisions.json. build_portfolio.py copies the approved ones into out/sync_plan.json#executable_actions. Issue refs are integers or 'new:<key>' for issues created by a create_issue action. Actions with 'superseded_by' are historical and never executed.",
   "actions": [
     {
-      "decision": "DEC-04", "kind": "create_issue", "key": "multiarch",
+      "decision": "DEC-04",
+      "kind": "create_issue",
+      "key": "multiarch",
       "title": "[U1-07] Validação multiarquitetura (linux/arm64)",
-      "parent": 1, "blocked_by": [], "labels": ["size:S"],
+      "parent": 1,
+      "blocked_by": [],
+      "labels": [
+        "size:S"
+      ],
       "checklist_line": "(S) Validação multiarquitetura (linux/arm64)",
       "body": "**Tamanho:** S (até 1 dia)\n**Umbrella:** #1\n**Bloqueada por:** nada\n**Especificação:** long-term-prompt.md, seção 3; docs/progress.md\n**Relacionadas:** #10, #12\n\n**Objetivo:** Repetir em linux/arm64 as validações já feitas em linux/amd64 antes de declarar suporte multiplataforma.\n\n**Critérios de aceite**\n- [ ] Probe Arrow de #10 executado em linux/arm64 com Spark 4.1.4 / Arrow Java 18.3.0 / DuckDB JDBC 2.0.1.0, com saída registrada (inclusive allocator antes/depois do close)\n- [ ] Imagens e cluster Compose de #12 construídos e iniciados em linux/arm64, com workers `ALIVE`\n- [ ] Qualquer incompatibilidade binária/ABI observada investigada; não presumir compatibilidade\n- [ ] Matriz de suporte da documentação lista somente arquiteturas efetivamente validadas\n\n**Origem:** critério linux/arm64 movido de #10 para que o spike amd64 possa ser concluído sem bloquear #21 (decisão DEC-04 da auditoria de portfólio em `portfolio/`).\n\n**Sempre:** Não declarar suporte multiplataforma sem execução real. Comandos realmente executados.\n"
     },
     {
-      "decision": "DEC-05", "kind": "create_issue", "key": "split-spike",
+      "decision": "DEC-05",
+      "kind": "create_issue",
+      "key": "split-spike",
       "title": "[U4-07] Spike: disponibilidade dos splits na decisão de substituição",
-      "parent": 4, "blocked_by": [9], "labels": ["size:L"],
+      "parent": 4,
+      "blocked_by": [
+        9
+      ],
+      "labels": [
+        "size:L"
+      ],
       "checklist_line": "(L) Spike: disponibilidade dos splits na decisão de substituição",
       "body": "**Tamanho:** L (2 a 4 dias)\n**Umbrella:** #4\n**Bloqueada por:** #9\n**Especificação:** long-term-prompt.md, seção 8.4; docs/adr/0002-file-split-eligibility.md\n**Relacionadas:** #9, #24, #47\n\n**Objetivo:** Determinar, com evidência, se os splits finais são conhecidos de forma segura no momento em que a `ColumnarRule` decide a substituição, com AQE e DPP, sem materializar `inputRDD` antecipadamente.\n\n**Critérios de aceite**\n- [ ] Experimento que observe os splits no momento da decisão de substituição, com AQE e DPP ligados e desligados\n- [ ] ADR 0002 atualizado com a conclusão\n- [ ] Se não for possível garantir os splits finais, fallback do scan inteiro ou estratégia alternativa registrada\n\n**Origem:** risco registrado no comentário de 2026-12-01 em #24, separado como pesquisa própria (decisão DEC-05 da auditoria de portfólio). #24 passa a depender desta issue.\n\n**Sempre:** Não registrar observação pós-ação como prova de disponibilidade segura dos splits no planejamento. Resultado negativo, medido e explicado, é conclusão válida.\n"
     },
-    {"decision": "DEC-05", "kind": "add_dependency", "target": 24, "blocker": "new:split-spike"},
-    {"decision": "EDGE-R01", "kind": "add_dependency", "target": 38, "blocker": 29},
-    {"decision": "EDGE-R02", "kind": "add_dependency", "target": 34, "blocker": 27},
     {
-      "decision": "DEC-02", "kind": "add_comment", "issue": 14, "key": "dec-02-14",
-      "body": "**Rastreabilidade (auditoria de portfólio, DEC-02).** Esta issue permanece fechada, mas o entregável validado em 2026-12-02 (build com `sbt test` e `extension/assembly`, garantias de `.env`) existe somente no PR #48, ainda em draft. No `main` (876a403), `make build` apenas constrói as imagens. Até o merge do PR #48, o estado derivado no modelo de portfólio é `in_progress`."
+      "decision": "DEC-05",
+      "kind": "add_dependency",
+      "target": 24,
+      "blocker": "new:split-spike"
     },
     {
-      "decision": "DEC-02", "kind": "add_comment", "issue": 15, "key": "dec-02-15",
-      "body": "**Rastreabilidade (auditoria de portfólio, DEC-02).** Esta issue permanece fechada, mas `destroy` e `verify-clean` existem somente no PR #48, ainda em draft; o `Makefile` do `main` (876a403) não possui esses alvos. Até o merge do PR #48, o estado derivado no modelo de portfólio é `in_progress`."
+      "decision": "EDGE-R01",
+      "kind": "add_dependency",
+      "target": 38,
+      "blocker": 29
     },
     {
-      "decision": "DEC-04", "kind": "add_comment", "issue": 10, "key": "dec-04-10",
+      "decision": "EDGE-R02",
+      "kind": "add_dependency",
+      "target": 34,
+      "blocker": 27
+    },
+    {
+      "decision": "DEC-02",
+      "kind": "add_comment",
+      "issue": 14,
+      "key": "dec-02-14",
+      "body": "**Rastreabilidade (auditoria de portfólio, DEC-02).** Esta issue permanece fechada, mas o entregável validado em 2026-12-02 (build com `sbt test` e `extension/assembly`, garantias de `.env`) existe somente no PR #48, ainda em draft. No `main` (876a403), `make build` apenas constrói as imagens. Até o merge do PR #48, o estado derivado no modelo de portfólio é `in_progress`.",
+      "superseded_by": "dec-02-14-merged",
+      "applied_at": "2026-12-02",
+      "note": "Posted while PR #48 was a draft; text is historical. Superseded actions are never executed."
+    },
+    {
+      "decision": "DEC-02",
+      "kind": "add_comment",
+      "issue": 15,
+      "key": "dec-02-15",
+      "body": "**Rastreabilidade (auditoria de portfólio, DEC-02).** Esta issue permanece fechada, mas `destroy` e `verify-clean` existem somente no PR #48, ainda em draft; o `Makefile` do `main` (876a403) não possui esses alvos. Até o merge do PR #48, o estado derivado no modelo de portfólio é `in_progress`.",
+      "superseded_by": "dec-02-15-merged",
+      "applied_at": "2026-12-02",
+      "note": "Posted while PR #48 was a draft; text is historical. Superseded actions are never executed."
+    },
+    {
+      "decision": "DEC-04",
+      "kind": "add_comment",
+      "issue": 10,
+      "key": "dec-04-10",
       "body": "**Critério linux/arm64 movido para new:multiarch (auditoria de portfólio, DEC-04).** Os demais critérios estão concluídos para linux/amd64. Como #21 depende desta issue, manter #10 aberta apenas por arm64 bloqueia o iterador Arrow sem necessidade técnica. Recomendação ao mantenedor: marcar o critério arm64 como movido e fechar esta issue após o merge do PR #47. Nenhuma alteração de estado foi feita automaticamente."
     },
     {
-      "decision": "DEC-05", "kind": "add_comment", "issue": 24, "key": "dec-05-24",
+      "decision": "DEC-05",
+      "kind": "add_comment",
+      "issue": 24,
+      "key": "dec-05-24",
       "body": "**Pesquisa separada em new:split-spike (auditoria de portfólio, DEC-05).** Os três itens do comentário de 2026-12-01 (experimento no momento da decisão, ADR 0002, fallback/estratégia alternativa) agora são os critérios de new:split-spike, e esta issue foi marcada como bloqueada por ela. O escopo desta issue fica restrito à implementação da elegibilidade conforme a conclusão do spike."
     },
     {
-      "decision": "DEC-06", "kind": "add_comment", "issue": 49, "key": "dec-06-49",
+      "decision": "DEC-06",
+      "kind": "add_comment",
+      "issue": 49,
+      "key": "dec-06-49",
       "body": "**Nota de dependência (auditoria de portfólio, DEC-06).** O critério \"CI (#17) cobrindo compilação e testes\" é tratado como validação, não como bloqueio nativo: a CI de #17 não pode ficar verde enquanto o `main` não compilar, então modelar #17 como bloqueador desta issue criaria um ciclo (#17 ↔ #49). A cobertura em CI continua rastreada em #17."
     },
     {
-      "decision": "DEC-08", "kind": "add_comment", "issue": 17, "key": "dec-08-17",
+      "decision": "DEC-08",
+      "kind": "add_comment",
+      "issue": 17,
+      "key": "dec-08-17",
       "body": "**Escopo sem dono atribuído a esta issue (auditoria de portfólio, DEC-08).**\n- Lint: a seção 12 exige formatação **e** lint; hoje só `sbt-scalafmt` está configurado (critério de #11 sem evidência).\n- Job Spark puro da fase 1 (seção 9): coberto pelo smoke test do cluster desta issue.\n- Compilação e testes do `main` (critério de #49)."
     },
     {
-      "decision": "DEC-08", "kind": "add_comment", "issue": 37, "key": "dec-08-37",
+      "decision": "DEC-08",
+      "kind": "add_comment",
+      "issue": 37,
+      "key": "dec-08-37",
       "body": "**Escopo sem dono atribuído a esta issue (auditoria de portfólio, DEC-08).** A seção 13 lista o ADR \"SQL versus Substrait\", que não pertence a nenhuma outra issue. Incluí-lo na consolidação de ADRs."
+    },
+    {
+      "decision": "DEC-02",
+      "kind": "add_comment",
+      "issue": 14,
+      "key": "dec-02-14-merged",
+      "body": "**Atualização (auditoria de portfólio, DEC-02).** O PR #48 foi integrado ao `main` (`47f9436`, squash) em 2026-12-02. A árvore do `main` é idêntica à validada localmente no builder Docker (`sbt test`: 18 testes, 0 falhas; `extension/assembly` gerado). O comentário anterior, que dizia que o entregável existia somente no PR #48, está superado; o estado derivado agora é `completed`."
+    },
+    {
+      "decision": "DEC-02",
+      "kind": "add_comment",
+      "issue": 15,
+      "key": "dec-02-15-merged",
+      "body": "**Atualização (auditoria de portfólio, DEC-02).** O PR #48 foi integrado ao `main` (`47f9436`, squash) em 2026-12-02: `destroy` e `verify-clean` agora existem no `main` e foram executados após a validação do build, sem recursos remanescentes do projeto isolado. O comentário anterior, que dizia que esses alvos existiam somente no PR #48, está superado; o estado derivado agora é `completed`."
     }
   ]
 }

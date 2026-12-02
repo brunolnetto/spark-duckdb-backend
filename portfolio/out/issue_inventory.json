@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "artifact": "issue_inventory",
   "repo": "brunolnetto/spark-duckdb-backend",
-  "snapshot_captured_at": "2026-12-02T10:07:27Z",
+  "snapshot_captured_at": "2026-12-02T14:37:37Z",
   "default_branch_head": "47f94365217c66606567e64da102e154256d427b",
   "provenance": "observed_repository_data",
   "issues": [
@@ -777,7 +777,8 @@
           39,
           41,
           43,
-          47
+          47,
+          53
         ],
         "comment_count": 3
       },
@@ -1009,7 +1010,7 @@
       "state_reason": "COMPLETED",
       "created_at": "2026-11-30T13:56:37Z",
       "closed_at": "2026-12-02T02:32:34Z",
-      "updated_at": "2026-12-02T09:16:23Z",
+      "updated_at": "2026-12-02T14:37:23Z",
       "labels": [
         "difficulty:D2",
         "domain:infrastructure",
@@ -1036,7 +1037,7 @@
         "referencing_prs": [
           48
         ],
-        "comment_count": 1
+        "comment_count": 2
       },
       "declared": {
         "umbrella": [
@@ -1070,7 +1071,7 @@
       "state_reason": "COMPLETED",
       "created_at": "2026-11-30T13:56:39Z",
       "closed_at": "2026-12-02T01:48:02Z",
-      "updated_at": "2026-12-02T09:16:25Z",
+      "updated_at": "2026-12-02T14:37:26Z",
       "labels": [
         "difficulty:D2",
         "domain:infrastructure",
@@ -1096,7 +1097,7 @@
         "referencing_prs": [
           48
         ],
-        "comment_count": 1
+        "comment_count": 2
       },
       "declared": {
         "umbrella": [
@@ -1624,7 +1625,9 @@
           25
         ],
         "closed_by_prs": [],
-        "referencing_prs": [],
+        "referencing_prs": [
+          53
+        ],
         "comment_count": 2
       },
       "declared": {
@@ -1804,7 +1807,9 @@
           35
         ],
         "closed_by_prs": [],
-        "referencing_prs": [],
+        "referencing_prs": [
+          53
+        ],
         "comment_count": 0
       },
       "declared": {
@@ -1918,7 +1923,9 @@
           38
         ],
         "closed_by_prs": [],
-        "referencing_prs": [],
+        "referencing_prs": [
+          53
+        ],
         "comment_count": 0
       },
       "declared": {
@@ -2210,7 +2217,9 @@
           35
         ],
         "closed_by_prs": [],
-        "referencing_prs": [],
+        "referencing_prs": [
+          53
+        ],
         "comment_count": 0
       },
       "declared": {
@@ -2436,7 +2445,9 @@
         ],
         "native_blocking": [],
         "closed_by_prs": [],
-        "referencing_prs": [],
+        "referencing_prs": [
+          53
+        ],
         "comment_count": 0
       },
       "declared": {
@@ -2605,7 +2616,9 @@
         "native_blocked_by": [],
         "native_blocking": [],
         "closed_by_prs": [],
-        "referencing_prs": [],
+        "referencing_prs": [
+          53
+        ],
         "comment_count": 0
       },
       "declared": {
@@ -2661,7 +2674,9 @@
           24
         ],
         "closed_by_prs": [],
-        "referencing_prs": [],
+        "referencing_prs": [
+          53
+        ],
         "comment_count": 0
       },
       "declared": {
@@ -2800,6 +2815,16 @@
       "is_draft": false,
       "merged_at": "2026-12-02T10:06:12Z",
       "head": "feat/u2-02-04-project-lifecycle",
+      "closing_issues": [],
+      "ci_rollup": null
+    },
+    {
+      "number": 53,
+      "title": "chore(portfolio): machine-readable issue portfolio model and sync tooling",
+      "state": "OPEN",
+      "is_draft": false,
+      "merged_at": null,
+      "head": "chore/portfolio-model",
       "closing_issues": [],
       "ci_rollup": null
     }

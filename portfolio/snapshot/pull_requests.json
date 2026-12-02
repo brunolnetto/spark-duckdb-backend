@@ -282,5 +282,31 @@
         }
       ]
     }
+  },
+  {
+    "number": 53,
+    "title": "chore(portfolio): machine-readable issue portfolio model and sync tooling",
+    "state": "OPEN",
+    "isDraft": false,
+    "mergedAt": null,
+    "createdAt": "2026-12-02T10:09:06Z",
+    "headRefName": "chore/portfolio-model",
+    "baseRefName": "main",
+    "reviewDecision": null,
+    "body": "## Summary\n\nAdds `portfolio/`, a machine-readable model of the issue backlog with tooling to keep it current.\n\n- **Observed data:** `snapshot/` is a read-only GitHub capture (`fetch_snapshot.sh`).\n- **Judgments:** `model/` holds classifications, typed relationships, evidence observations (O1–O13), and decisions (`decisions.json`, decided by Claude under delegation).\n- **Derived outputs:** `build_portfolio.py` is deterministic and offline. It writes `out/`: inventory, classification, hierarchy, dependency graph, cross-epic relationships, execution readiness, the difficulty × impact matrix, a validation report, the sync plan and `audit_report.md`.\n- **Sync:** `sync_github.py` only adds, never removes, and is idempotent. It previews by default, refuses to run on validation errors, re-checks live GitHub for conflicts and cycles before writing, and verifies after writing.\n- **Schema:** `schema/portfolio.schema.json` covers every artifact.\n\nStart with `portfolio/out/audit_report.md`.\n\n## Already applied to GitHub (2026-12-02)\n\n- Created #51 (arm64 validation, moved out of #10) and #52 (split-timing spike, split out of #24).\n- Added dependencies: #24 waits on #52, #38 waits on #29, #34 waits on #27.\n- Added classification labels (`difficulty:*`, `impact:*`, `type:*`, `domain:*`, `external-dependency`).\n- Posted 7 traceability comments.\n- Recorded the squash merges of #47 and #48, the integrated-`main` build evidence (all 3 projects compile, 18/18 tests pass, assembly builds), and the closure of #10.\n\n## Notes\n\n- This PR changes no code. The only files outside `portfolio/` that matter are left untouched: the untracked `issues.py` is documented as hazardous, because `create --apply` rewrites every issue body.\n- Known remaining warnings are listed in `out/validation_report.json`.\n\n## Test plan\n\n- [x] `python3 portfolio/build_portfolio.py` exits 0 and its output is byte-identical across runs\n- [x] Every `out/*.json` validates against the schema\n- [x] `python3 portfolio/sync_github.py` dry-run reports 0 pending actions\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+    "url": "https://github.com/brunolnetto/spark-duckdb-backend/pull/53",
+    "closingIssuesReferences": {
+      "nodes": []
+    },
+    "commits": {
+      "nodes": [
+        {
+          "commit": {
+            "oid": "c7a552f7f795d5c0af10a9f4fb979fddcf81945f",
+            "statusCheckRollup": null
+          }
+        }
+      ]
+    }
   }
 ]
