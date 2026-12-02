@@ -1,0 +1,715 @@
+{
+  "schema_version": "1.0.0",
+  "provenance": "agent_inference",
+  "approved_by_human": false,
+  "audited_at": "2026-12-02",
+  "scales": {
+    "difficulty": {
+      "D1": "Trivial: isolated change, established pattern, negligible uncertainty",
+      "D2": "Bounded: one component or small, well-understood interface",
+      "D3": "Subsystem: meaningful integration inside an established capability boundary",
+      "D4": "Cross-cutting: crosses subsystem contracts, runtime boundaries (driver/executor, JVM/native, Spark/DuckDB) or architectural interfaces",
+      "D5": "Program-level: multiple complex workstreams or staged research and validation"
+    },
+    "impact": {
+      "I1": "Local: one function or isolated component",
+      "I2": "Subsystem: one subsystem's internal behaviour or contract",
+      "I3": "Cross-domain: a workflow or capability consumed across domains (infra, runtime, offload, verification, benchmark)",
+      "I4": "Platform: shared architectural contract or reusable platform capability (build, versions, CI, planner hook, runtime, Arrow boundary)",
+      "I5": "Evidence integrity: directly produces the evidence that answers the PoC's four questions (long-term-prompt.md section 1)"
+    },
+    "domains": [
+      "foundation",
+      "infrastructure",
+      "runtime",
+      "offload",
+      "verification",
+      "benchmark",
+      "documentation",
+      "governance"
+    ],
+    "risk": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "scope_confidence": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "research_status": [
+      "research",
+      "implementation",
+      "mixed",
+      "validation"
+    ]
+  },
+  "notes": [
+    "Priority is intentionally NOT assigned: the repository has no priority signal and the mission forbids deriving it from difficulty or impact. See audit_report.md 'Recommended next actions' for a critical-path ordering, which is not a priority.",
+    "I5 is reserved for the four issues whose output IS the PoC's scientific answer (correctness evidence, benchmark methodology/report, clean-clone definition of done).",
+    "Umbrellas are hierarchy nodes and are classified for aggregate reasoning only; they are excluded from the Difficulty x Impact matrix."
+  ],
+  "issues": {
+    "1": {
+      "node": "umbrella",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "research",
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "program",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Phase 0 of the spec: version pinning, skeleton, two spikes, build. Aggregate acceptance is only 'all sub-issues closed'."
+    },
+    "2": {
+      "node": "umbrella",
+      "difficulty": "D3",
+      "impact": "I3",
+      "work_types": [
+        "infrastructure",
+        "testing"
+      ],
+      "domain": "infrastructure",
+      "component": "program",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Phase 1 (cluster, Makefile, CI). Spec phase-1 deliverable 'job Spark puro' has no owning child."
+    },
+    "3": {
+      "node": "umbrella",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "research"
+      ],
+      "domain": "runtime",
+      "component": "program",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Phase 2: embedded DuckDB lifecycle, resources, Arrow streaming, cancellation inside executors."
+    },
+    "4": {
+      "node": "umbrella",
+      "difficulty": "D5",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "research"
+      ],
+      "domain": "offload",
+      "component": "program",
+      "risk": "high",
+      "scope_confidence": "low",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Phase 3: the core offload; contains an unresolved research gate (split availability at replacement time, #24) on which the whole capability depends."
+    },
+    "5": {
+      "node": "umbrella",
+      "difficulty": "D4",
+      "impact": "I5",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "verification",
+      "component": "program",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Phase 4 plus correctness evidence (differential suite). Also currently owns a backlog-reconciliation item (#50) whose scope is mostly U2."
+    },
+    "6": {
+      "node": "umbrella",
+      "difficulty": "D4",
+      "impact": "I5",
+      "work_types": [
+        "research",
+        "testing",
+        "documentation"
+      ],
+      "domain": "benchmark",
+      "component": "program",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "research",
+      "external_dependency": "Gluten/Velox release compatibility (optional)",
+      "rationale": "Phases 5-6. Only umbrella with an explicit evidence definition beyond 'all children closed'."
+    },
+    "7": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I4",
+      "work_types": [
+        "infrastructure",
+        "research"
+      ],
+      "domain": "foundation",
+      "component": "versions",
+      "risk": "low",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Bounded lookup + pin file, but every other component consumes the pinned matrix (platform contract)."
+    },
+    "8": {
+      "node": "atomic",
+      "difficulty": "D1",
+      "impact": "I2",
+      "work_types": [
+        "documentation",
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "repository",
+      "risk": "low",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Scaffolding only."
+    },
+    "9": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "research",
+        "architecture"
+      ],
+      "domain": "foundation",
+      "component": "spark-planner-hooks",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "research",
+      "external_dependency": null,
+      "rationale": "Spike across driver planning (ColumnarRule, AQE, DPP) and executor plugin lifecycle; produces ADR-0001/0002 that gate the offload design. Result on split timing is explicitly inconclusive."
+    },
+    "10": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "research",
+        "architecture",
+        "testing"
+      ],
+      "domain": "foundation",
+      "component": "arrow-interop",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Crosses the JVM/native boundary (DuckDB JDBC -> Arrow C Data -> Spark ColumnarBatch); ADR-0003. Remaining open criterion (arm64) is a platform-support validation, not research. arm64 criterion moved to #51 (DEC-04); closure left to the owner."
+    },
+    "11": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I4",
+      "work_types": [
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "build",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "sbt multi-project + assembly is the build contract for all code; 'lint configured' criterion is unevidenced (only sbt-scalafmt plugin present on main)."
+    },
+    "12": {
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I3",
+      "work_types": [
+        "infrastructure"
+      ],
+      "domain": "infrastructure",
+      "component": "compose",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Multi-stage images + Compose cluster used by integration tests, examples and benchmarks."
+    },
+    "13": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "infrastructure",
+        "testing"
+      ],
+      "domain": "infrastructure",
+      "component": "makefile-lifecycle",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Readiness gate consumed by runtime, data and CI work. Remaining work is real-Docker failure-path validation."
+    },
+    "14": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I2",
+      "work_types": [
+        "infrastructure"
+      ],
+      "domain": "infrastructure",
+      "component": "makefile-lifecycle",
+      "risk": "low",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Developer-facing setup targets."
+    },
+    "15": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I2",
+      "work_types": [
+        "infrastructure"
+      ],
+      "domain": "infrastructure",
+      "component": "makefile-lifecycle",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Bounded, but enforces non-negotiable rule 7 (project-scoped teardown); a defect destroys foreign Docker resources, hence high risk despite I2."
+    },
+    "16": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I2",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "infrastructure",
+      "component": "infra-tests",
+      "risk": "low",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Automates checks already performed manually in #15/#13; overlap noted in cross_relationship_manifest."
+    },
+    "17": {
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I4",
+      "work_types": [
+        "infrastructure",
+        "testing"
+      ],
+      "domain": "infrastructure",
+      "component": "ci",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": "GitHub Actions runners with Docker",
+      "rationale": "No CI exists on any branch; CI is the shared gate the definition of done requires ('CI verde')."
+    },
+    "18": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I4",
+      "work_types": [
+        "feature"
+      ],
+      "domain": "runtime",
+      "component": "extension-config",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "spark.duckdb.* contract incl. the enabled=false kill switch (rule 5) consumed by every runtime/offload component."
+    },
+    "19": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "architecture"
+      ],
+      "domain": "runtime",
+      "component": "executor-runtime",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Per-executor runtime lifecycle across the driver/executor plugin boundary, thread-safe init, runtime-scope ADR."
+    },
+    "20": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I3",
+      "work_types": [
+        "feature",
+        "research"
+      ],
+      "domain": "runtime",
+      "component": "executor-runtime",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "mixed",
+      "external_dependency": null,
+      "rationale": "Resource governance between two engines sharing one executor (native memory, threads vs cores, temp dirs); acceptance requires experimental verification."
+    },
+    "21": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "integration"
+      ],
+      "domain": "runtime",
+      "component": "arrow-interop",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Production Arrow->ColumnarBatch streaming with buffer ownership across native/JVM; every offloaded row crosses it."
+    },
+    "22": {
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I3",
+      "work_types": [
+        "feature",
+        "testing"
+      ],
+      "domain": "runtime",
+      "component": "executor-runtime",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Task completion/cancel listeners within the runtime subsystem; correctness of failure semantics (rule 3)."
+    },
+    "23": {
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I4",
+      "work_types": [
+        "feature"
+      ],
+      "domain": "offload",
+      "component": "sql-translation",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Typed Catalyst->SQL translation with allowlist and injection-safe escaping; semantic contract for all offloaded predicates."
+    },
+    "24": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature"
+      ],
+      "domain": "offload",
+      "component": "scan-eligibility",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Eligibility implementation; its research gate is now #52 (DEC-05)."
+    },
+    "25": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "integration"
+      ],
+      "domain": "offload",
+      "component": "physical-exec",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Physical node integrating translator, eligibility, runtime and Arrow iterator; acceptance criteria are thin (2 items)."
+    },
+    "26": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "feature",
+        "integration"
+      ],
+      "domain": "offload",
+      "component": "planner-rule",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Plan substitution with fallback across AQE/codegen modes; single largest fan-out node in the graph."
+    },
+    "27": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "feature"
+      ],
+      "domain": "offload",
+      "component": "observability",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Metrics/EXPLAIN visibility consumed by plan tests, benchmarks and the DoD ('offload proven by plan and metrics')."
+    },
+    "28": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "testing",
+        "infrastructure"
+      ],
+      "domain": "verification",
+      "component": "test-data",
+      "risk": "low",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": "TPC-H data generator",
+      "rationale": "Shared datasets for example job, differential, chaos and benchmark workloads."
+    },
+    "29": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "feature",
+        "integration"
+      ],
+      "domain": "offload",
+      "component": "example-job",
+      "risk": "low",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "`make run` is part of the DoD command sequence (spec section 15), yet nothing downstream depends on it."
+    },
+    "30": {
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I5",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "verification",
+      "component": "differential-tests",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Primary evidence for question 2 (identical results)."
+    },
+    "31": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I4",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "verification",
+      "component": "plan-tests",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Proves delegation actually happened (equal results do not prove offload)."
+    },
+    "32": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "testing"
+      ],
+      "domain": "verification",
+      "component": "chaos-tests",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Executor loss, speculation, cancellation, memory/temp pressure across Spark scheduler and DuckDB runtime; evidence for question 1."
+    },
+    "33": {
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I4",
+      "work_types": [
+        "testing",
+        "infrastructure"
+      ],
+      "domain": "verification",
+      "component": "ci",
+      "risk": "medium",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": "GitHub Actions runners with Docker",
+      "rationale": "Aggregates suites and runs reduced-cluster integration in CI (shared gate)."
+    },
+    "34": {
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I5",
+      "work_types": [
+        "research",
+        "testing"
+      ],
+      "domain": "benchmark",
+      "component": "bench-matrix",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "research",
+      "external_dependency": null,
+      "rationale": "Matrix design determines whether any performance claim is valid (isolation, noop sink, offload confirmation)."
+    },
+    "35": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I5",
+      "work_types": [
+        "research",
+        "testing",
+        "infrastructure"
+      ],
+      "domain": "benchmark",
+      "component": "bench-harness",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "research",
+      "external_dependency": null,
+      "rationale": "Runner + statistics + cost model spanning Spark metrics, DuckDB timing, cgroups; primary evidence for question 3."
+    },
+    "36": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I3",
+      "work_types": [
+        "research",
+        "integration"
+      ],
+      "domain": "benchmark",
+      "component": "bench-harness",
+      "risk": "medium",
+      "scope_confidence": "low",
+      "research_status": "research",
+      "external_dependency": "Official Gluten/Velox release compatible with pinned Spark and architecture",
+      "rationale": "Optional third configuration; acceptance allows documenting infeasibility."
+    },
+    "37": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "documentation"
+      ],
+      "domain": "documentation",
+      "component": "docs",
+      "risk": "low",
+      "scope_confidence": "medium",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Roadmap answers question 4; scope should explicitly cover the spec section 13 ADR list (SQL vs Substrait has no owner)."
+    },
+    "38": {
+      "node": "atomic",
+      "difficulty": "D3",
+      "impact": "I5",
+      "work_types": [
+        "testing",
+        "documentation"
+      ],
+      "domain": "governance",
+      "component": "definition-of-done",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Executes the full DoD sequence in a clean clone and writes the final report answering all four questions."
+    },
+    "49": {
+      "node": "atomic",
+      "difficulty": "D1",
+      "impact": "I4",
+      "work_types": [
+        "bug",
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "build",
+      "risk": "high",
+      "scope_confidence": "high",
+      "research_status": "implementation",
+      "external_dependency": null,
+      "rationale": "Small known fix (qualify scala.util.Left/Right; declare Provided deps in spikes), but if main does not compile, every closed code issue's evidence on main is suspect. CI criterion modelled as validates_with #17 (DEC-06)."
+    },
+    "50": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "maintenance",
+        "testing"
+      ],
+      "domain": "governance",
+      "component": "evidence-reconciliation",
+      "risk": "low",
+      "scope_confidence": "low",
+      "research_status": "validation",
+      "external_dependency": null,
+      "rationale": "Backlog/evidence hygiene. Residual scope (volume ownership + persistence after down/up) is U2 infrastructure validation, not U5 robustness."
+    },
+    "51": {
+      "node": "atomic",
+      "difficulty": "D2",
+      "impact": "I3",
+      "work_types": [
+        "testing",
+        "infrastructure"
+      ],
+      "domain": "foundation",
+      "component": "multi-arch",
+      "risk": "medium",
+      "scope_confidence": "high",
+      "research_status": "validation",
+      "external_dependency": "linux/arm64 execution environment",
+      "rationale": "Re-runs existing amd64 validations (#10 probe, #12 cluster) on arm64; gates multi-platform support claims only. Created per DEC-04."
+    },
+    "52": {
+      "node": "atomic",
+      "difficulty": "D4",
+      "impact": "I4",
+      "work_types": [
+        "research"
+      ],
+      "domain": "offload",
+      "component": "scan-eligibility",
+      "risk": "high",
+      "scope_confidence": "medium",
+      "research_status": "research",
+      "external_dependency": null,
+      "rationale": "Decides whether whole-file eligibility is feasible at the ColumnarRule decision point under AQE/DPP; outcome can reshape U4. Created per DEC-05 from #24's comment."
+    }
+  }
+}

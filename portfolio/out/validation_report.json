@@ -1,0 +1,269 @@
+{
+  "schema_version": "1.0.0",
+  "artifact": "validation_report",
+  "repo": "brunolnetto/spark-duckdb-backend",
+  "snapshot_captured_at": "2026-12-02T09:17:00Z",
+  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "summary": {
+    "checks": 18,
+    "failed": 7,
+    "errors": 0,
+    "warnings": 5,
+    "info": 2
+  },
+  "checks": [
+    {
+      "id": "V01",
+      "severity": "error",
+      "status": "pass",
+      "title": "Every issue has a classification entry",
+      "details": []
+    },
+    {
+      "id": "V02",
+      "severity": "warning",
+      "status": "pass",
+      "title": "Classification node type matches 'umbrella' label",
+      "details": []
+    },
+    {
+      "id": "V10",
+      "severity": "error",
+      "status": "pass",
+      "title": "No cycles in the ownership hierarchy",
+      "details": []
+    },
+    {
+      "id": "V11",
+      "severity": "warning",
+      "status": "pass",
+      "title": "Declared and native parent-child relationships agree; no orphans",
+      "details": []
+    },
+    {
+      "id": "V12",
+      "severity": "info",
+      "status": "fail",
+      "title": "Umbrella checklists mirror child state and titles",
+      "details": [
+        {
+          "issue": 1,
+          "kind": "checklist_title_drift",
+          "child": 49,
+          "listed_as": "Corrigir resolução de símbolos e dependências dos spikes no build",
+          "actual_title": "main provavelmente não compila (Left/Right encobertos e dependências dos spikes)"
+        },
+        {
+          "issue": 5,
+          "kind": "checklist_title_drift",
+          "child": 50,
+          "listed_as": "Validar evidências de issues fechadas (#9, #12, #18)",
+          "actual_title": "Validar issues fechadas com verificação pendente (#9, #12, #18)"
+        }
+      ]
+    },
+    {
+      "id": "V20",
+      "severity": "warning",
+      "status": "fail",
+      "title": "Body '**Bloqueada por:**' declarations match native blocked_by",
+      "details": [
+        {
+          "issue": 49,
+          "kind": "missing_bloqueada_por_line",
+          "native": []
+        },
+        {
+          "issue": 50,
+          "kind": "missing_bloqueada_por_line",
+          "native": []
+        }
+      ]
+    },
+    {
+      "id": "V21",
+      "severity": "error",
+      "status": "pass",
+      "title": "All edge endpoints exist",
+      "details": []
+    },
+    {
+      "id": "V22",
+      "severity": "error",
+      "status": "pass",
+      "title": "No duplicate edges",
+      "details": []
+    },
+    {
+      "id": "V23",
+      "severity": "error",
+      "status": "pass",
+      "title": "No self-references",
+      "details": []
+    },
+    {
+      "id": "V24",
+      "severity": "warning",
+      "status": "pass",
+      "title": "No blocks edge between a parent and its own child",
+      "details": []
+    },
+    {
+      "id": "V25",
+      "severity": "error",
+      "status": "pass",
+      "title": "Native execution graph is a DAG",
+      "details": []
+    },
+    {
+      "id": "V26",
+      "severity": "warning",
+      "status": "pass",
+      "title": "Native + proposed blocks edges remain a DAG",
+      "details": []
+    },
+    {
+      "id": "V27",
+      "severity": "warning",
+      "status": "fail",
+      "title": "Dependencies on closed work are backed by verified completion",
+      "details": [
+        {
+          "edge": "#11 blocks #14",
+          "blocker_state": "validation_pending"
+        },
+        {
+          "edge": "#14 blocks #16",
+          "blocker_state": "in_progress"
+        },
+        {
+          "edge": "#15 blocks #16",
+          "blocker_state": "in_progress"
+        },
+        {
+          "edge": "#15 blocks #17",
+          "blocker_state": "in_progress"
+        },
+        {
+          "edge": "#11 blocks #18",
+          "blocker_state": "validation_pending"
+        },
+        {
+          "edge": "#9 blocks #19",
+          "blocker_state": "in_review"
+        },
+        {
+          "edge": "#18 blocks #19",
+          "blocker_state": "validation_pending"
+        },
+        {
+          "edge": "#11 blocks #23",
+          "blocker_state": "validation_pending"
+        },
+        {
+          "edge": "#9 blocks #24",
+          "blocker_state": "in_review"
+        },
+        {
+          "edge": "#18 blocks #24",
+          "blocker_state": "validation_pending"
+        },
+        {
+          "edge": "#23 blocks #25",
+          "blocker_state": "validation_pending"
+        },
+        {
+          "edge": "#14 blocks #29",
+          "blocker_state": "in_progress"
+        },
+        {
+          "edge": "#9 blocks #52",
+          "blocker_state": "in_review"
+        }
+      ]
+    },
+    {
+      "id": "V28",
+      "severity": "warning",
+      "status": "fail",
+      "title": "No closed issue lacks verified completion",
+      "details": [
+        {
+          "issue": 9,
+          "github": "CLOSED",
+          "derived": "in_review"
+        },
+        {
+          "issue": 11,
+          "github": "CLOSED",
+          "derived": "validation_pending"
+        },
+        {
+          "issue": 14,
+          "github": "CLOSED",
+          "derived": "in_progress"
+        },
+        {
+          "issue": 15,
+          "github": "CLOSED",
+          "derived": "in_progress"
+        },
+        {
+          "issue": 18,
+          "github": "CLOSED",
+          "derived": "validation_pending"
+        },
+        {
+          "issue": 23,
+          "github": "CLOSED",
+          "derived": "validation_pending"
+        }
+      ]
+    },
+    {
+      "id": "V29",
+      "severity": "info",
+      "status": "fail",
+      "title": "Closed issues have no unchecked acceptance boxes",
+      "details": [
+        "#7 (2 unchecked)",
+        "#8 (2 unchecked)",
+        "#11 (3 unchecked)"
+      ]
+    },
+    {
+      "id": "V30",
+      "severity": "warning",
+      "status": "fail",
+      "title": "Every unfinished atomic issue is upstream of the definition-of-done gate (#38)",
+      "details": [
+        "#20 [U3-03] Memória, threads e temporários",
+        "#49 [U1-06] main provavelmente não compila (Left/Right encobertos e dependências dos spikes)",
+        "#50 [U5-06] Validar issues fechadas com verificação pendente (#9, #12, #18)",
+        "#51 [U1-07] Validação multiarquitetura (linux/arm64)"
+      ]
+    },
+    {
+      "id": "V31",
+      "severity": "warning",
+      "status": "fail",
+      "title": "Local sync_github_issue_dependencies.py can parse every child issue",
+      "details": [
+        "#49: no '**Bloqueada por:**' line -> script raises SyncError and aborts",
+        "#50: no '**Bloqueada por:**' line -> script raises SyncError and aborts"
+      ]
+    },
+    {
+      "id": "V32",
+      "severity": "info",
+      "status": "pass",
+      "title": "Atomic issues with no native downstream consumer (informational)",
+      "details": [
+        "#20",
+        "#49",
+        "#50",
+        "#51"
+      ]
+    }
+  ]
+}

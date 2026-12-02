@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "provenance": "human_decision (delegated to agent)",
+  "instructions": "Set a decision's 'status' to 'approved' or 'rejected' (with 'decided_by' and 'decided_at'). Only approved items enter the sync plan's executable section. Agents must never edit 'status'.",
+  "decisions": [
+    {
+      "id": "DEC-01",
+      "topic": "Apply classification labels (difficulty:*, impact:*, type:*, domain:*, external-dependency) additively to all issues",
+      "options": [
+        "approve",
+        "reject",
+        "approve subset"
+      ],
+      "status": "approved",
+      "chosen": "approve",
+      "rationale": "Additive labels; preserves size:*/umbrella.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "DEC-02",
+      "topic": "#14 and #15 are closed but their deliverables (build with sbt test/assembly; destroy/verify-clean) exist only on draft PR #48. Reopen until PR #48 merges, or keep closed and rely on derived state?",
+      "options": [
+        "reopen #14 #15",
+        "keep closed (derived state in_progress)"
+      ],
+      "status": "approved",
+      "chosen": "keep closed (derived state in_progress)",
+      "rationale": "Owner closed after validating on PR #48; add traceability comment instead of reopening.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "DEC-03",
+      "topic": "#9 is closed while its runtime evidence lives only on open PR #47. Keep closed pending merge?",
+      "options": [
+        "keep closed",
+        "reopen"
+      ],
+      "status": "approved",
+      "chosen": "keep closed",
+      "rationale": "Body already points to PR #47 evidence.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "DEC-04",
+      "topic": "Split the linux/arm64 criterion out of #10 into a new multi-architecture validation issue (also covering #12's arm64 note), then close #10 so #21 is no longer gated on arm64.",
+      "options": [
+        "split",
+        "keep as is"
+      ],
+      "status": "approved",
+      "chosen": "split",
+      "rationale": "Create multi-arch validation issue under #1; comment on #10. Closing #10 left to owner.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "DEC-05",
+      "topic": "Decompose #24 into a research spike (split timing at replacement decision, ADR-0002 update) and the eligibility implementation.",
+      "options": [
+        "decompose",
+        "keep single issue"
+      ],
+      "status": "approved",
+      "chosen": "decompose",
+      "rationale": "Create research spike under #4; #24 blocked_by spike.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "DEC-06",
+      "topic": "Resolve the #49 <-> #17 cycle: move #49's 'CI (#17) covers compilation' criterion into #17 (then optionally #49 blocks #17).",
+      "options": [
+        "move criterion to #17",
+        "drop criterion",
+        "keep (cycle remains in prose)"
+      ],
+      "status": "approved",
+      "chosen": "keep (cycle remains in prose)",
+      "rationale": "Model R03 as #49 validates_with #17 (not blocks); explain in comment on #49; no body edit.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "EDGE-R01",
+      "topic": "Add native dependency: #38 blocked_by #29 (DoD runs `make run`).",
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "status": "approved",
+      "chosen": "approve",
+      "rationale": "DoD sequence runs make run.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "EDGE-R02",
+      "topic": "Add native dependency: #34 blocked_by #27 (microbenchmarks must confirm offload via metrics).",
+      "options": [
+        "approve",
+        "reject"
+      ],
+      "status": "approved",
+      "chosen": "approve",
+      "rationale": "#34 requires offload confirmation via metrics.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "EDGE-R16",
+      "topic": "Promote '#32 validates_with #20' to a hard dependency '#32 blocked_by #20' (chaos memory/temp pressure needs #20's limits). #20 currently feeds nothing downstream.",
+      "options": [
+        "promote to blocks",
+        "keep as validates_with"
+      ],
+      "status": "rejected",
+      "chosen": "keep as validates_with",
+      "rationale": "Evidence medium; not strong enough for a hard blocker.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "DEC-07",
+      "topic": "#50's residual scope (volume ownership + persistence after down/up) belongs to U2. Move #50 under #2, fold it into #16, or keep under #5?",
+      "options": [
+        "move to #2",
+        "fold into #16",
+        "keep under #5"
+      ],
+      "status": "rejected",
+      "chosen": "keep under #5",
+      "rationale": "Parent replacement is churn; residual scope noted in model.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "DEC-08",
+      "topic": "Uncovered spec scope: phase-1 'job Spark puro' (section 9), ADR 'SQL versus Substrait' (section 13), lint tooling (section 12 / #11). Create issues, or assign to existing ones (#14/#17/#37)?",
+      "options": [
+        "create issues",
+        "assign to existing",
+        "accept gap"
+      ],
+      "status": "approved",
+      "chosen": "assign to existing",
+      "rationale": "Lint + pure-Spark smoke -> #17; SQL vs Substrait ADR -> #37; via comments.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "DEC-09",
+      "topic": "Strengthen umbrella completion criteria from 'all sub-issues closed' to the spec section 9 phase acceptance (requires editing umbrella bodies).",
+      "options": [
+        "approve body edits",
+        "reject"
+      ],
+      "status": "rejected",
+      "chosen": "reject",
+      "rationale": "Would rewrite umbrella bodies; derived state already models verified completion.",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    },
+    {
+      "id": "DEC-10",
+      "topic": "issues.py `create --apply` would overwrite all edited issue bodies. Retire it, or keep only `render`?",
+      "options": [
+        "delete",
+        "keep render-only",
+        "keep as is"
+      ],
+      "status": "approved",
+      "chosen": "keep as is",
+      "rationale": "Untracked user file left untouched; documented as hazardous (do not run create --apply).",
+      "decided_by": "claude (delegated by repository owner: 'Do reasonable decisions')",
+      "decided_at": "2026-12-02"
+    }
+  ]
+}

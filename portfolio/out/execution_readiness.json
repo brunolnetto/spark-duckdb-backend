@@ -1,0 +1,850 @@
+{
+  "schema_version": "1.0.0",
+  "artifact": "execution_readiness",
+  "repo": "brunolnetto/spark-duckdb-backend",
+  "snapshot_captured_at": "2026-12-02T09:17:00Z",
+  "default_branch_head": "876a403487ac0b46438e65a92a175539933a712c",
+  "states": [
+    "blocked",
+    "ready",
+    "in_progress",
+    "in_review",
+    "validation_pending",
+    "completed",
+    "not_planned",
+    "needs_clarification"
+  ],
+  "rules": [
+    "Execution state is a projection; it never overrides GitHub state.",
+    "A predecessor satisfies a dependency only when its derived state is 'completed' (evidence view). The GitHub view (predecessor closed) is reported alongside.",
+    "Closed issues are 'completed' only when evidence exists on the default branch."
+  ],
+  "repository_observations": [
+    {
+      "id": "O1",
+      "fact": "No .github/ directory (no CI workflows) on main, feat/u1-03-04-probe-matrix or feat/u2-02-04-project-lifecycle.",
+      "method": "git ls-tree"
+    },
+    {
+      "id": "O2",
+      "fact": "main Makefile has no destroy, verify-clean or test-* targets; `build` only runs `compose build spark-master builder` (no sbt test/assembly).",
+      "method": "git show origin/main:Makefile"
+    },
+    {
+      "id": "O3",
+      "fact": "main SqlExpressionTranslator.scala imports org.apache.spark.sql.catalyst.expressions._ and uses unqualified Left/Right; main build.sbt spike projects dependOn(extension) without declaring Provided Spark deps and keeps scalafmtSbtOnCompile.",
+      "method": "git show (static; not compiled)"
+    },
+    {
+      "id": "O4",
+      "fact": "reports/prerequisite-probes/ does not exist on main; it exists only on PR #47 branch.",
+      "method": "git ls-tree"
+    },
+    {
+      "id": "O5",
+      "fact": "ADR-0001/0002/0003 on main are 'Proposed'; 0001/0002 say 'requires execution evidence from spike #9'.",
+      "method": "grep docs/adr"
+    },
+    {
+      "id": "O6",
+      "fact": "docs/progress.md on main still lists #9, #10, #12, #18 validation as pending.",
+      "method": "git show origin/main:docs/progress.md"
+    },
+    {
+      "id": "O7",
+      "fact": "project/plugins.sbt on main has sbt-assembly and sbt-scalafmt only; no linter (scalafix/scalastyle/wartremover).",
+      "method": "git show"
+    },
+    {
+      "id": "O8",
+      "fact": "PR #47 (open, ready) and PR #48 (open, draft) both carry the #49 build fixes; neither is merged.",
+      "method": "git log origin/main..branch"
+    },
+    {
+      "id": "O9",
+      "fact": "Untracked local scripts: issues.py is a stale generator whose `create --apply` re-writes every issue body (destroying reconciliation notes); sync_github_issue_dependencies.py aborts on #49/#50 because they lack a '**Bloqueada por:**' line.",
+      "method": "local file read"
+    },
+    {
+      "id": "O10",
+      "fact": "2026-12-02 sync (DEC-01..08): created #51 (under #1) and #52 (under #4, blocked_by #9); added #24<-#52, #38<-#29, #34<-#27; 7 traceability comments; classification labels. Log: portfolio/sync_log/20261202T091328Z.jsonl",
+      "method": "portfolio/sync_github.py --apply + verify"
+    }
+  ],
+  "issues": [
+    {
+      "number": 1,
+      "title": "[U1] Reconhecimento e fundação",
+      "github_state": "OPEN",
+      "derived_state": "in_progress",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "aggregate of children: ready=1, in_review=2, validation_pending=2, completed=2"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 2,
+      "title": "[U2] Infraestrutura local e ciclo de vida",
+      "github_state": "OPEN",
+      "derived_state": "in_progress",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "aggregate of children: blocked=2, in_progress=3, completed=1"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 3,
+      "title": "[U3] Runtime DuckDB nos executores",
+      "github_state": "OPEN",
+      "derived_state": "in_progress",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "aggregate of children: blocked=4, validation_pending=1"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 4,
+      "title": "[U4] Offload de scan, filtro e projeção",
+      "github_state": "OPEN",
+      "derived_state": "in_progress",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "aggregate of children: blocked=6, validation_pending=1"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 5,
+      "title": "[U5] Correção e robustez",
+      "github_state": "OPEN",
+      "derived_state": "in_progress",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "aggregate of children: blocked=5, validation_pending=1"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 6,
+      "title": "[U6] Benchmark e fechamento",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "aggregate of children: blocked=5"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 7,
+      "title": "[U1-01] Verificar e fixar versões",
+      "github_state": "CLOSED",
+      "derived_state": "completed",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "closed; evidence on default branch",
+        "Body acceptance checkboxes left unchecked."
+      ],
+      "evidence": [
+        "PR #39 merged",
+        "versions.env on main"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 8,
+      "title": "[U1-02] Esqueleto do repositório",
+      "github_state": "CLOSED",
+      "derived_state": "completed",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "closed; evidence on default branch"
+      ],
+      "evidence": [
+        "PR #40 merged",
+        "docs/progress.md and docs/adr/ on main"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 9,
+      "title": "[U1-03] Spike: hooks do Spark",
+      "github_state": "CLOSED",
+      "derived_state": "in_review",
+      "consistent_with_github": false,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "closed on GitHub but deliverable/evidence only on unmerged PR(s) [47]",
+        "Closed while its execution evidence is unmerged.",
+        "Split availability at planning time: not proven (explicitly recorded)."
+      ],
+      "evidence": [
+        "Probe merged in PR #42",
+        "Runner and runtime evidence only on open PR #47 (O4)",
+        "ADRs still Proposed (O5)"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 10,
+      "title": "[U1-04] Spike: export Arrow do DuckDB",
+      "github_state": "OPEN",
+      "derived_state": "validation_pending",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "remaining: Owner closure: arm64 criterion moved to #51 (DEC-04); evidence on PR #47 must merge"
+      ],
+      "evidence": [
+        "Adapter merged in PR #43",
+        "amd64 run evidence on PR #47"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 11,
+      "title": "[U1-05] Build sbt e assembly",
+      "github_state": "CLOSED",
+      "derived_state": "validation_pending",
+      "consistent_with_github": false,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "closed; verification=integrated_unverified",
+        "main probably does not compile (O3, #49).",
+        "'Lint configured' unevidenced (O7).",
+        "Acceptance checkboxes unchecked."
+      ],
+      "evidence": [
+        "PR #41 merged"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 12,
+      "title": "[U2-01] Imagens e Docker Compose",
+      "github_state": "CLOSED",
+      "derived_state": "completed",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "closed; evidence on default branch",
+        "progress.md on main still says validation pending (O6).",
+        "Volume ownership/persistence tracked in #50, not part of #12's own criteria."
+      ],
+      "evidence": [
+        "PR #44 merged",
+        "Owner reconciliation 2026-12-01 against compose.yaml/.env.example",
+        "Happy-path cluster start observed 2026-11-30 (#13 body)"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 13,
+      "title": "[U2-02] Healthchecks, up, status e logs",
+      "github_state": "OPEN",
+      "derived_state": "in_progress",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "draft PR(s) [48]; remaining: Real-Docker partial-cluster, timeout and restart validation"
+      ],
+      "evidence": [
+        "Basic targets merged in PR #44",
+        "Hardening on draft PR #48"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 14,
+      "title": "[U2-03] doctor, setup, build e help",
+      "github_state": "CLOSED",
+      "derived_state": "in_progress",
+      "consistent_with_github": false,
+      "blocked_by_evidence_view": [
+        11
+      ],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "closed on GitHub but deliverable/evidence only on unmerged PR(s) [48]",
+        "Closed while 'build runs sbt test + assembly' exists only on draft PR #48 (O2)."
+      ],
+      "evidence": [
+        "Validated 2026-12-02 on PR #48 worktree (sbt test 18/18, assembly, setup idempotency)"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 15,
+      "title": "[U2-04] down, destroy e verify-clean",
+      "github_state": "CLOSED",
+      "derived_state": "in_progress",
+      "consistent_with_github": false,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "closed on GitHub but deliverable/evidence only on unmerged PR(s) [48]",
+        "Closed while destroy/verify-clean do not exist on main (O2)."
+      ],
+      "evidence": [
+        "Validated 2026-12-02 on PR #48 (isolated projects, foreign sentinel survived)"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 16,
+      "title": "[U2-05] Testes de infraestrutura",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        13,
+        14,
+        15
+      ],
+      "blocked_by_github_view": [
+        13
+      ],
+      "reasons": [
+        "unresolved predecessors: #13(in_progress), #14(in_progress), #15(in_progress)",
+        "activity detected on PR(s) [48]"
+      ],
+      "evidence": [
+        "Regression scripts (test-project-cleanup.sh, test-readiness) on draft PR #48; no `make test-infra`"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 17,
+      "title": "[U2-06] CI base",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        13,
+        15
+      ],
+      "blocked_by_github_view": [
+        13
+      ],
+      "reasons": [
+        "unresolved predecessors: #13(in_progress), #15(in_progress)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 18,
+      "title": "[U3-01] Configuração da extensão",
+      "github_state": "CLOSED",
+      "derived_state": "validation_pending",
+      "consistent_with_github": false,
+      "blocked_by_evidence_view": [
+        11
+      ],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "closed; verification=integrated_unverified",
+        "Tests not run on main's exact commit; main probably does not compile (O3)."
+      ],
+      "evidence": [
+        "PR #45 merged",
+        "18/18 tests on PR #48 builder"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 19,
+      "title": "[U3-02] SparkPlugin e ciclo de vida",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        9,
+        13,
+        18
+      ],
+      "blocked_by_github_view": [
+        13
+      ],
+      "reasons": [
+        "unresolved predecessors: #9(in_review), #13(in_progress), #18(validation_pending)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 20,
+      "title": "[U3-03] Memória, threads e temporários",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        19
+      ],
+      "blocked_by_github_view": [
+        19
+      ],
+      "reasons": [
+        "unresolved predecessors: #19(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 21,
+      "title": "[U3-04] Iterador Arrow para ColumnarBatch",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        10,
+        19
+      ],
+      "blocked_by_github_view": [
+        10,
+        19
+      ],
+      "reasons": [
+        "unresolved predecessors: #10(validation_pending), #19(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 22,
+      "title": "[U3-05] Limpeza e cancelamento de task",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        21
+      ],
+      "blocked_by_github_view": [
+        21
+      ],
+      "reasons": [
+        "unresolved predecessors: #21(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 23,
+      "title": "[U4-01] Tradutor de expressões para SQL",
+      "github_state": "CLOSED",
+      "derived_state": "validation_pending",
+      "consistent_with_github": false,
+      "blocked_by_evidence_view": [
+        11
+      ],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "closed; verification=integrated_unverified",
+        "The Left/Right shadowing (O3) is in this issue's file on main."
+      ],
+      "evidence": [
+        "PR #46 merged",
+        "18/18 tests on PR #48 builder"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 24,
+      "title": "[U4-02] Elegibilidade de scan e splits",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        9,
+        18,
+        52
+      ],
+      "blocked_by_github_view": [
+        52
+      ],
+      "reasons": [
+        "unresolved predecessors: #9(in_review), #18(validation_pending), #52(blocked)"
+      ],
+      "evidence": [
+        "Research gate split out to #52 (DEC-05)"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 25,
+      "title": "[U4-03] DuckDBScanFilterProjectExec",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "blocked_by_github_view": [
+        21,
+        22,
+        24
+      ],
+      "reasons": [
+        "unresolved predecessors: #21(blocked), #22(blocked), #23(validation_pending), #24(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 26,
+      "title": "[U4-04] ColumnarRule e fallback",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        25
+      ],
+      "blocked_by_github_view": [
+        25
+      ],
+      "reasons": [
+        "unresolved predecessors: #25(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 27,
+      "title": "[U4-05] Métricas e Spark UI",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        26
+      ],
+      "blocked_by_github_view": [
+        26
+      ],
+      "reasons": [
+        "unresolved predecessors: #26(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 28,
+      "title": "[U5-01] Geração de dados",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        13
+      ],
+      "blocked_by_github_view": [
+        13
+      ],
+      "reasons": [
+        "unresolved predecessors: #13(in_progress)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 29,
+      "title": "[U4-06] Job de exemplo e make run",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        14,
+        26,
+        28
+      ],
+      "blocked_by_github_view": [
+        26,
+        28
+      ],
+      "reasons": [
+        "unresolved predecessors: #14(in_progress), #26(blocked), #28(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 30,
+      "title": "[U5-02] Suíte diferencial",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        26,
+        28
+      ],
+      "blocked_by_github_view": [
+        26,
+        28
+      ],
+      "reasons": [
+        "unresolved predecessors: #26(blocked), #28(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 31,
+      "title": "[U5-03] Testes de plano",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        26
+      ],
+      "blocked_by_github_view": [
+        26
+      ],
+      "reasons": [
+        "unresolved predecessors: #26(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 32,
+      "title": "[U5-04] Testes de caos e concorrência",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        26,
+        28
+      ],
+      "blocked_by_github_view": [
+        26,
+        28
+      ],
+      "reasons": [
+        "unresolved predecessors: #26(blocked), #28(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 33,
+      "title": "[U5-05] Agregar suítes e integrar à CI",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        16,
+        17,
+        30,
+        31,
+        32
+      ],
+      "blocked_by_github_view": [
+        16,
+        17,
+        30,
+        31,
+        32
+      ],
+      "reasons": [
+        "unresolved predecessors: #16(blocked), #17(blocked), #30(blocked), #31(blocked), #32(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 34,
+      "title": "[U6-01] Microbenchmarks",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        26,
+        27,
+        28
+      ],
+      "blocked_by_github_view": [
+        26,
+        27,
+        28
+      ],
+      "reasons": [
+        "unresolved predecessors: #26(blocked), #27(blocked), #28(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 35,
+      "title": "[U6-02] Runner e relatório",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        27,
+        34
+      ],
+      "blocked_by_github_view": [
+        27,
+        34
+      ],
+      "reasons": [
+        "unresolved predecessors: #27(blocked), #34(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 36,
+      "title": "[U6-03] Comparação opcional com Gluten/Velox",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        35
+      ],
+      "blocked_by_github_view": [
+        35
+      ],
+      "reasons": [
+        "unresolved predecessors: #35(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 37,
+      "title": "[U6-04] Documentação e roadmap",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        33,
+        35
+      ],
+      "blocked_by_github_view": [
+        33,
+        35
+      ],
+      "reasons": [
+        "unresolved predecessors: #33(blocked), #35(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 38,
+      "title": "[U6-05] Validação em clone limpo",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        29,
+        36,
+        37
+      ],
+      "blocked_by_github_view": [
+        29,
+        36,
+        37
+      ],
+      "reasons": [
+        "unresolved predecessors: #29(blocked), #36(blocked), #37(blocked)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 49,
+      "title": "[U1-06] main provavelmente não compila (Left/Right encobertos e dependências dos spikes)",
+      "github_state": "OPEN",
+      "derived_state": "in_review",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "open PR(s) [47]"
+      ],
+      "evidence": [
+        "Fixes on PR #47 (ready) and PR #48 (draft) (O8)"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 50,
+      "title": "[U5-06] Validar issues fechadas com verificação pendente (#9, #12, #18)",
+      "github_state": "OPEN",
+      "derived_state": "validation_pending",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "remaining: Volume ownership + persistence after down/up; progress.md coherence after PR #47/#48 merge"
+      ],
+      "evidence": [
+        "3/5 criteria checked by owner reconciliation"
+      ],
+      "provenance": "derived"
+    },
+    {
+      "number": 51,
+      "title": "[U1-07] Validação multiarquitetura (linux/arm64)",
+      "github_state": "OPEN",
+      "derived_state": "ready",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "all predecessors completed; acceptance criteria present in body"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    },
+    {
+      "number": 52,
+      "title": "[U4-07] Spike: disponibilidade dos splits na decisão de substituição",
+      "github_state": "OPEN",
+      "derived_state": "blocked",
+      "consistent_with_github": true,
+      "blocked_by_evidence_view": [
+        9
+      ],
+      "blocked_by_github_view": [],
+      "reasons": [
+        "unresolved predecessors: #9(in_review)"
+      ],
+      "evidence": [],
+      "provenance": "derived"
+    }
+  ]
+}

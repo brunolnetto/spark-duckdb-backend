@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0.0",
+  "audited_at": "2026-12-02",
+  "conventions": {
+    "blocks": "source must complete before target can complete its defined scope. Inverse 'blocked_by' is derived, never stored.",
+    "parent_of": "source is the ownership parent of target. Inverse 'contains' is derived.",
+    "provenance_values": [
+      "observed_github_native",
+      "explicit_issue_declaration",
+      "explicit_comment",
+      "specification",
+      "code_observation",
+      "agent_inference",
+      "human_decision"
+    ],
+    "sync_policy": "A 'blocks' edge is synchronized as a native GitHub dependency only when its EDGE-<id> decision is approved in model/decisions.json and it has no conflict. Native edges are never removed."
+  },
+  "edges": [
+    {
+      "id": "R01",
+      "source": 29,
+      "target": 38,
+      "type": "blocks",
+      "evidence_strength": "medium",
+      "evidence_source": "specification",
+      "evidence_ref": "long-term-prompt.md section 15 (DoD sequence includes `make run`); #38 criterion 'Sequência completa executada com sucesso'",
+      "explicit": false,
+      "rationale": "The clean-clone DoD runs `make run`, which #29 delivers, but #29 is not upstream of #38 in the native graph, so #38 could become 'unblocked' with #29 still open.",
+      "sync_candidate": true
+    },
+    {
+      "id": "R02",
+      "source": 27,
+      "target": 34,
+      "type": "blocks",
+      "evidence_strength": "medium",
+      "evidence_source": "issue body",
+      "evidence_ref": "#34: 'Confirmar no plano físico e nas métricas que houve offload; registrar fração de trabalho/linhas delegada'",
+      "explicit": false,
+      "rationale": "#34 requires offload metrics that #27 delivers; native graph only orders #27 before #35.",
+      "sync_candidate": true
+    },
+    {
+      "id": "R03",
+      "source": 49,
+      "target": 17,
+      "type": "validates_with",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#49 acceptance criterion: 'CI (#17) cobrindo compilação e testes'",
+      "explicit": true,
+      "rationale": "Explicit #49 criterion asks for CI (#17) coverage. Per DEC-06 it is modelled as validation, not as a blocker, which removes the #17<->#49 cycle.",
+      "sync_candidate": false
+    },
+    {
+      "id": "R04",
+      "source": 49,
+      "target": 17,
+      "type": "blocks",
+      "evidence_strength": "medium",
+      "evidence_source": "code",
+      "evidence_ref": "origin/main SqlExpressionTranslator.scala imports catalyst.expressions._ and uses unqualified Left/Right (lines 30,129-133); build.sbt spikes lack Provided deps",
+      "explicit": false,
+      "rationale": "A CI that compiles main cannot be green while main does not compile.",
+      "sync_candidate": false
+    },
+    {
+      "id": "R05",
+      "source": 49,
+      "target": 19,
+      "type": "blocks",
+      "evidence_strength": "medium",
+      "evidence_source": "code",
+      "evidence_ref": "#49 body; static reading of origin/main",
+      "explicit": false,
+      "rationale": "New extension code cannot be validated on main while main does not compile. Likely resolved by merging PR #47 or #48 before #19 starts.",
+      "sync_candidate": false
+    },
+    {
+      "id": "R06",
+      "source": 49,
+      "target": 24,
+      "type": "blocks",
+      "evidence_strength": "medium",
+      "evidence_source": "code",
+      "evidence_ref": "#49 body; static reading of origin/main",
+      "explicit": false,
+      "rationale": "Same as R05 for the other currently-unblocked code issue.",
+      "sync_candidate": false
+    },
+    {
+      "id": "R07",
+      "source": 49,
+      "target": 11,
+      "type": "provides_evidence_for",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#49 'Relacionadas: #11'; criterion 'sbt test assembly passando no commit que for para o main'",
+      "explicit": true,
+      "rationale": "Closed #11 ('JAR gerado') is only verified on main once #49 is resolved."
+    },
+    {
+      "id": "R08",
+      "source": 49,
+      "target": 23,
+      "type": "provides_evidence_for",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#49 'Relacionadas: #23'; Left/Right shadowing is in #23's translator",
+      "explicit": true,
+      "rationale": "Closed #23's code on main probably does not compile."
+    },
+    {
+      "id": "R09",
+      "source": 49,
+      "target": 18,
+      "type": "provides_evidence_for",
+      "evidence_strength": "medium",
+      "evidence_source": "issue comment",
+      "evidence_ref": "#18 reconciliation: tests passed on PR #48 builder (branch includes compile fixes absent from main)",
+      "explicit": false,
+      "rationale": "#18 unit tests were executed on a branch, not on main."
+    },
+    {
+      "id": "R10",
+      "source": 50,
+      "target": 9,
+      "type": "provides_evidence_for",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#50 table and criteria",
+      "explicit": true,
+      "rationale": "Reconciles closure evidence."
+    },
+    {
+      "id": "R11",
+      "source": 50,
+      "target": 12,
+      "type": "provides_evidence_for",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#50 table and criteria",
+      "explicit": true,
+      "rationale": "Residual: volume ownership and persistence after down/up."
+    },
+    {
+      "id": "R12",
+      "source": 50,
+      "target": 18,
+      "type": "provides_evidence_for",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#50 table and criteria",
+      "explicit": true,
+      "rationale": "Reconciles closure evidence."
+    },
+    {
+      "id": "R13",
+      "source": 50,
+      "target": 24,
+      "type": "references",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#50 '(limite de splits em tempo de planejamento continua explícito; ver #24)'",
+      "explicit": true,
+      "rationale": "Points to where the split-timing risk now lives."
+    },
+    {
+      "id": "R14",
+      "source": 24,
+      "target": 52,
+      "type": "consumes_evidence_from",
+      "evidence_strength": "high",
+      "evidence_source": "issue comment",
+      "evidence_ref": "#24 comment 2026-12-01; #52 body; DEC-05",
+      "explicit": true,
+      "rationale": "#24 implements eligibility according to the conclusion of spike #52 (native blocks edge exists since DEC-05)."
+    },
+    {
+      "id": "R15",
+      "source": 52,
+      "target": 9,
+      "type": "extends",
+      "evidence_strength": "high",
+      "evidence_source": "issue comment",
+      "evidence_ref": "#52 body 'Relacionadas: #9'; #24 comment 2026-12-01",
+      "explicit": true,
+      "rationale": "#52 continues the #9 spike's unresolved split-timing question."
+    },
+    {
+      "id": "R16",
+      "source": 32,
+      "target": 20,
+      "type": "validates_with",
+      "evidence_strength": "medium",
+      "evidence_source": "specification",
+      "evidence_ref": "long-term-prompt.md 10.4 (low memory limit, temp space exhaustion, repeated runs for memory growth); #32 'Sem crescimento contínuo de memória'",
+      "explicit": false,
+      "rationale": "#20 delivers the memory/thread/temp configuration that #32's pressure cases exercise. #20 is otherwise a dead-end leaf with no downstream consumer.",
+      "sync_candidate": false,
+      "note": "A human may promote this to '#20 blocks #32'; evidence is not strong enough to do so automatically."
+    },
+    {
+      "id": "R17",
+      "source": 32,
+      "target": 22,
+      "type": "validates_with",
+      "evidence_strength": "medium",
+      "evidence_source": "specification",
+      "evidence_ref": "long-term-prompt.md 10.4 'cancelamento de job'",
+      "explicit": false,
+      "rationale": "Chaos suite exercises the cancellation path #22 implements (already upstream via #26)."
+    },
+    {
+      "id": "R18",
+      "source": 34,
+      "target": 20,
+      "type": "references",
+      "evidence_strength": "low",
+      "evidence_source": "issue body",
+      "evidence_ref": "#34 'threads DuckDB por executor'; #35 'threads DuckDB'",
+      "explicit": false,
+      "rationale": "Benchmarks record the thread configuration #20 defines."
+    },
+    {
+      "id": "R19",
+      "source": 16,
+      "target": 15,
+      "type": "related_to",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#16 'Recurso alheio sobrevive ao destroy' vs #15 validation evidence 2026-12-02 (foreign sentinel survived)",
+      "explicit": false,
+      "rationale": "Scope overlap: #15 validated manually what #16 must automate. Not a duplicate if #16 is understood as the automated regression suite."
+    },
+    {
+      "id": "R20",
+      "source": 16,
+      "target": 13,
+      "type": "related_to",
+      "evidence_strength": "medium",
+      "evidence_source": "issue body",
+      "evidence_ref": "#16 'Porta ocupada coberta' vs #13 unchecked failure-path validation",
+      "explicit": false,
+      "rationale": "Overlapping failure-path validation."
+    },
+    {
+      "id": "R21",
+      "source": 50,
+      "target": 16,
+      "type": "related_to",
+      "evidence_strength": "medium",
+      "evidence_source": "specification",
+      "evidence_ref": "spec section 9 phase-1 acceptance 'up, down, up, destroy, verify-clean'; #50 residual volume persistence after down/up",
+      "explicit": false,
+      "rationale": "#50's residual scope is infrastructure lifecycle validation; candidate to be absorbed by #16 or a U2 follow-up."
+    },
+    {
+      "id": "R22",
+      "source": 29,
+      "target": 30,
+      "type": "related_to",
+      "evidence_strength": "low",
+      "evidence_source": "issue body",
+      "evidence_ref": "#29 'Falha se houver divergência' vs #30 multiset comparison",
+      "explicit": false,
+      "rationale": "Both compare Spark vs DuckDB results; #29 is a demo with a divergence guard, #30 the evidence suite. Overlap is acceptable if #29 reuses #30's comparator."
+    },
+    {
+      "id": "R23",
+      "source": 10,
+      "target": 12,
+      "type": "related_to",
+      "evidence_strength": "medium",
+      "evidence_source": "repository document",
+      "evidence_ref": "docs/progress.md on main: 'Repetir em linux/amd64 e linux/arm64 antes de declarar suporte às duas arquiteturas' (#12); #10 arm64 criterion",
+      "explicit": false,
+      "rationale": "Both #10 and #12 arm64 validation now owned by #51."
+    },
+    {
+      "id": "R24",
+      "source": 36,
+      "target": 35,
+      "type": "extends",
+      "evidence_strength": "high",
+      "evidence_source": "specification",
+      "evidence_ref": "long-term-prompt.md 11.3 'opcionalmente, Gluten/Velox'",
+      "explicit": true,
+      "rationale": "Adds a third engine configuration to the #35 runner."
+    },
+    {
+      "id": "R25",
+      "source": 31,
+      "target": 27,
+      "type": "candidate_for",
+      "evidence_strength": "low",
+      "evidence_source": "specification",
+      "evidence_ref": "spec section 15 'Offload comprovado nos executores pelo plano e pelas métricas'",
+      "explicit": false,
+      "rationale": "Plan tests may assert on #27 metrics; not required by #31's own criteria."
+    },
+    {
+      "id": "R26",
+      "source": 51,
+      "target": 10,
+      "type": "extends",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#51 'Origem: critério linux/arm64 movido de #10'",
+      "explicit": true,
+      "rationale": "Owns #10's former arm64 criterion."
+    },
+    {
+      "id": "R27",
+      "source": 51,
+      "target": 12,
+      "type": "validates_with",
+      "evidence_strength": "high",
+      "evidence_source": "issue body",
+      "evidence_ref": "#51 criterion on #12 images/cluster",
+      "explicit": true,
+      "rationale": "Validates #12 on arm64."
+    }
+  ],
+  "native_edge_assessments": [
+    {
+      "source": 10,
+      "target": 21,
+      "assessment": "over_constrained",
+      "evidence_strength": "high",
+      "rationale": "#10 is open only for the linux/arm64 criterion. #21 needs the amd64 spike result and ADR-0003 (both done). Keeping the edge makes #21 appear blocked on multi-arch validation.",
+      "recommendation": "DEC-04 applied: arm64 moved to #51 and comment posted on #10. Edge resolves when the owner closes #10."
+    },
+    {
+      "source": 13,
+      "target": 19,
+      "assessment": "over_constrained",
+      "evidence_strength": "medium",
+      "rationale": "#19 needs a running cluster (happy path observed 2026-11-30, basic targets merged in PR #44). #13's open criteria are partial-cluster/timeout/restart diagnostics.",
+      "recommendation": "Keep the edge; treat as satisfied once PR #48 merges, or narrow #13."
+    },
+    {
+      "source": 13,
+      "target": 28,
+      "assessment": "over_constrained",
+      "evidence_strength": "medium",
+      "rationale": "Same as above: data generation needs a working cluster, not failure-path diagnostics.",
+      "recommendation": "Same as #13 -> #19."
+    },
+    {
+      "source": 36,
+      "target": 38,
+      "assessment": "optional_input_modelled_as_blocker",
+      "evidence_strength": "medium",
+      "rationale": "Spec 11.3 makes Gluten optional, but #36's acceptance ('works, or infeasibility documented') always terminates, so the edge is a 'decision recorded' gate rather than an optional dependency. Acceptable, but risk: external release availability.",
+      "recommendation": "Keep; time-box #36 or confirm that documenting infeasibility early satisfies it."
+    },
+    {
+      "source": 9,
+      "target": 24,
+      "assessment": "resolved_by_decomposition",
+      "evidence_strength": "high",
+      "rationale": "#9 is closed but its split-timing result is inconclusive; #24's comment carries the open research.",
+      "recommendation": "DEC-05 applied: research gate is now #52 (#24 blocked_by #52)."
+    }
+  ]
+}
