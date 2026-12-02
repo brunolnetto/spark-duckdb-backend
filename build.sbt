@@ -62,7 +62,6 @@ val sharedSettings = Seq(
   Test / parallelExecution := false,
   libraryDependencies += "org.scalatest" %% "scalatest" % scalatestVersion % Test,
   scalafmtOnCompile := true,
-  scalafmtSbtOnCompile := true,
   assembly / assemblyJarName := s"${name.value}-${version.value}-assembly.jar",
   assembly / assemblyOption := (assembly / assemblyOption).value.withIncludeScala(false),
   assembly / assemblyMergeStrategy := {
